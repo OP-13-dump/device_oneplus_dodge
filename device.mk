@@ -10,7 +10,8 @@ PRODUCT_AAPT_PREF_CONFIG := xxxhdpi
 # Alert slider
 PRODUCT_PACKAGES += \
     KeyHandler \
-    tri-state-key-calibrate
+    tri-state-key-calibrate \
+    DeviceSettings
 
 # Audio
 PRODUCT_COPY_FILES += \
@@ -27,6 +28,12 @@ TARGET_SCREEN_WIDTH := 1440
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946756802996883.xml
 
+PRODUCT_SYSTEM_PROPERTIES += \
+    sys.brightness.disable_gamma_conversion=true
+
+# Fingerprint
+TARGET_HAS_UDFPS := true
+
 # Keymint
 PRODUCT_PACKAGES += \
     android.hardware.security.keymint3-service.strongbox.nxp \
@@ -35,9 +42,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     hardware/nxp/keymint/generic \
     hardware/nxp/weaver/generic
-
-# Fingerprint
-TARGET_HAS_UDFPS := true
 
 # LiveDisplay
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_AF,true)
