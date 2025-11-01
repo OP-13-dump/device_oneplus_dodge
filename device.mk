@@ -36,6 +36,9 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/nxp/keymint/generic \
     hardware/nxp/weaver/generic
 
+# Fingerprint
+TARGET_HAS_UDFPS := true
+
 # LiveDisplay
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_AF,true)
 
