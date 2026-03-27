@@ -37,3 +37,4 @@ BOARD_SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
 # Include the proprietary files BoardConfig.
 include vendor/oneplus/dodge/BoardConfigVendor.mk
 
+BUILD_BROKEN_VENDOR_PROPERTY_NAMESPACE := true
