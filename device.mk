@@ -8,10 +8,12 @@ PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxxhdpi
 
 # Alert slider
+# DeviceSettings owns the tri-state KeyHandler (custom usages incl. flashlight
+# blink). Do not also package hardware/oplus KeyHandler — PhoneWindowManager
+# would load it from lineage-sdk and overwrite DeviceSettings slider actions.
 PRODUCT_PACKAGES += \
-    KeyHandler \
-    tri-state-key-calibrate \
-    DeviceSettings
+    DeviceSettings \
+    tri-state-key-calibrate
 
 # Audio
 PRODUCT_COPY_FILES += \
@@ -53,7 +55,6 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_PACKAGES += \
     EuiccPolicyResTarget \
     FrameworksResTargetEuicc \
-    KeyHandlerResTarget \
     OPlusFrameworksResTarget \
     OPlusSettingsProviderResTarget \
     OPlusSettingsResTarget \
