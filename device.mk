@@ -139,13 +139,16 @@ $(call soong_config_set,OPLUS_LINEAGE_TOUCH_HAL,HTPR_ENABLE_NODE,REPORT_RATE_NOD
 $(call soong_config_set,OPLUS_LINEAGE_TOUCH_HAL,HTPR_ENABLE_VALUE,6)
 
 # Vibrator
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.vibrator.service.oplus
-
 PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
+    $(LOCAL_PATH)/configs/vibrator/haptic_feedback_customization.xml:$(TARGET_COPY_OUT_VENDOR)/etc/haptic_feedback_customization.xml
 
-$(call soong_config_set_bool,OPLUS_LINEAGE_VIBRATOR_HAL,USE_EFFECT_STREAM,true)
+$(call soong_config_set,qti_vibrator,effect_lib,libqtivibratoreffect.oplus.dodge)
+
+PRODUCT_PACKAGES += \
+    libqtivibratoreffect.oplus.dodge
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.sys.haptic_profile=crisp
 
 # COS cloud AI (Gallery) builds its request headers from these
 PRODUCT_PRODUCT_PROPERTIES += \
