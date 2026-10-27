@@ -17,4 +17,19 @@
     <string name="quick_settings_tiles_stock" translatable="false">
         internet,wifi,cell,bt,flashlight,dnd,modes_dnd,alarm,airplane,nfc,rotation,battery,controls,wallet,cast,screenrecord,ui_style,mictoggle,cameratoggle,location,hotspot,inversion,saver,dark,work,night,reverse,reduce_brightness,qr_code_scanner,onehanded,color_correction,dream,font_scaling,record_issue,hearing_devices,notes,desktopeffects,ambient_display,aod,caffeine,heads_up,powershare,reading_mode,sync,usb_tether,vpn,sound,cpuinfo,fpsinfo,compass,dataswitch,volume_panel,smartpixels,weather,screenshot,locale,dns,preferred_network
     </string>
+
+    <!-- Doze brightness sensor -->
+    <string name="doze_brightness_sensor_type" translatable="false">qti.sensor.lux_aod</string>
+
+    <!-- Doze brightness per sensor value -->
+    <integer-array name="config_doze_brightness_sensor_to_brightness">
+        <item>-1</item>
+        <item>-1</item>
+    </integer-array>
+
+    <!-- Doze scrim opacity per sensor value -->
+    <integer-array name="config_doze_brightness_sensor_to_scrim_opacity">
+        <item>-1</item>
+        <item>-1</item>
+    </integer-array>
 </resources>
