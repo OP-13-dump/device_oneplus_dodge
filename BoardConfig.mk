@@ -20,9 +20,6 @@ TARGET_SCREEN_DENSITY := 560
 # PowerShare
 TARGET_POWERSHARE_NODE := /proc/wireless/enable_tx
 
-# Kernel
-TARGET_KERNEL_ADDITIONAL_FLAGS += CONFIG_DODGE_DTB=y
-
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/properties/system_ext.prop
