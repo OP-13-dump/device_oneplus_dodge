@@ -14,6 +14,10 @@ ro.vendor.vibrator.lra_freq_hz=130
 # stays put.
 ro.surface_flinger.panel_refresh_rate_node=/sys/kernel/oplus_display/test_te
 
+# Sensors
+# ScreenShotRect of the stock fusionlight profile, in 1440x3168 panel pixels
+vendor.sensors.als_correction.grabrect=1010 148 1048 190
+
 # USB
 vendor.usb.product_string=OnePlus 13
 
