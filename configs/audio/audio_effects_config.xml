@@ -77,6 +77,8 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <!--effect name="quasar" library="quasar" uuid="71d0e2ee-e44d-483d-a809-09e75ee55ecd"/-->
         <!-- OPLUS_BUG_STABILITY -->
         <effect name="spatializer" library="spatializersw" uuid="ccd4cf09-a79d-46c2-9aae-06a1698d6c8f"/>
+        <effect name="dap" library="dap" uuid="9d4921da-8225-4f29-aefa-39537a04bcaa"
+                type="fa81de0e-588b-11ed-9b6a-0242ac120002"/>
     </effects>
 
     <preprocess>
