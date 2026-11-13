@@ -25,6 +25,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     audio.spatializer.pose_predictor_type=1 \
     ro.audio.spatializer_channel_count_param=0x100100ba
 
+# Dolby tuning, listed first to override the shared one
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/dolby/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml
+
 # Boot animation
 TARGET_SCREEN_HEIGHT := 3168
 TARGET_SCREEN_WIDTH := 1440
