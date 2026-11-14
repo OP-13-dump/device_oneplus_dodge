@@ -1,25 +1,10 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13 (CPH2653_16.0.10.600(EX01)).
+## are from OnePlus 13 (CPH2649_17.0.1.202(EX01)).
 
 # ACDB
 odm/etc/acdbdata/acdb_cal.acdb:vendor/etc/acdbdata/sun_mtp/acdb_cal.acdb
 odm/etc/acdbdata/up_ve_enpuv5_ha.eai
 odm/etc/acdbdata/up_ve_enpuv5_hh.eai
-
-# ADSP modules
-odm/lib/rfsa/adsp/aiboost/signed/libQnnHtpV79Skel.so
-odm/lib/rfsa/adsp/aiboost/signed/libaiboostubwc_skel.so
-odm/lib/rfsa/adsp/capi_v3_oprec.so
-odm/lib/rfsa/adsp/libCalculator_skel.so
-odm/lib/rfsa/adsp/libQnnHtpV79.so
-odm/lib/rfsa/adsp/libQnnHtpV79Skel.so
-odm/lib/rfsa/adsp/libQnnSaver.so
-odm/lib/rfsa/adsp/libSuperRawPost_skel.so
-odm/lib/rfsa/adsp/libarc_gk_pt_hvx_skel.so
-odm/lib/rfsa/adsp/libarc_htp_driver_skel.so
-odm/lib/rfsa/adsp/libhvxFaceBeautyPre_skel.so
-odm/lib/rfsa/adsp/libktveffect.so
-odm/lib/rfsa/adsp/nlc_bgth_v1_5.so
 
 # Audio
 odm/lib64/liboprec_audrec.so
@@ -97,6 +82,57 @@ odm/etc/spatializer/SPK_MOVIE_lvl8.bin
 odm/etc/spatializer/SPK_MOVIE_lvl9.bin
 odm/lib64/soundfx/libOplusSpatializerAidl_DKY.so
 odm/lib64/liboplus_audiox.so
+
+# Audio - O-Reality (AudioX)
+odm/lib64/soundfx/libOplusAudioxAidl.so|146ea4c672594a15f884c5c220d45d20aeb36175|61b3d800aa4a07a3b219f0b42c1246350fe83a81
+odm/etc/audio/audiox_param/HP_COMMON.bin|8d50ee99f3b392b4f8e794cd5977c07eda0bec29
+odm/etc/audio/audiox_param/HP_GAME1.bin|8a86ef4297d7513f894401b87066fa09e998c27b
+odm/etc/audio/audiox_param/HP_GAME2.bin|8d6113313948d32c859bedb33ea14234ff4dd5da
+odm/etc/audio/audiox_param/HP_MOVIE.bin|747f958eb5e608a2f148e7a8737403253bbbd054
+odm/etc/audio/audiox_param/HP_MOVIE2.bin|e75bc22c2ed14d3c9f027cd2dd07aebb787d8571
+odm/etc/audio/audiox_param/HP_MUSIC.bin|3ff0419fc63dae9e078615565cc5c0642133ac65
+odm/etc/audio/audiox_param/HP_VOICE.bin|511540205155ce7826d48d2ca4dedbe60b552ca3
+odm/etc/audio/audiox_param/SPK_COMMON_lvl1.bin|9e2836673218b19c2d0e64ced6a909126e8f93a4
+odm/etc/audio/audiox_param/SPK_COMMON_lvl2.bin|d9418730d4e4d1c99c17670ed376a776fee67f91
+odm/etc/audio/audiox_param/SPK_COMMON_lvl3.bin|239bec27c449fb5f48c5d59e5415826dc9af129e
+odm/etc/audio/audiox_param/SPK_COMMON_lvl4.bin|7c78312bb9773764b858fb3fc85369148e8c3d11
+odm/etc/audio/audiox_param/SPK_COMMON_lvl5.bin|fc3bd564c379ff9b292a0cb260440faf0c5a4439
+odm/etc/audio/audiox_param/SPK_GAME1_lvl1.bin|ab96e7f343278d64b96e6593381ef366cd7ef059
+odm/etc/audio/audiox_param/SPK_GAME1_lvl2.bin|7c0e3328796189f8d55533eb531303c0527a1541
+odm/etc/audio/audiox_param/SPK_GAME1_lvl3.bin|816b589ee8afb71c0a8694ec11a949ff21429c24
+odm/etc/audio/audiox_param/SPK_GAME1_lvl4.bin|46a2c63620b4da863baff602953c673d1c7c6738
+odm/etc/audio/audiox_param/SPK_GAME1_lvl5.bin|6aea4a39045b794ea6dda60f450ac57a75cf54af
+odm/etc/audio/audiox_param/SPK_GAME2_lvl1.bin|7f70f1f6fa684737621973f18882731f041412f0
+odm/etc/audio/audiox_param/SPK_GAME2_lvl2.bin|7bc8f21e88f19b8c3413dd6c92e14ae001fe6e4a
+odm/etc/audio/audiox_param/SPK_GAME2_lvl3.bin|f7cd5bcc0575cbe465962a9022f05d90c0dd96a8
+odm/etc/audio/audiox_param/SPK_GAME2_lvl4.bin|e177361333e50d30209b5728ed30832f04d3962a
+odm/etc/audio/audiox_param/SPK_GAME2_lvl5.bin|d63a336aab7a03be12f380078d3c4a8787d3ced4
+odm/etc/audio/audiox_param/SPK_MOVIE2_lvl1.bin|0ffecd2a1ba4426476dce4615fa6f46401bb833a
+odm/etc/audio/audiox_param/SPK_MOVIE2_lvl2.bin|0ffecd2a1ba4426476dce4615fa6f46401bb833a
+odm/etc/audio/audiox_param/SPK_MOVIE2_lvl3.bin|0ffecd2a1ba4426476dce4615fa6f46401bb833a
+odm/etc/audio/audiox_param/SPK_MOVIE2_lvl4.bin|ae88642e06b486294dfec92537d36cafd06f82b1
+odm/etc/audio/audiox_param/SPK_MOVIE2_lvl5.bin|ae88642e06b486294dfec92537d36cafd06f82b1
+odm/etc/audio/audiox_param/SPK_MOVIE3_lvl1.bin|5f08e44ebef51edf559418fc7779574c82e41c7b
+odm/etc/audio/audiox_param/SPK_MOVIE3_lvl2.bin|be455ddb088272c7a3dcf44ef364de515fe52c90
+odm/etc/audio/audiox_param/SPK_MOVIE3_lvl3.bin|497a4d9568c991f384fac5f6fcd08ec03cc5e8ee
+odm/etc/audio/audiox_param/SPK_MOVIE3_lvl4.bin|0d3f2481210923861e6a8ff7132c93c9e5b9b43a
+odm/etc/audio/audiox_param/SPK_MOVIE3_lvl5.bin|b83bbeddb3ec5912859faf1fe8d934489b450fc4
+odm/etc/audio/audiox_param/SPK_MOVIE_lvl1.bin|5f08e44ebef51edf559418fc7779574c82e41c7b
+odm/etc/audio/audiox_param/SPK_MOVIE_lvl2.bin|be455ddb088272c7a3dcf44ef364de515fe52c90
+odm/etc/audio/audiox_param/SPK_MOVIE_lvl3.bin|497a4d9568c991f384fac5f6fcd08ec03cc5e8ee
+odm/etc/audio/audiox_param/SPK_MOVIE_lvl4.bin|0d3f2481210923861e6a8ff7132c93c9e5b9b43a
+odm/etc/audio/audiox_param/SPK_MOVIE_lvl5.bin|b83bbeddb3ec5912859faf1fe8d934489b450fc4
+odm/etc/audio/audiox_param/SPK_MUSIC_lvl1.bin|aa76943f04d5bc1e5794dbe3b62cefea770ca6c3
+odm/etc/audio/audiox_param/SPK_MUSIC_lvl2.bin|c93a6904c2f43aff140ccc3a7111339f6d314661
+odm/etc/audio/audiox_param/SPK_MUSIC_lvl3.bin|6dc2b77304e69b0689cc00dd43e573cd64d9c81d
+odm/etc/audio/audiox_param/SPK_MUSIC_lvl4.bin|4d90c1d1db85898b02678a61afb3da51b63dac02
+odm/etc/audio/audiox_param/SPK_MUSIC_lvl5.bin|89ebbdf3401a66d9fd202f3b4c31537d51039b4d
+odm/etc/audio/audiox_param/SPK_VOICE_lvl1.bin|f53c2ce727cf55367efdbbc86966853f666edd78
+odm/etc/audio/audiox_param/SPK_VOICE_lvl2.bin|1112cfa6f59d743869ac8a2815cb819a919be6f9
+odm/etc/audio/audiox_param/SPK_VOICE_lvl3.bin|b4e92651621a6c5fb94c8e4303ec4ced54f802d1
+odm/etc/audio/audiox_param/SPK_VOICE_lvl4.bin|fa6e21aaddfee088251e12b18c402134d20bbd67
+odm/etc/audio/audiox_param/SPK_VOICE_lvl5.bin|d57125406db3593086c2d1479dbb9686f212734c
+my_product/app/AudioEffectCenter/AudioEffectCenter.apk:product/app/AudioEffectCenter/AudioEffectCenter.apk|c397be525eb746ef8d3efd7be1afdb8d74ef3e31|060ac05e1ca249dd91d9f51e1991284a92d2d779
 
 # Camera
 odm/bin/hw/vendor.oplus.hardware.cammidasservice-V1-service
@@ -179,9 +215,7 @@ odm/etc/camera/config/dodgemain
 odm/etc/camera/config/dodgetele
 odm/etc/camera/config/dodgetele2
 odm/etc/camera/config/dodgeultrawide
-odm/etc/camera/config/oplus_camera_algo_switch_config
 odm/etc/camera/config/oplus_camera_algo_traversal_config.json
-odm/etc/camera/config/oplus_camera_aps_config
 odm/etc/camera/config/oplus_camera_config
 odm/etc/camera/config/oplus_camera_preview_decision_config.json
 odm/etc/camera/config/oplus_preview_decision_params.json
@@ -625,8 +659,8 @@ odm/etc/camera/meishe_lut/White.cube.rgb.bin
 odm/etc/camera/meishe_lut/Winterfell.cube.rgb.bin
 odm/etc/camera/meishe_lut/black_gold.bin
 odm/etc/camera/meishe_lut/blackandwhite.cube.rgb.bin
-odm/etc/camera/meishe_lut/blackandwhite_0.cube.rgb.bin
-odm/etc/camera/meishe_lut/blackandwhite_1.cube.rgb.bin
+odm/etc/camera/meishe_lut/blackandwhite.cube.rgb_0.bin
+odm/etc/camera/meishe_lut/blackandwhite.cube.rgb_1.bin
 odm/etc/camera/meishe_lut/bright_coloured.bin
 odm/etc/camera/meishe_lut/ceremony.rgba.bin
 odm/etc/camera/meishe_lut/city.cube.rgb.bin
@@ -669,8 +703,8 @@ odm/etc/camera/meishe_lut/jzk-movie.cube.rgb.bin
 odm/etc/camera/meishe_lut/kodak.cube.rgb.bin
 odm/etc/camera/meishe_lut/meicam.child.bin
 odm/etc/camera/meishe_lut/mono.cube.rgb.bin
-odm/etc/camera/meishe_lut/mono_0.cube.rgb.bin
-odm/etc/camera/meishe_lut/mono_1.cube.rgb.bin
+odm/etc/camera/meishe_lut/mono.cube.rgb_0.bin
+odm/etc/camera/meishe_lut/mono.cube.rgb_1.bin
 odm/etc/camera/meishe_lut/morandi.cube.rgb.bin
 odm/etc/camera/meishe_lut/morning.dream.cube.rgb.bin
 odm/etc/camera/meishe_lut/mountains.cube.rgb.bin
@@ -809,7 +843,6 @@ odm/etc/camera/camera_engmode.xml
 odm/etc/camera/capture_bokeh_params.json
 odm/etc/camera/capture_lutportrait_params.json
 odm/etc/camera/capture_neonportrait_params.json
-odm/etc/camera/conf_tuning_params.json
 odm/etc/camera/distortionParams.bin
 odm/etc/camera/eeprom_dodgefront_eeprom.bin
 odm/etc/camera/eeprom_dodgemain_eeprom.bin
@@ -825,7 +858,6 @@ odm/etc/camera/gm_tcs3449_golden
 odm/etc/camera/main_inv_mapxy_33x25.bin
 odm/etc/camera/main_mapxy_33x25.bin
 odm/etc/camera/media_profiles.xml
-odm/etc/camera/media_profiles.xml:odm/etc/media_profiles_V1_0.xml
 odm/etc/camera/model_fdc.data
 odm/etc/camera/mtStereoParams.bin
 odm/etc/camera/mvg_sat_config.json
@@ -900,6 +932,7 @@ odm/lib64/camera/libafCustomParam_Cam1.bin
 odm/lib64/camera/libafCustomParam_Cam2.bin
 odm/lib64/camera/libafCustomParam_Cam3.bin
 odm/lib64/camera/libpdCustomParam_Cam0.bin
+odm/lib64/camera/libpdCustomParam_Cam1.bin
 odm/lib64/camera/libpdCustomParam_Cam2.bin
 odm/lib64/camera/libpdCustomParam_Cam3.bin
 odm/lib64/camera/revision.txt
@@ -961,7 +994,6 @@ odm/lib64/libapsdngsdk.so
 odm/lib64/libapsexif.so
 odm/lib64/libapsjpeg.so
 odm/lib64/libapspng.so
-odm/lib64/libapsultrahdr.so
 odm/lib64/libapsyuv.so
 odm/lib64/libarc.ion.so
 odm/lib64/libarcsoft_ai_moon.so
@@ -1011,6 +1043,7 @@ odm/lib64/libmvgfusion.so
 odm/lib64/libocce3a.so
 odm/lib64/libocompression.so
 odm/lib64/liboplusdfx.so
+odm/lib64/liboplus_lightsensorprovider.so
 odm/lib64/libopluspdparam.so
 odm/lib64/liboutils.so
 odm/lib64/libpngwrapper.so
@@ -1259,6 +1292,7 @@ vendor/lib64/com.qti.qseeaon.so
 vendor/lib64/com.qti.qseeutils.so
 vendor/lib64/com.qti.settings.sm8750.so
 vendor/lib64/com.qti.stats.common.so
+vendor/lib64/com.qti.stats.sotr.so
 vendor/lib64/com.qualcomm.mcx.distortionmapper.so
 vendor/lib64/com.qualcomm.mcx.linearmapper.so
 vendor/lib64/com.qualcomm.mcx.nonlinearmapper.so
@@ -1350,6 +1384,80 @@ vendor/lib64/libubifocus.so
 vendor/lib64/libvideoml.so
 vendor/lib64/vendor.qti.hardware.camera.aon-service-impl.so
 vendor/lib64/vendor.qti.hardware.camera.offlinecamera-service-impl.so
+
+# Camera - DSCA runtime library
+vendor/lib64/libdscaalgo.so
+
+# Camera - BitML model data
+vendor/lib64/bm5a79v08s13n00.bin
+vendor/lib64/bm5a79v08s13n01.bin
+vendor/lib64/bm5a79v08s13n02.bin
+vendor/lib64/bm5a79v08s13n03.bin
+vendor/lib64/bm5a79v08s13n04.bin
+vendor/lib64/bm5a79v08s13n05.bin
+vendor/lib64/bm5a79v08s13n06.bin
+vendor/lib64/bm5a79v08s13n07.bin
+vendor/lib64/bm5a79v08s13n08.bin
+vendor/lib64/bm5a79v08s13n09.bin
+vendor/lib64/bm5a79v08s13n10.bin
+vendor/lib64/bm5a79v08s13n11.bin
+vendor/lib64/bm5a79v08s13n12.bin
+vendor/lib64/bm5a79v08s13n13.bin
+vendor/lib64/bm5a79v08s13n14.bin
+vendor/lib64/bm5a79v08s13n15.bin
+vendor/lib64/bm5a79v08s13n28.bin
+vendor/lib64/bm5a79v08s13n29.bin
+vendor/lib64/bm5a79v08s13n30.bin
+vendor/lib64/bm5a79v08s13n31.bin
+vendor/lib64/bm5a79v08s13n32.bin
+vendor/lib64/bm5a79v08s13n33.bin
+vendor/lib64/bm5a79v08s13n34.bin
+vendor/lib64/bm5a79v08s13n37.bin
+vendor/lib64/bm5a79v08s13n40.bin
+vendor/lib64/bm5a79v08s13n41.bin
+vendor/lib64/bm5a79v08s13n42.bin
+vendor/lib64/bm5a79v08s13n43.bin
+vendor/lib64/bm5a79v08s13n44.bin
+vendor/lib64/bm5a79v08s13n45.bin
+vendor/lib64/bm5a79v08s13n46.bin
+vendor/lib64/bm5a79v08s13n49.bin
+vendor/lib64/bm5a79v08s13n50.bin
+vendor/lib64/bm5a79v08s13n51.bin
+vendor/lib64/bm5a79v08s13n52.bin
+vendor/lib64/bm5a79v08s13n53.bin
+vendor/lib64/bm5a79v08s13n54.bin
+vendor/lib64/bm5a79v08s13n55.bin
+vendor/lib64/bm5a79v08s13n56.bin
+vendor/lib64/bm5a79v08s13n57.bin
+vendor/lib64/bm5a79v08s13n58.bin
+vendor/lib64/bm5a79v08s13n63.bin
+vendor/lib64/bm5a79v08s13n64.bin
+vendor/lib64/bm5a79v08s13n65.bin
+vendor/lib64/bm5a79v08s13n66.bin
+vendor/lib64/bm5a79v08s13n67.bin
+vendor/lib64/bm5a79v08s13n68.bin
+vendor/lib64/bm5a79v08s13n69.bin
+vendor/lib64/bm5a79v08s13n70.bin
+vendor/lib64/bm5a79v08s13n71.bin
+vendor/lib64/bm5a79v08s13n72.bin
+vendor/lib64/bm5a79v08s13n73.bin
+vendor/lib64/bm5a79v08s13n74.bin
+vendor/lib64/bm5a79v08s13n75.bin
+vendor/lib64/bm5a79v08s13n76.bin
+vendor/lib64/bm5a79v08s13n77.bin
+vendor/lib64/bm5a79v08s13n78.bin
+vendor/lib64/bm5a79v08s13n79.bin
+vendor/lib64/bm5a79v08s13n80.bin
+vendor/lib64/bm5a79v08s13n81.bin
+vendor/lib64/bm5a79v08s13n82.bin
+vendor/lib64/bm5a79v08s13n83.bin
+vendor/lib64/bm5a79v08s13n84.bin
+vendor/lib64/bm5a79v08s13n85.bin
+vendor/lib64/bm5a79v08s13n86.bin
+vendor/lib64/bm5a79v08s13n87.bin
+vendor/lib64/bm5a79v08s13n88.bin
+vendor/lib64/bm5a79v08s13n90.bin
+vendor/lib64/bm5a79v08s13n91.bin
 
 # Camera firmware
 odm/firmware/tof8801_firmware.bin
@@ -1484,30 +1592,10 @@ odm/etc/init/dvs-aidl-service.rc
 odm/etc/vintf/manifest/dvs-aidl-service.xml
 odm/etc/media_codecs_dolby_vision.xml:vendor/etc/media_codecs_dolby_vision.xml
 odm/lib64/vendor.dolby.dvs-V1-ndk.so
-
-# EVA firmware
-vendor/firmware/evass.b00
-vendor/firmware/evass.b01
-vendor/firmware/evass.b02
-vendor/firmware/evass.b03
-vendor/firmware/evass.b04
-vendor/firmware/evass.b05
-vendor/firmware/evass.b06
-vendor/firmware/evass.b07
-vendor/firmware/evass.b08
-vendor/firmware/evass.b09
-vendor/firmware/evass.b10
-vendor/firmware/evass.b11
-vendor/firmware/evass.b12
-vendor/firmware/evass.b13
-vendor/firmware/evass.b14
-vendor/firmware/evass.b15
-vendor/firmware/evass.b16
-vendor/firmware/evass.b17
-vendor/firmware/evass.b18
-vendor/firmware/evass.b19
-vendor/firmware/evass.mbn
-vendor/firmware/evass.mdt
+my_product/lib64/libdolbyeffect_5.0.so:system_ext/lib64/libdolbyeffect_5.0.so
+my_product/lib64/liboplusdolbyeffect_5.0.so:system_ext/lib64/liboplusdolbyeffect_5.0.so
+system_ext/lib64/libdolbyproxyandroid.so
+system_ext/lib64/libdolbyui.so
 
 # eUICC
 my_product/etc/permissions/EuiccGoogle_grant_permissions_list.xml:product/etc/permissions/privapp-permissions-euiccgoogle.xml
@@ -1550,43 +1638,8 @@ odm/firmware/uff_spi.b07
 odm/firmware/uff_spi.b08
 odm/firmware/uff_spi.mdt
 
-# Graphics (Adreno firmware)
-vendor/firmware/gen80000_aqe.fw
-vendor/firmware/gen80000_gmu.bin
-vendor/firmware/gen80000_sqe.fw
-vendor/firmware/gen80000_zap.mbn
-
 # Horae
 odm/etc/horae/horae_target.conf
-
-# Neural networks
-odm/lib64/aiboost/libQnnHtp.so;MODULE_SUFFIX=.aiboost
-odm/lib64/aiboost/libQnnHtpV79Stub.so;MODULE_SUFFIX=.aiboost
-odm/lib64/aiboost/libQnnSystem.so;MODULE_SUFFIX=.aiboost
-odm/lib64/aiframe/cdsp/signed/libQnnHtpV79Skel.so;MODULE_SUFFIX=.aiframe_signed
-odm/lib64/aiframe/cdsp/unsigned/libQnnHtpV79Skel.so;MODULE_SUFFIX=.aiframe_unsigned
-odm/lib64/aiframe/libQnnHtp.so;MODULE_SUFFIX=.aiframe
-odm/lib64/aiframe/libQnnHtpPrepare.so;MODULE_SUFFIX=.aiframe
-odm/lib64/aiframe/libQnnHtpV79Stub.so;MODULE_SUFFIX=.aiframe
-odm/lib64/aiframe/libQnnSystem.so;MODULE_SUFFIX=.aiframe
-odm/lib64/aiframe/libaiboost_qnn_external_delegate.so;FIX_SONAME
-odm/lib64/aiframe/libqcom_llm.so
-odm/lib64/aiframe/libtransformer_lite.so
-odm/lib64/libQnnCpu.so
-odm/lib64/libQnnGpu.so
-odm/lib64/libQnnHtp.so
-odm/lib64/libQnnHtpPrepare.so
-odm/lib64/libQnnHtpV79CalculatorStub.so
-odm/lib64/libQnnHtpV79Stub.so
-odm/lib64/libQnnSaver.so
-odm/lib64/libQnnSystem.so
-odm/lib64/libaiboost.so
-odm/lib64/libaiboost_llm.so
-odm/lib64/libaiboost_qnn_external_delegate_te.so;FIX_SONAME
-odm/lib64/libaiboost_qnn_sr.so
-odm/lib64/libaiboost_sr.so
-odm/lib64/libaiboost_te.so;FIX_SONAME
-odm/lib64/libaiboost_ubwc.so
 
 # NFC firmware
 odm/etc/nfc/sn220u.bin_sn220tu_fw_01_01_45:vendor/firmware/sn220u.bin
@@ -1766,9 +1819,6 @@ odm/etc/vibrator/9999/soft/effect_7.bin
 odm/etc/vibrator/9999/soft/effect_8.bin
 odm/etc/vibrator/vibrator_effect.json
 
-# VPU firmware
-vendor/firmware/vpu35_4v.mbn
-
 # WiFi
 odm/etc/wifi/peach/bdwlan.b0a
 odm/etc/wifi/peach/bdwlan.b0c
@@ -1784,4 +1834,14 @@ odm/etc/wifi/peach/regdb.bin
 odm/etc/wifi/peach/regdb_version
 odm/vendor/etc/wifi/WCNSS_qcom_cfg.ini
 
+# Camera tone
+odm/etc/camera/conf_tuning_params.json
+
 # vi:ft=conf
+
+# Camera pipeline
+odm/etc/camera/config/oplus_camera_aps_config|36d0a0b23e6b2e06f22fa03a05137b143a0a3c5a|71f8f7ba4411e78506ba3c195d44efab269e4891
+odm/etc/camera/config/oplus_camera_algo_switch_config|5090c426967ca3add4fe924040ae999691fdb219|c01ff8161ac818c986ee8440a389bc2555c3e472
+
+# Camera UltraHDR - from OnePlus 15 CPH2747_17.0.0.102(EX01)
+op15/odm/lib64/libapsultrahdr.so:odm/lib64/libapsultrahdr.so|9fc8eeaae792d64384a11e45fa78383adab8f0fa|9fc8eeaae792d64384a11e45fa78383adab8f0fa

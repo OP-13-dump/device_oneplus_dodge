@@ -1,7 +1,6 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13 (CPH2653_16.0.10.600(EX01)).
+## are from OnePlus 13 (CPH2653_11.H.05(EX01)).
 
-abl.img;AB
 aop.img;AB
 aop_config.img;AB
 bluetooth.img;AB
@@ -9,15 +8,14 @@ cpucp.img;AB
 cpucp_dtb.img;AB
 devcfg.img;AB
 dsp.img;AB
-engineering_cdt.img;AB
 featenabler.img;AB
 hyp.img;AB
 imagefv.img;AB
 keymaster.img;AB
-modem.img;AB
 oplus_sec.img;AB
 pdp.img;AB
 pdp_cdb.img;AB
+pvmfw.img;AB
 qupfw.img;AB
 shrm.img;AB
 soccp_dcd.img;AB
@@ -30,3 +28,10 @@ uefisecapp.img;AB
 xbl.img;AB
 xbl_config.img;AB
 xbl_ramdump.img;AB
+
+# Modem - pinned to OOS16 CPH2653_11.F.93
+modem.img;AB|7fbac5ab1d3dca2cb55fbd54d01fbf7bf5d738ea
+
+# Bootloader - TEMP pin to OOS16 11.F.94 for CN models
+abl.img;AB|3138cc8c7aa0fc67611e3394f2d3f7f455f80bdb
+engineering_cdt.img;AB|5fd35936eb85798f17244e357f4051c102e7f9a7
