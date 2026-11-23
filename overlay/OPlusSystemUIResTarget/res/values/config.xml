@@ -21,6 +21,9 @@
     <!-- Doze brightness sensor -->
     <string name="doze_brightness_sensor_type" translatable="false">qti.sensor.lux_aod</string>
 
+    <!-- Pulse in the panel AOD mode -->
+    <bool name="config_dozePulseInDozeState">true</bool>
+
     <!-- Doze brightness per sensor value -->
     <integer-array name="config_doze_brightness_sensor_to_brightness">
         <item>-1</item>
