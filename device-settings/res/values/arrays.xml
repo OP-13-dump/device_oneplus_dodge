@@ -211,6 +211,18 @@
         <item>2000</item>
     </string-array>
 
+    <!-- O-Haptics touch styles -->
+    <string-array name="haptic_style_entries">
+        <item>@string/haptic_style_crisp</item>
+        <item>@string/haptic_style_gentle</item>
+        <item>@string/haptic_style_richtap</item>
+    </string-array>
+
+    <string-array name="haptic_style_values" translatable="false">
+        <item>crisp</item>
+        <item>gentle</item>
+        <item>richtap</item>
+    </string-array>
     <!-- Charging speed modes -->
     <string-array name="charging_speed_entries" translatable="false">
         <item>@string/charging_speed_default</item>
