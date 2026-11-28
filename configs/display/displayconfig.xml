@@ -300,6 +300,17 @@
         <brighteningLightDebounceMillis>0</brighteningLightDebounceMillis>
         <darkeningLightDebounceMillis>0</darkeningLightDebounceMillis>
     </autoBrightness>
+    <!-- Fast brightening, gentle dimming -->
+    <screenBrightnessRampFastDecrease>0.70472443</screenBrightnessRampFastDecrease>
+    <screenBrightnessRampFastIncrease>0.70472443</screenBrightnessRampFastIncrease>
+    <screenBrightnessRampSlowDecrease>0.3</screenBrightnessRampSlowDecrease>
+    <screenBrightnessRampSlowIncrease>0.70472443</screenBrightnessRampSlowIncrease>
+    <screenBrightnessRampSlowDecreaseIdle>0.2</screenBrightnessRampSlowDecreaseIdle>
+    <screenBrightnessRampSlowIncreaseIdle>0.70472443</screenBrightnessRampSlowIncreaseIdle>
+    <screenBrightnessRampIncreaseMaxMillis>800</screenBrightnessRampIncreaseMaxMillis>
+    <screenBrightnessRampDecreaseMaxMillis>2500</screenBrightnessRampDecreaseMaxMillis>
+    <screenBrightnessRampIncreaseMaxIdleMillis>800</screenBrightnessRampIncreaseMaxIdleMillis>
+    <screenBrightnessRampDecreaseMaxIdleMillis>4000</screenBrightnessRampDecreaseMaxIdleMillis>
     <lightSensor>
         <type>org.penguin.sensor.auto_brightness_lux</type>
         <name></name>
