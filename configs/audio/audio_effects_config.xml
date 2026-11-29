@@ -24,6 +24,8 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <!-- Liang.Xu@MULTIMEDIA.AUDIOSERVER.EFFECT, 2023/04/18, add for oplus spatializer -->
         <library name="spatializersw" path="libOplusSpatializerAidl_DKY.so"/>
         <!-- OPLUS SPATIALIZER END -->
+        <!-- Dolby DAP -->
+        <library name="dap" path="libswdapaidl.so"/>
     </libraries>
 
     <effects>
