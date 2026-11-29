@@ -15,6 +15,7 @@ from extract_utils.fixups_blob import (
 )
 from extract_utils.fixups_lib import (
     lib_fixups,
+    lib_fixups_user_type,
 )
 from extract_utils.main import (
     ExtractUtils,
@@ -33,6 +34,16 @@ namespace_imports = [
     # defined in the device/oneplus/dodge namespace -- import it so the blob can resolve it.
     'device/oneplus/dodge',
 ]
+
+
+def lib_fixup_odm_suffix(lib: str, *args, **kwargs):
+    return f'{lib}_odm'
+
+
+lib_fixups: lib_fixups_user_type = {
+    **lib_fixups,
+    'libdolbyottcameracontrol': lib_fixup_odm_suffix,
+}
 
 # Oplus camera config decryption & patching
 KEY = bytes.fromhex("6f2170406c247525535e4326412a4d28")
