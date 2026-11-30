@@ -297,9 +297,11 @@
         </sdrHdrRatioMap>
     </highBrightnessMode>
     <autoBrightness enabled="true">
-        <brighteningLightDebounceMillis>1000</brighteningLightDebounceMillis>
-        <darkeningLightDebounceMillis>4000</darkeningLightDebounceMillis>
+        <brighteningLightDebounceMillis>500</brighteningLightDebounceMillis>
+        <darkeningLightDebounceMillis>2000</darkeningLightDebounceMillis>
     </autoBrightness>
+    <ambientLightHorizonLong>3000</ambientLightHorizonLong>
+    <ambientLightHorizonShort>1000</ambientLightHorizonShort>
     <!-- Fast brightening, gentle dimming -->
     <screenBrightnessRampFastDecrease>0.70472443</screenBrightnessRampFastDecrease>
     <screenBrightnessRampFastIncrease>0.70472443</screenBrightnessRampFastIncrease>
