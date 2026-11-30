@@ -297,8 +297,8 @@
         </sdrHdrRatioMap>
     </highBrightnessMode>
     <autoBrightness enabled="true">
-        <brighteningLightDebounceMillis>0</brighteningLightDebounceMillis>
-        <darkeningLightDebounceMillis>0</darkeningLightDebounceMillis>
+        <brighteningLightDebounceMillis>1000</brighteningLightDebounceMillis>
+        <darkeningLightDebounceMillis>4000</darkeningLightDebounceMillis>
     </autoBrightness>
     <!-- Fast brightening, gentle dimming -->
     <screenBrightnessRampFastDecrease>0.70472443</screenBrightnessRampFastDecrease>
@@ -311,12 +311,6 @@
     <screenBrightnessRampDecreaseMaxMillis>2500</screenBrightnessRampDecreaseMaxMillis>
     <screenBrightnessRampIncreaseMaxIdleMillis>800</screenBrightnessRampIncreaseMaxIdleMillis>
     <screenBrightnessRampDecreaseMaxIdleMillis>4000</screenBrightnessRampDecreaseMaxIdleMillis>
-    <lightSensor>
-        <type>org.penguin.sensor.auto_brightness_lux</type>
-        <name></name>
-    </lightSensor>
-    <ambientLightHorizonLong>100</ambientLightHorizonLong>
-    <ambientLightHorizonShort>100</ambientLightHorizonShort>
     <displayBrightnessChangeThresholds>
         <brighteningThresholds>
             <brightnessThresholdPoints>
@@ -340,11 +334,11 @@
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>0</percentage>
+                    <percentage>60</percentage>
                 </brightnessThresholdPoint>
                 <brightnessThresholdPoint>
                     <threshold>10</threshold>
-                    <percentage>0</percentage>
+                    <percentage>30</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </brighteningThresholds>
@@ -352,11 +346,11 @@
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>0</percentage>
+                    <percentage>60</percentage>
                 </brightnessThresholdPoint>
                 <brightnessThresholdPoint>
                     <threshold>10</threshold>
-                    <percentage>0</percentage>
+                    <percentage>30</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </darkeningThresholds>
@@ -384,11 +378,11 @@
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>0</percentage>
+                    <percentage>60</percentage>
                 </brightnessThresholdPoint>
                 <brightnessThresholdPoint>
                     <threshold>10</threshold>
-                    <percentage>0</percentage>
+                    <percentage>30</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </brighteningThresholds>
@@ -396,11 +390,11 @@
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>0</percentage>
+                    <percentage>60</percentage>
                 </brightnessThresholdPoint>
                 <brightnessThresholdPoint>
                     <threshold>10</threshold>
-                    <percentage>0</percentage>
+                    <percentage>30</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </darkeningThresholds>
