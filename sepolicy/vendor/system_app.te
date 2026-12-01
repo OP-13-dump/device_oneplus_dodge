@@ -10,3 +10,17 @@ allow system_app { proc_stat vendor_sysfs_kgsl vendor_sysfs_kgsl_gpuclk }:file r
 
 # OnePulse PWM
 rw_dir_file(system_app, vendor_sysfs_graphics);
+
+# Kernel manager
+# CPU: governor and hotplug (sysfs_devices_system_cpu), frequency limits
+# through msm_performance's freq QoS requests.
+allow system_app sysfs_devices_system_cpu:file w_file_perms;
+allow system_app vendor_sysfs_msm_perf:file rw_file_perms;
+# GPU: kgsl min/max_pwrlevel and the devfreq governor
+allow system_app vendor_sysfs_kgsl:dir r_dir_perms;
+allow system_app vendor_sysfs_kgsl:lnk_file r_file_perms;
+allow system_app vendor_sysfs_kgsl:file rw_file_perms;
+# ZRAM: status only; resizing runs in init's kernel_manager_zram service
+allow system_app sysfs_devices_block:dir search;
+allow system_app sysfs_zram:dir search;
+allow system_app sysfs_zram:file r_file_perms;

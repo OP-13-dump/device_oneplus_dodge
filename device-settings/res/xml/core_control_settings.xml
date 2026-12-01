@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/kernel_core_control_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="kernel_core_intro"
+        android:title="@string/kernel_core_control_intro" />
+
+    <!-- One category per cluster is added at runtime by CoreControlFragment. -->
+
+</PreferenceScreen>

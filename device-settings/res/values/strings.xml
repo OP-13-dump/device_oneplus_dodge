@@ -60,7 +60,7 @@
     <string name="gaming_category_summary">Extra settings for gamers</string>
 
     <!-- Battery category -->
-    <string name="battery_category_title">Battery</string>
+    <string name="battery_category_title">Battery &amp; performance</string>
     <string name="charging_speed_title">Charging speed</string>
     <string name="charging_speed_summary">Configure charging speed limit</string>
     <string name="charging_speed_default">Default (40W)</string>
@@ -292,6 +292,48 @@ Charge limit    Disabled</string>
     <string name="keyboard_haptics_summary">Vibrate when typing on the keyboard</string>
     <string name="vibration_intensity_title">Vibration intensity</string>
     <string name="vibration_intensity_summary">Calls, notifications and alarms</string>
+    <!-- Kernel manager -->
+    <string name="kernel_manager_title">Kernel manager</string>
+    <string name="kernel_manager_summary">CPU, GPU and ZRAM tuning</string>
+    <string name="kernel_manager_intro">Tune CPU and GPU frequency limits, governors, active cores and compressed swap. Extreme values can cause lag, heat or battery drain.</string>
+    <string name="kernel_manager_footer">CPU and GPU limits apply on top of the system\'s own power management: the strictest limit wins. Changes are lost on reboot unless Apply at boot is on.</string>
+    <string name="kernel_unavailable">Not available on this kernel</string>
+    <string name="kernel_cluster_offline">All cores of this cluster are off (Core control)</string>
+
+    <string name="kernel_cpu_category_title">CPU</string>
+    <string name="kernel_cpu_min_title">Minimum frequency</string>
+    <string name="kernel_cpu_max_title">Maximum frequency</string>
+    <string name="kernel_cpu_max_limited">%1$s · now limited to %2$s by thermal / power management</string>
+    <string name="kernel_cpu_governor_title">CPU governor</string>
+    <string name="kernel_core_control_title">Core control</string>
+    <string name="kernel_core_control_summary">%1$d of %2$d cores online</string>
+    <string name="kernel_core_control_intro">Turn individual CPU cores off to save power. Fewer cores means less performance. CPU 0 always stays on.</string>
+    <string name="kernel_core_title">CPU %1$d</string>
+    <string name="kernel_core_online">Online</string>
+    <string name="kernel_core_offline">Offline</string>
+    <string name="kernel_core_always_on">Always on</string>
+
+    <string name="kernel_gpu_category_title">GPU</string>
+    <string name="kernel_gpu_min_title">GPU minimum frequency</string>
+    <string name="kernel_gpu_governor_title">GPU governor</string>
+
+    <string name="kernel_zram_category_title">ZRAM</string>
+    <string name="kernel_zram_status_title">Status</string>
+    <string name="kernel_zram_status_active">Active · %1$s · %2$s</string>
+    <string name="kernel_zram_status_disabled">Disabled</string>
+    <string name="kernel_zram_status_applying">Applying…</string>
+    <string name="kernel_zram_status_failed">Couldn\'t apply, memory may be too full to free swap. Now: %1$s</string>
+    <string name="kernel_zram_size_title">ZRAM size</string>
+    <string name="kernel_zram_size_summary">%1$d%% of RAM · %2$s</string>
+    <string name="kernel_zram_size_off">Off, compressed swap disabled</string>
+    <string name="kernel_zram_size_max" formatted="false">100%</string>
+    <string name="kernel_zram_algorithm_title">Compression algorithm</string>
+    <string name="kernel_zram_apply">Apply ZRAM changes</string>
+
+    <string name="kernel_general_category_title">General</string>
+    <string name="kernel_apply_on_boot_title">Apply at boot</string>
+    <string name="kernel_apply_on_boot_summary">Restore these settings every time the device starts</string>
+    <string name="kernel_reset_title">Reset to defaults</string>
     <!-- Slider -->
     <string name="custom_seekbar_reset">Reset to default</string>
     <!-- Generic -->
