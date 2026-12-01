@@ -61,11 +61,16 @@
 
     <!-- Battery category -->
     <string name="battery_category_title">Battery &amp; performance</string>
+    <string name="charging_settings_title">Charging settings</string>
+    <string name="charging_settings_summary">Bypass charging, PD mode, charging speed and status</string>
     <string name="charging_speed_title">Charging speed</string>
     <string name="charging_speed_summary">Configure charging speed limit</string>
     <string name="charging_speed_default">Default (40W)</string>
     <string name="charging_speed_fast">Fast charge (100W)</string>
     <string name="charging_speed_night">Night mode (10W)</string>
+    <string name="charging_speed_option_night">Night (10W)</string>
+    <string name="charging_speed_option_default">Default (40W)</string>
+    <string name="charging_speed_option_fast">Fast (100W)</string>
 
     <string name="pd_mode_title">PD mode</string>
     <string name="pd_mode_automatic">Automatic</string>
