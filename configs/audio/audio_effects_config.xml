@@ -20,10 +20,8 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <!-- Liang.Xu@MULTIMEDIA.AUDIOSERVER.FRAMEWORK, 2024/07/10, remove unused effect for vts -->
         <!--library name="quasar" path="libquasar.so"/-->
         <!-- OPLUS_BUG_STABILITY -->
-        <!-- OPLUS SPATIALIZER-->
-        <!-- Liang.Xu@MULTIMEDIA.AUDIOSERVER.EFFECT, 2023/04/18, add for oplus spatializer -->
-        <library name="spatializersw" path="libOplusSpatializerAidl_DKY.so"/>
-        <!-- OPLUS SPATIALIZER END -->
+        <!-- Dolby spatializer -->
+        <library name="spatializersw" path="libswspatializeraidl.so"/>
         <!-- Dolby DAP -->
         <library name="dap" path="libswdapaidl.so"/>
     </libraries>
@@ -78,9 +76,7 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <!-- Liang.Xu@MULTIMEDIA.AUDIOSERVER.FRAMEWORK, 2024/07/10, remove unused effect for vts -->
         <!--effect name="quasar" library="quasar" uuid="71d0e2ee-e44d-483d-a809-09e75ee55ecd"/-->
         <!-- OPLUS_BUG_STABILITY -->
-        <!-- Liang.Xu@MULTIMEDIA.AUDIOSERVER.EFFECT, 2023/04/18, add for oplus spatializer -->
-        <effect name="spatializer" library="spatializersw" uuid="de4d6aaf-4e9d-473d-8168-4ce92d50a637"/>
-        <!-- OPLUS SPATIALIZER END -->
+        <effect name="spatializer" library="spatializersw" uuid="ccd4cf09-a79d-46c2-9aae-06a1698d6c8f"/>
     </effects>
 
     <postprocess>

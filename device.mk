@@ -24,7 +24,6 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PRODUCT_PROPERTIES += \
     audio.spatializer.pose_predictor_type=1 \
-    ro.audio.spatializer_channel_count_param=0x100100ba \
     ro.oplus.audio.voice_isolation=true
 
 # Dolby
