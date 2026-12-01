@@ -147,6 +147,11 @@ PRODUCT_PRODUCT_PROPERTIES += \
 $(call soong_config_set_bool,OPLUS_LINEAGE_VIBRATOR_HAL,USE_EFFECT_STREAM,true)
 $(call soong_config_set,OPLUS_LINEAGE_VIBRATOR_HAL,INCLUDE_DIR,$(LOCAL_PATH)/vibrator/include)
 
+# Sensors
+# sensors.oplus is listed in hals.conf (UDFPS doze sensor) but was never built.
+PRODUCT_PACKAGES += \
+    sensors.oplus
+
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8750-common/common.mk)
 
