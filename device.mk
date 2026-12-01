@@ -122,6 +122,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.haptic_profile=crisp
 
+# Sensors
+# sensors.oplus is listed in hals.conf (UDFPS doze sensor) but was never built.
+PRODUCT_PACKAGES += \
+    sensors.oplus
+
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8750-common/common.mk)
 
