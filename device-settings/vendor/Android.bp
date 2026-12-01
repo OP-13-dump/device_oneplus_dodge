@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+sh_binary {
+    name: "init.kernel_manager.zram.sh",
+    src: "init.kernel_manager.zram.sh",
+    vendor: true,
+    required: ["init.kernel_manager.rc"],
+}
+
+prebuilt_etc {
+    name: "init.kernel_manager.rc",
+    src: "init.kernel_manager.rc",
+    sub_dir: "init",
+    vendor: true,
+}

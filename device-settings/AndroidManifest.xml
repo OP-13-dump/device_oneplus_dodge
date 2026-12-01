@@ -138,6 +138,17 @@
             android:theme="@style/Theme.SubSettingsBase.Expressive"
             android:exported="false" />
 
+        <!-- Kernel manager -->
+        <activity android:name=".kernel.KernelManagerActivity"
+            android:label="@string/kernel_manager_title"
+            android:theme="@style/Theme.SubSettingsBase.Expressive"
+            android:exported="false" />
+
+        <activity android:name=".kernel.CoreControlActivity"
+            android:label="@string/kernel_core_control_title"
+            android:theme="@style/Theme.SubSettingsBase.Expressive"
+            android:exported="false" />
+
         <!-- Charging boost from the SystemUI charging ring -->
         <receiver android:name=".fastcharge.FastChargeBoostReceiver"
             android:permission="android.permission.STATUS_BAR_SERVICE"
