@@ -160,6 +160,17 @@
             android:persistent="false"
             android:selectable="false" />
 
+        <Preference
+            android:key="kernel_manager"
+            android:icon="@drawable/ic_kernel_manager"
+            android:title="@string/kernel_manager_title"
+            android:summary="@string/kernel_manager_summary"
+            android:persistent="false">
+            <intent
+                android:targetPackage="org.lineageos.device.settings"
+                android:targetClass="org.lineageos.device.settings.kernel.KernelManagerActivity" />
+        </Preference>
+
     </PreferenceCategory>
 
     <PreferenceCategory

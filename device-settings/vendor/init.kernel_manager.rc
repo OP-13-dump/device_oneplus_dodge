@@ -1,0 +1,54 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# ZRAM backend for the DeviceSettings kernel manager. The app cannot swapoff/
+# swapon itself (CAP_SYS_ADMIN), so it stores the config in persist props and
+# sets sys.device_settings.zram_apply to a fresh value; init rebuilds zram0.
+
+service kernel_manager_zram /vendor/bin/init.kernel_manager.zram.sh ${persist.sys.device_settings.zram_size:-default} ${persist.sys.device_settings.zram_algo:-keep}
+    user root
+    group root system
+    disabled
+    oneshot
+
+on property:sys.device_settings.zram_apply=*
+    start kernel_manager_zram
+
+# Node ownership for the kernel manager (KernelController, system uid).
+# This has to live in a vendor rc: vendor_init may chown/chmod any sysfs
+# type, while init running a system rc may only touch the few AOSP lists
+# (sysfs_devices_system_cpu yes; vendor_sysfs_msm_perf / vendor_sysfs_kgsl no,
+# so those stayed root 0644 and every write failed with EACCES).
+# CPU frequency limits go through msm_performance and GPU limits through kgsl
+# pwrlevels, so the power HAL keeps sole ownership of scaling_min/max_freq
+# and devfreq min/max_freq.
+on boot
+    chown system system /sys/kernel/msm_performance/parameters/cpu_min_freq
+    chown system system /sys/kernel/msm_performance/parameters/cpu_max_freq
+    chmod 0664 /sys/kernel/msm_performance/parameters/cpu_min_freq
+    chmod 0664 /sys/kernel/msm_performance/parameters/cpu_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
+    chown system system /sys/devices/system/cpu/cpu1/online
+    chown system system /sys/devices/system/cpu/cpu2/online
+    chown system system /sys/devices/system/cpu/cpu3/online
+    chown system system /sys/devices/system/cpu/cpu4/online
+    chown system system /sys/devices/system/cpu/cpu5/online
+    chown system system /sys/devices/system/cpu/cpu6/online
+    chown system system /sys/devices/system/cpu/cpu7/online
+    chmod 0664 /sys/devices/system/cpu/cpu1/online
+    chmod 0664 /sys/devices/system/cpu/cpu2/online
+    chmod 0664 /sys/devices/system/cpu/cpu3/online
+    chmod 0664 /sys/devices/system/cpu/cpu4/online
+    chmod 0664 /sys/devices/system/cpu/cpu5/online
+    chmod 0664 /sys/devices/system/cpu/cpu6/online
+    chmod 0664 /sys/devices/system/cpu/cpu7/online
+    chown system system /sys/class/kgsl/kgsl-3d0/max_pwrlevel
+    chown system system /sys/class/kgsl/kgsl-3d0/min_pwrlevel
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/governor
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/max_pwrlevel
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/min_pwrlevel
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/governor
