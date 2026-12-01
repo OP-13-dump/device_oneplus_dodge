@@ -138,6 +138,12 @@
             android:theme="@style/Theme.SubSettingsBase.Expressive"
             android:exported="false" />
 
+        <!-- Charging settings -->
+        <activity android:name=".charging.ChargingSettingsActivity"
+            android:label="@string/charging_settings_title"
+            android:theme="@style/Theme.SubSettingsBase.Expressive"
+            android:exported="false" />
+
         <!-- Kernel manager -->
         <activity android:name=".kernel.KernelManagerActivity"
             android:label="@string/kernel_manager_title"
