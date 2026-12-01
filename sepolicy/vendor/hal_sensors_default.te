@@ -1,0 +1,5 @@
+# Single tap sensor
+hal_client_domain(hal_sensors_default, vendor_hal_oplus_touch)
+binder_call(hal_sensors_default, hal_oplus_touch_aidl)
+
+r_dir_file(hal_sensors_default, vendor_sysfs_touchpanel_tap)
