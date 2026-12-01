@@ -26,3 +26,7 @@
 # app read and execute across all of /vendor.
 /(vendor|odm)/lib(64)?/libaiboost\.so    u:object_r:same_process_hal_file:s0
 /(vendor|odm)/lib(64)?/libaiboost_llm\.so    u:object_r:same_process_hal_file:s0
+
+# Kernel manager ZRAM helper: runs in the domain the QTI post-boot script
+# already uses for swapoff/mkswap/swapon on zram0.
+/vendor/bin/init\.kernel_manager\.zram\.sh    u:object_r:vendor_qti_init_shell_exec:s0

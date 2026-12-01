@@ -21,6 +21,7 @@ android_app {
     ],
 
     required: [
+        "init.kernel_manager.zram.sh",
         "privapp-permissions-device_settings.xml",
     ],
 
