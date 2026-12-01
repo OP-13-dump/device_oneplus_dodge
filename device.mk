@@ -124,8 +124,11 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # Sensors
 # sensors.oplus is listed in hals.conf (UDFPS doze sensor) but was never built.
+# Single tap: synaptics_hbp reports firmware single taps on single_tap_pressed.
 PRODUCT_PACKAGES += \
     sensors.oplus
+
+$(call soong_config_set,oplus_sensors,single_tap_path,/sys/devices/platform/soc/ac0000.qcom$(comma)qupv3_1_geni_se/a90000.spi/spi_master/spi0/spi0.0/synaptics_tcm_hbp.0/single_tap_pressed)
 
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8750-common/common.mk)
