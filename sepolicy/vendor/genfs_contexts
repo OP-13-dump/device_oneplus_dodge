@@ -2,3 +2,4 @@ genfscon proc /ui_soc_decimal u:object_r:oplus_ui_soc_decimal_proc:s0
 
 # Single tap sensor
 genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a90000.spi/spi_master/spi0/spi0.0/synaptics_tcm_hbp.0/single_tap_pressed u:object_r:vendor_sysfs_touchpanel_tap:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a90000.spi/spi_master/spi1/spi1.0/synaptics_tcm_hbp.0/single_tap_pressed u:object_r:vendor_sysfs_touchpanel_tap:s0
