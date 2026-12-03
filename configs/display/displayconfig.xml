@@ -343,7 +343,7 @@
     <screenBrightnessRampDecreaseMaxMillis>1800</screenBrightnessRampDecreaseMaxMillis>
     <screenBrightnessRampIncreaseMaxIdleMillis>1200</screenBrightnessRampIncreaseMaxIdleMillis>
     <screenBrightnessRampDecreaseMaxIdleMillis>3000</screenBrightnessRampDecreaseMaxIdleMillis>
-    <ambientLightHorizonLong>5000</ambientLightHorizonLong>
+    <ambientLightHorizonLong>10000</ambientLightHorizonLong>
     <ambientLightHorizonShort>2000</ambientLightHorizonShort>
     <displayBrightnessChangeThresholds>
         <brighteningThresholds>
