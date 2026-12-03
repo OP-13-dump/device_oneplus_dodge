@@ -299,50 +299,17 @@
     <autoBrightness enabled="true">
         <brighteningLightDebounceMillis>1500</brighteningLightDebounceMillis>
         <darkeningLightDebounceMillis>4000</darkeningLightDebounceMillis>
-        <!-- Shorter ramps for bigger light changes -->
-        <luxDeltaToRampLimits>
-            <point>
-                <luxDelta>0</luxDelta>
-                <rampIncreaseMaxMillis>1500</rampIncreaseMaxMillis>
-                <rampDecreaseMaxMillis>2500</rampDecreaseMaxMillis>
-            </point>
-            <point>
-                <luxDelta>20</luxDelta>
-                <rampIncreaseMaxMillis>1300</rampIncreaseMaxMillis>
-                <rampDecreaseMaxMillis>2200</rampDecreaseMaxMillis>
-            </point>
-            <point>
-                <luxDelta>100</luxDelta>
-                <rampIncreaseMaxMillis>1000</rampIncreaseMaxMillis>
-                <rampDecreaseMaxMillis>1800</rampDecreaseMaxMillis>
-            </point>
-            <point>
-                <luxDelta>500</luxDelta>
-                <rampIncreaseMaxMillis>800</rampIncreaseMaxMillis>
-                <rampDecreaseMaxMillis>1400</rampDecreaseMaxMillis>
-            </point>
-            <point>
-                <luxDelta>2000</luxDelta>
-                <rampIncreaseMaxMillis>500</rampIncreaseMaxMillis>
-                <rampDecreaseMaxMillis>1000</rampDecreaseMaxMillis>
-            </point>
-            <point>
-                <luxDelta>10000</luxDelta>
-                <rampIncreaseMaxMillis>400</rampIncreaseMaxMillis>
-                <rampDecreaseMaxMillis>800</rampDecreaseMaxMillis>
-            </point>
-        </luxDeltaToRampLimits>
     </autoBrightness>
-    <screenBrightnessRampFastDecrease>0.7</screenBrightnessRampFastDecrease>
-    <screenBrightnessRampFastIncrease>0.7</screenBrightnessRampFastIncrease>
-    <screenBrightnessRampSlowDecrease>0.08</screenBrightnessRampSlowDecrease>
-    <screenBrightnessRampSlowIncrease>0.12</screenBrightnessRampSlowIncrease>
-    <screenBrightnessRampSlowDecreaseIdle>0.06</screenBrightnessRampSlowDecreaseIdle>
-    <screenBrightnessRampSlowIncreaseIdle>0.12</screenBrightnessRampSlowIncreaseIdle>
-    <screenBrightnessRampIncreaseMaxMillis>1200</screenBrightnessRampIncreaseMaxMillis>
-    <screenBrightnessRampDecreaseMaxMillis>1800</screenBrightnessRampDecreaseMaxMillis>
-    <screenBrightnessRampIncreaseMaxIdleMillis>1200</screenBrightnessRampIncreaseMaxIdleMillis>
-    <screenBrightnessRampDecreaseMaxIdleMillis>3000</screenBrightnessRampDecreaseMaxIdleMillis>
+    <screenBrightnessRampFastDecrease>0.5</screenBrightnessRampFastDecrease>
+    <screenBrightnessRampFastIncrease>0.5</screenBrightnessRampFastIncrease>
+    <screenBrightnessRampSlowDecrease>0.10</screenBrightnessRampSlowDecrease>
+    <screenBrightnessRampSlowIncrease>0.25</screenBrightnessRampSlowIncrease>
+    <screenBrightnessRampSlowDecreaseIdle>0.10</screenBrightnessRampSlowDecreaseIdle>
+    <screenBrightnessRampSlowIncreaseIdle>0.25</screenBrightnessRampSlowIncreaseIdle>
+    <screenBrightnessRampIncreaseMaxMillis>3000</screenBrightnessRampIncreaseMaxMillis>
+    <screenBrightnessRampDecreaseMaxMillis>4000</screenBrightnessRampDecreaseMaxMillis>
+    <screenBrightnessRampIncreaseMaxIdleMillis>3000</screenBrightnessRampIncreaseMaxIdleMillis>
+    <screenBrightnessRampDecreaseMaxIdleMillis>4000</screenBrightnessRampDecreaseMaxIdleMillis>
     <ambientLightHorizonLong>10000</ambientLightHorizonLong>
     <ambientLightHorizonShort>2000</ambientLightHorizonShort>
     <displayBrightnessChangeThresholds>
