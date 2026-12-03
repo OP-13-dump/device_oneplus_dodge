@@ -128,8 +128,9 @@
          that can be set by the user. -->
     <item type="dimen" name="config_screenBrightnessDimFloat">0.0</item>
 
-    <!-- Ambient pulse brightness -->
-    <item type="dimen" name="config_screenBrightnessDozeFloat">0.2</item>
+    <!-- Ambient pulse brightness, capped by the current screen brightness -->
+    <integer name="config_screenBrightnessDoze">128</integer>
+    <item type="dimen" name="config_screenBrightnessDozeFloat">0.5</item>
 
     <!-- The bounding path of the cutout region of the main built-in display.
          Must either be empty if there is no cutout region, or a string that is parsable by
