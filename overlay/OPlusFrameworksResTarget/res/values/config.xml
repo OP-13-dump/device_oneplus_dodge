@@ -45,7 +45,7 @@
     <!-- No gamma adjustment, as stock -->
     <fraction name="config_autoBrightnessAdjustmentMaxGamma">100%</fraction>
 
-    <!-- Stock lux_table 31, brighter above 100 lux -->
+    <!-- Stock lux_table 31 -->
     <integer-array name="config_autoBrightnessLevels">
         <item>2</item>
         <item>4</item>
@@ -99,28 +99,28 @@
         <item>70</item>
         <item>79</item>
         <item>82</item>
-        <item>100</item>
-        <item>115</item>
-        <item>130</item>
-        <item>145</item>
-        <item>200</item>
-        <item>210</item>
-        <item>220</item>
-        <item>230</item>
-        <item>240</item>
-        <item>250</item>
-        <item>260</item>
-        <item>270</item>
-        <item>280</item>
-        <item>290</item>
-        <item>300</item>
-        <item>450</item>
-        <item>580</item>
-        <item>660</item>
-        <item>740</item>
-        <item>780</item>
-        <item>790</item>
-        <item>797.857666</item>
+        <item>90</item>
+        <item>98</item>
+        <item>106</item>
+        <item>113</item>
+        <item>152</item>
+        <item>160</item>
+        <item>168</item>
+        <item>177</item>
+        <item>185</item>
+        <item>194</item>
+        <item>203</item>
+        <item>212</item>
+        <item>222</item>
+        <item>232</item>
+        <item>243</item>
+        <item>391</item>
+        <item>500</item>
+        <item>545</item>
+        <item>600</item>
+        <item>650</item>
+        <item>720</item>
+        <item>800</item>
     </array>
 
     <!-- Screen brightness used to dim the screen when the user activity
