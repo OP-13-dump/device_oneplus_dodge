@@ -21,7 +21,8 @@
     <!-- Doze brightness sensor -->
     <string name="doze_brightness_sensor_type" translatable="false">qti.sensor.lux_aod</string>
 
-    <!-- Pulse in the panel AOD mode -->
+    <!-- Tap, fingerprint and other gesture pulses stay in the panel AOD mode; notification
+         pulses turn the screen on at the doze brightness. -->
     <bool name="config_dozePulseInDozeState">true</bool>
 
     <!-- Doze brightness per sensor value -->
