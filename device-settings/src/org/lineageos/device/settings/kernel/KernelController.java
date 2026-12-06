@@ -61,6 +61,17 @@ public final class KernelController {
     private static final String GPU_NUM_LEVELS = KGSL_DIR + "/num_pwrlevels";
     private static final String GPU_GOVERNOR = KGSL_DIR + "/devfreq/governor";
     private static final String GPU_GOVERNORS = KGSL_DIR + "/devfreq/available_governors";
+    private static final String GPU_MODEL = KGSL_DIR + "/gpu_model";
+    private static final String GPU_BUSY = KGSL_DIR + "/gpu_busy_percentage";
+    private static final String GPU_CLK = KGSL_DIR + "/gpuclk";
+    private static final String GPU_DEVFREQ_CUR = KGSL_DIR + "/devfreq/cur_freq";
+    private static final String GPU_TEMP = KGSL_DIR + "/temp";
+    private static final String GPU_THERMAL_LEVEL = KGSL_DIR + "/thermal_pwrlevel";
+    private static final String GPU_BUS_SPLIT = KGSL_DIR + "/bus_split";
+    private static final String PROC_STAT = "/proc/stat";
+    private static final String THERMAL_DIR = "/sys/class/thermal";
+    private static final String THERMAL_ZONE_FALLBACK = THERMAL_DIR + "/thermal_zone0/temp";
+    private static volatile List<ThermalZone> sCpuThermalZones;
 
     private static final String ZRAM_DIR = "/sys/block/zram0";
     private static final String ZRAM_DISKSIZE = ZRAM_DIR + "/disksize";
@@ -81,7 +92,9 @@ public final class KernelController {
     private static final String KEY_CPU_GOVERNOR = "km_cpu_governor_"; // + policy
     private static final String KEY_CORE_ONLINE = "km_core_online_"; // + cpu
     private static final String KEY_GPU_MIN = "km_gpu_min";
+    private static final String KEY_GPU_MAX = "km_gpu_max";
     private static final String KEY_GPU_GOVERNOR = "km_gpu_governor";
+    private static final String KEY_GPU_BUS_SPLIT = "km_gpu_bus_split";
 
     public static final String DEFAULT_CPU_GOVERNOR = "walt";
     public static final String DEFAULT_GPU_GOVERNOR = "msm-adreno-tz";
@@ -329,6 +342,171 @@ public final class KernelController {
         return write(coreNode(cpu), online ? "1" : "0");
     }
 
+    /** Current frequency of a single core in kHz, or -1 if offline/unavailable. */
+    public static long getCoreCurrentFreqKhz(int cpu) {
+        if (!isCoreOnline(cpu)) return -1;
+        long cur = parseLong(read(CPU_DIR + "/cpu" + cpu + "/cpufreq/scaling_cur_freq"), -1);
+        if (cur > 0) return cur;
+        return parseLong(read(CPU_DIR + "/cpu" + cpu + "/cpufreq/cpuinfo_cur_freq"), -1);
+    }
+
+    /** Current frequency of the cluster's first online core in kHz, or -1 if all offline. */
+    public static long getClusterCurrentFreqKhz(Cluster c) {
+        for (int cpu : c.cpus) {
+            long khz = getCoreCurrentFreqKhz(cpu);
+            if (khz > 0) return khz;
+        }
+        return parseLong(read(policyNode(c.policy, "scaling_cur_freq")), -1);
+    }
+
+    /** Raw /proc/stat CPU time sample for delta usage calculations. */
+    public static final class CpuStatSample {
+        public final long totalTime;
+        public final long idleTime;
+        public final long[] coreTotal;
+        public final long[] coreIdle;
+
+        CpuStatSample(long totalTime, long idleTime, long[] coreTotal, long[] coreIdle) {
+            this.totalTime = totalTime;
+            this.idleTime = idleTime;
+            this.coreTotal = coreTotal;
+            this.coreIdle = coreIdle;
+        }
+
+        /** Overall CPU usage percentage [0..100], or -1 if insufficient delta. */
+        public int overallUsageSince(CpuStatSample prev) {
+            if (prev == null) return -1;
+            long dTotal = totalTime - prev.totalTime;
+            long dIdle = idleTime - prev.idleTime;
+            if (dTotal <= 0) return -1;
+            return (int) Math.max(0, Math.min(100, Math.round(100.0 * (dTotal - dIdle) / dTotal)));
+        }
+
+        /** Per-core CPU usage percentage [0..100], or -1 if offline/unavailable. */
+        public int coreUsageSince(CpuStatSample prev, int cpu) {
+            if (prev == null || cpu < 0 || cpu >= coreTotal.length || cpu >= prev.coreTotal.length) {
+                return -1;
+            }
+            if (coreTotal[cpu] <= 0 || prev.coreTotal[cpu] <= 0) return -1;
+            long dTotal = coreTotal[cpu] - prev.coreTotal[cpu];
+            long dIdle = coreIdle[cpu] - prev.coreIdle[cpu];
+            if (dTotal <= 0) return -1;
+            return (int) Math.max(0, Math.min(100, Math.round(100.0 * (dTotal - dIdle) / dTotal)));
+        }
+    }
+
+    public static CpuStatSample sampleCpuStats(int cpuCount) {
+        String raw = readAll(PROC_STAT);
+        if (raw == null) return null;
+        long total = 0;
+        long idle = 0;
+        long[] coreTotal = new long[Math.max(cpuCount, 0)];
+        long[] coreIdle = new long[Math.max(cpuCount, 0)];
+        for (String line : raw.split("\n")) {
+            if (line.startsWith("cpu ")) {
+                long[] parsed = parseProcStatTimes(line);
+                if (parsed != null) {
+                    total = parsed[0];
+                    idle = parsed[1];
+                }
+            } else if (line.startsWith("cpu") && line.length() > 3 && Character.isDigit(line.charAt(3))) {
+                int sp = line.indexOf(' ');
+                if (sp > 3) {
+                    int cpu = (int) parseLong(line.substring(3, sp), -1);
+                    if (cpu >= 0 && cpu < coreTotal.length) {
+                        long[] parsed = parseProcStatTimes(line);
+                        if (parsed != null) {
+                            coreTotal[cpu] = parsed[0];
+                            coreIdle[cpu] = parsed[1];
+                        }
+                    }
+                }
+            }
+        }
+        return total > 0 ? new CpuStatSample(total, idle, coreTotal, coreIdle) : null;
+    }
+
+    private static long[] parseProcStatTimes(String line) {
+        String[] parts = line.trim().split("\\s+");
+        if (parts.length < 5) return null;
+        long user = parseLong(parts[1], 0);
+        long nice = parseLong(parts[2], 0);
+        long system = parseLong(parts[3], 0);
+        long idle = parseLong(parts[4], 0);
+        long iowait = parts.length > 5 ? parseLong(parts[5], 0) : 0;
+        long irq = parts.length > 6 ? parseLong(parts[6], 0) : 0;
+        long softirq = parts.length > 7 ? parseLong(parts[7], 0) : 0;
+        long steal = parts.length > 8 ? parseLong(parts[8], 0) : 0;
+        long total = user + nice + system + idle + iowait + irq + softirq + steal;
+        return new long[] {total, idle + iowait};
+    }
+
+    private static final class ThermalZone {
+        final String type;
+        final String tempPath;
+
+        ThermalZone(String type, String tempPath) {
+            this.type = type;
+            this.tempPath = tempPath;
+        }
+    }
+
+    private static List<ThermalZone> getCpuThermalZones() {
+        List<ThermalZone> cached = sCpuThermalZones;
+        if (cached != null) return cached;
+        List<ThermalZone> zones = new ArrayList<>();
+        File[] dirs = new File(THERMAL_DIR).listFiles();
+        if (dirs != null) {
+            for (File dir : dirs) {
+                if (!dir.getName().startsWith("thermal_zone")) continue;
+                String type = read(new File(dir, "type").getAbsolutePath());
+                if (type != null && type.startsWith("cpu-")) {
+                    File temp = new File(dir, "temp");
+                    if (temp.exists()) {
+                        zones.add(new ThermalZone(type, temp.getAbsolutePath()));
+                    }
+                }
+            }
+        }
+        sCpuThermalZones = zones;
+        return zones;
+    }
+
+    private static double parseThermalCelsius(String rawStr) {
+        long raw = parseLong(rawStr, -1);
+        if (raw <= 0) return Double.NaN;
+        if (raw > 1000) return raw / 1000.0;
+        if (raw > 150) return raw / 10.0;
+        return raw;
+    }
+
+    /** Peak CPU temperature in °C across CPU thermal zones, or Double.NaN if unavailable. */
+    public static double getCpuTempCelsius() {
+        double max = Double.NaN;
+        for (ThermalZone zone : getCpuThermalZones()) {
+            double c = parseThermalCelsius(read(zone.tempPath));
+            if (!Double.isNaN(c) && (Double.isNaN(max) || c > max)) {
+                max = c;
+            }
+        }
+        if (!Double.isNaN(max)) return max;
+        return parseThermalCelsius(read(THERMAL_ZONE_FALLBACK));
+    }
+
+    /** Peak temperature in °C for a specific CPU cluster index (cpu-{clusterIndex}-*), or Double.NaN. */
+    public static double getClusterTempCelsius(int clusterIndex) {
+        String prefix = "cpu-" + clusterIndex + "-";
+        double max = Double.NaN;
+        for (ThermalZone zone : getCpuThermalZones()) {
+            if (!zone.type.startsWith(prefix)) continue;
+            double c = parseThermalCelsius(read(zone.tempPath));
+            if (!Double.isNaN(c) && (Double.isNaN(max) || c > max)) {
+                max = c;
+            }
+        }
+        return max;
+    }
+
     private static String coreNode(int cpu) {
         return CPU_DIR + "/cpu" + cpu + "/online";
     }
@@ -386,6 +564,55 @@ public final class KernelController {
     public static boolean setGpuGovernor(String governor) {
         if (TextUtils.isEmpty(governor)) return false;
         return write(GPU_GOVERNOR, governor);
+    }
+
+    public static String getGpuModel() {
+        return read(GPU_MODEL);
+    }
+
+    /** GPU utilization percentage [0..100], or -1 if unavailable. */
+    public static int getGpuUsagePercent() {
+        String raw = read(GPU_BUSY);
+        if (TextUtils.isEmpty(raw)) return -1;
+        int pct = (int) parseLong(raw.replace("%", "").trim(), -1);
+        return (pct >= 0 && pct <= 100) ? pct : -1;
+    }
+
+    /** Current GPU frequency in Hz, or -1 if unavailable. */
+    public static long getGpuCurrentFreqHz() {
+        long hz = parseLong(read(GPU_CLK), -1);
+        if (hz > 0) return hz;
+        return parseLong(read(GPU_DEVFREQ_CUR), -1);
+    }
+
+    /** GPU temperature in °C, or Double.NaN if unavailable. */
+    public static double getGpuTempCelsius() {
+        long raw = parseLong(read(GPU_TEMP), -1);
+        if (raw <= 0) return Double.NaN;
+        if (raw > 1000) return raw / 1000.0;
+        if (raw > 150) return raw / 10.0;
+        return raw;
+    }
+
+    public static String getGpuThermalLevel() {
+        return read(GPU_THERMAL_LEVEL);
+    }
+
+    public static boolean isGpuBusSplitSupported() {
+        String val = read(GPU_BUS_SPLIT);
+        return "0".equals(val) || "1".equals(val);
+    }
+
+    public static boolean isGpuBusSplitWritable() {
+        return FileUtils.isFileWritable(GPU_BUS_SPLIT);
+    }
+
+    public static boolean isGpuBusSplitEnabled() {
+        return "1".equals(read(GPU_BUS_SPLIT));
+    }
+
+    public static boolean setGpuBusSplit(boolean enabled) {
+        return write(GPU_BUS_SPLIT, enabled ? "1" : "0");
     }
 
     // ======================================================================
@@ -521,8 +748,16 @@ public final class KernelController {
         prefs(ctx).edit().putInt(KEY_GPU_MIN, level).apply();
     }
 
+    public static void saveGpuMax(Context ctx, int level) {
+        prefs(ctx).edit().putInt(KEY_GPU_MAX, level).apply();
+    }
+
     public static void saveGpuGovernor(Context ctx, String gov) {
         prefs(ctx).edit().putString(KEY_GPU_GOVERNOR, gov).apply();
+    }
+
+    public static void saveGpuBusSplit(Context ctx, boolean enabled) {
+        prefs(ctx).edit().putBoolean(KEY_GPU_BUS_SPLIT, enabled).apply();
     }
 
     public static boolean isApplyOnBoot(Context ctx) {
@@ -553,6 +788,9 @@ public final class KernelController {
             setGpuMinLevel(getGpuLevels().size() - 1);
             if (getGpuGovernors().contains(DEFAULT_GPU_GOVERNOR)) {
                 setGpuGovernor(DEFAULT_GPU_GOVERNOR);
+            }
+            if (isGpuBusSplitWritable()) {
+                setGpuBusSplit(true);
             }
         }
 
@@ -614,10 +852,15 @@ public final class KernelController {
 
         if (isGpuSupported()) {
             int levels = getGpuLevels().size();
+            int max = p.getInt(KEY_GPU_MAX, -1);
             int min = p.getInt(KEY_GPU_MIN, -1);
+            if (max >= 0 && max < levels) setGpuMaxLevel(max);
             if (min >= 0 && min < levels) setGpuMinLevel(min);
             String gpuGov = p.getString(KEY_GPU_GOVERNOR, null);
             if (gpuGov != null && getGpuGovernors().contains(gpuGov)) setGpuGovernor(gpuGov);
+            if (p.contains(KEY_GPU_BUS_SPLIT) && isGpuBusSplitWritable()) {
+                setGpuBusSplit(p.getBoolean(KEY_GPU_BUS_SPLIT, true));
+            }
         }
 
         for (int cpu = 0; cpu < getCpuCount(); cpu++) {

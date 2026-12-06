@@ -49,9 +49,11 @@ on boot
     chown system system /sys/class/kgsl/kgsl-3d0/max_pwrlevel
     chown system system /sys/class/kgsl/kgsl-3d0/min_pwrlevel
     chown system system /sys/class/kgsl/kgsl-3d0/devfreq/governor
+    chown system system /sys/class/kgsl/kgsl-3d0/bus_split
     chmod 0664 /sys/class/kgsl/kgsl-3d0/max_pwrlevel
     chmod 0664 /sys/class/kgsl/kgsl-3d0/min_pwrlevel
     chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/governor
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/bus_split
 
 on property:sys.boot_completed=1 && property:vendor.post_boot.parsed=1
     # OPlus charger v2 USB OTG switch (registered async after driver probe)

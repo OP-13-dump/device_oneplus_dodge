@@ -22,6 +22,7 @@
     <string name="parts_unavailable">Unavailable</string>
     <string name="parts_write_failed">Could not apply the setting</string>
     <string name="parts_reset_button">Reset</string>
+    <string name="parts_celsius">%1$.1f °C</string>
     <string name="parts_percent">%1$d%%</string>
 
     <!-- Notification slider -->
@@ -328,7 +329,21 @@ Charge limit    Disabled</string>
 
     <string name="kernel_gpu_category_title">GPU</string>
     <string name="kernel_gpu_min_title">GPU minimum frequency</string>
+    <string name="kernel_gpu_max_title">GPU maximum frequency</string>
     <string name="kernel_gpu_governor_title">GPU governor</string>
+    <string name="gpu_manager_title">GPU Manager</string>
+    <string name="gpu_adreno" translatable="false">Adreno 830</string>
+    <string name="gpu_usage">GPU utilization</string>
+    <string name="gpu_temperature">GPU temperature</string>
+    <string name="gpu_thermal_level">Thermal power level</string>
+    <string name="gpu_bus_split">Bus split</string>
+    <string name="gpu_bus_split_summary">Scale GPU memory bandwidth independently</string>
+    <string name="frequency_controls">Frequency controls</string>
+    <string name="current_freq">Current frequency</string>
+    <string name="cpu_live_title">Live CPU status</string>
+    <string name="cpu_usage_title">CPU usage</string>
+    <string name="cpu_temperature">CPU temperature</string>
+    <string name="core_control_live_subtitle">Live core status, frequency and usage</string>
 
     <string name="kernel_zram_category_title">ZRAM</string>
     <string name="kernel_zram_status_title">Status</string>
