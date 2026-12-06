@@ -35,6 +35,7 @@ import org.lineageos.device.settings.fastcharge.FastChargeController;
 import org.lineageos.device.settings.gamebar.GameBar;
 import org.lineageos.device.settings.gamebar.GameBarMonitorService;
 import org.lineageos.device.settings.haptics.OHapticsController;
+import org.lineageos.device.settings.otg.OtgController;
 import org.lineageos.device.settings.utils.FileUtils;
 
 public class DeviceSettingsService extends Service {
@@ -85,6 +86,7 @@ public class DeviceSettingsService extends Service {
         initializeSunlightBoost();
         initializeGameBar();
         initializeHaptics();
+        initializeOtg();
     }
 
     private void initializeSaturation() {
@@ -92,6 +94,14 @@ public class DeviceSettingsService extends Service {
             SaturationController.restore(this);
         } catch (Exception e) {
             Log.e(TAG, "Failed to restore display saturation", e);
+        }
+    }
+
+    private void initializeOtg() {
+        try {
+            OtgController.restoreOnBoot(this);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to restore USB OTG", e);
         }
     }
 
