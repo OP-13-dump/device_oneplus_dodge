@@ -63,6 +63,7 @@
         <!-- Device Settings -->
         <activity
             android:name=".DeviceSettingsActivity"
+            android:label="@string/device_title"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.android.settings.action.EXTRA_SETTINGS" />
@@ -92,6 +93,68 @@
                 android:name="com.android.settings.icon_color_scheme"
                 android:value="grey" />
         </activity>
+
+        <!-- Settings search entry points: one alias per Dodge Hub page -->
+        <activity-alias
+            android:name=".search.Gpu"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="GPU" />
+        </activity-alias>
+        <activity-alias
+            android:name=".search.Cpu"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="CPU" />
+        </activity-alias>
+        <activity-alias
+            android:name=".search.Core"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="CORE" />
+        </activity-alias>
+        <activity-alias
+            android:name=".search.GameBar"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="GAME_BAR" />
+        </activity-alias>
+        <activity-alias
+            android:name=".search.Display"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="DISPLAY" />
+        </activity-alias>
+        <activity-alias
+            android:name=".search.Charging"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="CHARGING" />
+        </activity-alias>
+        <activity-alias
+            android:name=".search.Bypass"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="BYPASS" />
+        </activity-alias>
+        <activity-alias
+            android:name=".search.Slider"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="SLIDER" />
+        </activity-alias>
+        <activity-alias
+            android:name=".search.Haptics"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="HAPTICS" />
+        </activity-alias>
+        <activity-alias
+            android:name=".search.Speaker"
+            android:targetActivity=".DeviceSettingsActivity"
+            android:exported="true">
+            <meta-data android:name="initial_page" android:value="SPEAKER" />
+        </activity-alias>
 
         <service
             android:name=".KeyHandler"
