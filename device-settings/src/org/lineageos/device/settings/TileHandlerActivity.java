@@ -34,6 +34,7 @@ import org.lineageos.device.settings.gamebar.GameBarSettingsActivity;
 import org.lineageos.device.settings.gamebar.GameBarTileService;
 import org.lineageos.device.settings.display.HbmTile;
 import org.lineageos.device.settings.display.PwmTile;
+import org.lineageos.device.settings.display.SaturationTileService;
 import org.lineageos.device.settings.fastcharge.ChargingSpeedTile;
 
 public final class TileHandlerActivity extends Activity {
@@ -47,6 +48,7 @@ public final class TileHandlerActivity extends Activity {
         TILE_ACTIVITY_MAP.put(BypassChargingTile.class.getName(), BypassChargingActivity.class);
         TILE_ACTIVITY_MAP.put(HbmTile.class.getName(), DeviceSettingsActivity.class);
         TILE_ACTIVITY_MAP.put(PwmTile.class.getName(), DeviceSettingsActivity.class);
+        TILE_ACTIVITY_MAP.put(SaturationTileService.class.getName(), DeviceSettingsActivity.class);
         TILE_ACTIVITY_MAP.put(ChargingSpeedTile.class.getName(), DeviceSettingsActivity.class);
     }
 

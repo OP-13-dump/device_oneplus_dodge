@@ -29,6 +29,7 @@ import org.lineageos.device.settings.charging.PdModeController;
 import org.lineageos.device.settings.display.DisplayModeController;
 import org.lineageos.device.settings.display.HbmController;
 import org.lineageos.device.settings.display.PwmController;
+import org.lineageos.device.settings.display.SaturationController;
 import org.lineageos.device.settings.display.SunlightBoostController;
 import org.lineageos.device.settings.fastcharge.FastChargeController;
 import org.lineageos.device.settings.gamebar.GameBar;
@@ -79,10 +80,19 @@ public class DeviceSettingsService extends Service {
         initializePdMode();
         initializeFastCharging();
         initializePwm();
+        initializeSaturation();
         initializeTestTe();
         initializeSunlightBoost();
         initializeGameBar();
         initializeHaptics();
+    }
+
+    private void initializeSaturation() {
+        try {
+            SaturationController.restore(this);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to restore display saturation", e);
+        }
     }
 
     private void initializeHaptics() {
