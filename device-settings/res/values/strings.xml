@@ -18,6 +18,7 @@
     <string name="device_title">Dodge Hub</string>
     <string name="device_summary">Extra settings for OnePlus 13</string>
 
+    <string name="parts_clear_speaker_summary">Play a tone through the built-in speaker</string>
     <string name="parts_unavailable">Unavailable</string>
     <string name="parts_write_failed">Could not apply the setting</string>
     <string name="parts_reset_button">Reset</string>
@@ -367,5 +368,13 @@ Charge limit    Disabled</string>
     <!-- USB OTG -->
     <string name="usb_otg_title">USB OTG</string>
     <string name="usb_otg_summary">Enable USB host mode for connected accessories</string>
+
+    <!-- Clear Speaker -->
+    <string name="clear_speaker_title">Clear Speaker</string>
+    <string name="speaker_cycle_summary">Plays a 30-second tone through the built-in speaker at the current media volume.</string>
+    <string name="speaker_unavailable">Could not play through the built-in speaker</string>
+    <string name="speaker_start">Start</string>
+    <string name="speaker_stop">Stop</string>
+    <string name="speaker_remaining">%1$d s remaining</string>
 
 </resources>
