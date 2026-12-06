@@ -36,6 +36,7 @@ import org.lineageos.device.settings.display.HbmTile;
 import org.lineageos.device.settings.display.PwmTile;
 import org.lineageos.device.settings.display.SaturationTileService;
 import org.lineageos.device.settings.fastcharge.ChargingSpeedTile;
+import org.lineageos.device.settings.otg.OtgTileService;
 
 public final class TileHandlerActivity extends Activity {
     private static final String TAG = "TileHandlerActivity";
@@ -50,6 +51,7 @@ public final class TileHandlerActivity extends Activity {
         TILE_ACTIVITY_MAP.put(PwmTile.class.getName(), DeviceSettingsActivity.class);
         TILE_ACTIVITY_MAP.put(SaturationTileService.class.getName(), DeviceSettingsActivity.class);
         TILE_ACTIVITY_MAP.put(ChargingSpeedTile.class.getName(), DeviceSettingsActivity.class);
+        TILE_ACTIVITY_MAP.put(OtgTileService.class.getName(), DeviceSettingsActivity.class);
     }
 
     @Override

@@ -18,6 +18,7 @@
     <string name="device_title">Dodge Hub</string>
     <string name="device_summary">Extra settings for OnePlus 13</string>
 
+    <string name="parts_unavailable">Unavailable</string>
     <string name="parts_write_failed">Could not apply the setting</string>
     <string name="parts_reset_button">Reset</string>
     <string name="parts_percent">%1$d%%</string>
@@ -362,5 +363,9 @@ Charge limit    Disabled</string>
     <string name="saturation_decrease">−5%</string>
     <string name="saturation_increase">+5%</string>
     <string name="preview_page">Preview image %1$d of %2$d</string>
+
+    <!-- USB OTG -->
+    <string name="usb_otg_title">USB OTG</string>
+    <string name="usb_otg_summary">Enable USB host mode for connected accessories</string>
 
 </resources>
