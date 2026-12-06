@@ -16,11 +16,30 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="device_title">Dodge Hub</string>
-    <string name="device_summary">Extra settings for OnePlus 13</string>
+    <string name="device_summary">Hardware controls and device utilities</string>
 
+    <!-- Dodge Hub Dashboard -->
+    <string name="parts_dashboard_title">@string/device_title</string>
+    <string name="parts_dashboard_subtitle">@string/device_summary</string>
+    <string name="parts_device_name" translatable="false">OnePlus 13</string>
+    <string name="parts_device_chip" translatable="false">Snapdragon 8 Elite · Adreno 830</string>
+    <string name="parts_navigate_back">Navigate back</string>
+    <string name="parts_open_feature">Open %1$s</string>
+    <string name="parts_gpu_manager_summary">GPU frequencies and live statistics</string>
+    <string name="parts_core_control_summary">Choose which CPU cores are online</string>
+    <string name="parts_game_bar_summary">Live overlay for FPS, CPU, GPU and temps</string>
+    <string name="parts_kernel_manager_summary">CPU frequencies, governors and ZRAM</string>
+    <string name="parts_battery_performance">Battery and Performance</string>
+    <string name="parts_system_utilities">System utilities</string>
+    <string name="parts_display_labs_title">Display Labs</string>
+    <string name="parts_display_labs_summary">Saturation, PWM, HBM and sunlight boost</string>
+    <string name="parts_charging_summary">Bypass charging, PD mode and speed</string>
+    <string name="parts_alert_slider_summary">Customize three-position slider actions</string>
+    <string name="parts_ohaptics_summary">Touch haptics, style and intensity</string>
     <string name="parts_clear_speaker_summary">Play a tone through the built-in speaker</string>
     <string name="parts_unavailable">Unavailable</string>
     <string name="parts_write_failed">Could not apply the setting</string>
+    <string name="parts_reset_summary">Restore the values provided by the device at startup.</string>
     <string name="parts_reset_button">Reset</string>
     <string name="parts_celsius">%1$.1f °C</string>
     <string name="parts_percent">%1$d%%</string>
@@ -261,7 +280,7 @@ Charge limit    Disabled</string>
     <string name="game_bar_longpress_timeout_slow">2000ms (Slow)</string>
 
     <!-- Display -->
-    <string name="display_category_title">Display</string>
+    <string name="display_category_title">Panel settings</string>
 
     <!-- One-Pulse PWM (Classic) mode -->
     <string name="onepulse_pwm_mode_title">One-Pulse PWM</string>
@@ -366,12 +385,13 @@ Charge limit    Disabled</string>
     <!-- Slider -->
     <string name="custom_seekbar_reset">Reset to default</string>
 
-    <!-- Generic -->
-    <string name="delete">Delete</string>
-    <string name="delete_message">Remove selected item?</string>
-    <string name="add_app">Add Application</string>
-    <string name="on">On</string>
-    <string name="off">Off</string>
+    <!-- Clear Speaker -->
+    <string name="clear_speaker_title">Clear Speaker</string>
+    <string name="speaker_cycle_summary">Plays a 30-second tone through the built-in speaker at the current media volume.</string>
+    <string name="speaker_unavailable">Could not play through the built-in speaker</string>
+    <string name="speaker_start">Start</string>
+    <string name="speaker_stop">Stop</string>
+    <string name="speaker_remaining">%1$d s remaining</string>
 
     <!-- Display Saturation -->
     <string name="saturation_title">Display saturation</string>
@@ -384,12 +404,30 @@ Charge limit    Disabled</string>
     <string name="usb_otg_title">USB OTG</string>
     <string name="usb_otg_summary">Enable USB host mode for connected accessories</string>
 
-    <!-- Clear Speaker -->
-    <string name="clear_speaker_title">Clear Speaker</string>
-    <string name="speaker_cycle_summary">Plays a 30-second tone through the built-in speaker at the current media volume.</string>
-    <string name="speaker_unavailable">Could not play through the built-in speaker</string>
-    <string name="speaker_start">Start</string>
-    <string name="speaker_stop">Stop</string>
-    <string name="speaker_remaining">%1$d s remaining</string>
+    <!-- Generic -->
+    <string name="delete">Delete</string>
+    <string name="delete_message">Remove selected item?</string>
+    <string name="add_app">Add Application</string>
+    <string name="search_apps">Search apps</string>
+    <string name="loading_apps">Loading apps…</string>
+    <string name="no_matching_apps">No matching apps</string>
+    <string name="usage_access_required_title">Usage access required</string>
+    <string name="usage_access_required_summary">Grant usage access to auto-enable GameBar for selected apps</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+
+    <!-- Settings search keywords -->
+    <string name="search_keywords_hub">dodge, oneplus, device, parts, hub</string>
+    <string name="search_keywords_gpu">gpu, adreno, graphics, frequency, governor, bus split</string>
+    <string name="search_keywords_cpu">kernel, cpu, frequency, governor, zram, swap</string>
+    <string name="search_keywords_core">cpu, cores, hotplug, online, offline</string>
+    <string name="search_keywords_game_bar">gamebar, fps, overlay, performance, monitor</string>
+    <string name="search_keywords_display">display, saturation, color, pwm, dc dimming, hbm, brightness, sunlight</string>
+    <string name="search_keywords_charging">charging, battery, pd, fast charge, supervooc</string>
+    <string name="search_keywords_bypass">bypass, charging, battery, gaming, heat</string>
+    <string name="search_keywords_slider">alert slider, notification slider, ringer, silent, vibrate</string>
+    <string name="search_keywords_haptics">haptics, vibration, keyboard, intensity, feedback</string>
+    <string name="search_keywords_speaker">speaker, clean, water, dust, sound</string>
+    <string name="search_keywords_otg">usb, otg, host, accessory, flash drive</string>
 
 </resources>

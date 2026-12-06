@@ -200,4 +200,7 @@ public class Constants {
     /* USB OTG */
     public static final String NODE_USB_OTG = "/sys/class/oplus_chg/usb/otg_switch";
     public static final String KEY_USB_OTG = "usb_otg_enabled";
+
+    /* Navigation extras */
+    public static final String EXTRA_INITIAL_PAGE = "initial_page";
 }
