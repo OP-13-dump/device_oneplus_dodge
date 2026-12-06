@@ -78,6 +78,13 @@ public final class TileHandlerActivity extends Activity {
         // Check if the tile is mapped to an activity
         if (TILE_ACTIVITY_MAP.containsKey(qsName)) {
             targetIntent.setClass(this, TILE_ACTIVITY_MAP.get(qsName));
+            if (HbmTile.class.getName().equals(qsName)
+                    || PwmTile.class.getName().equals(qsName)
+                    || SaturationTileService.class.getName().equals(qsName)) {
+                targetIntent.putExtra(Constants.EXTRA_INITIAL_PAGE, "DISPLAY");
+            } else if (ChargingSpeedTile.class.getName().equals(qsName)) {
+                targetIntent.putExtra(Constants.EXTRA_INITIAL_PAGE, "CHARGING");
+            }
             Log.i(TAG, "Launching settings activity for QS tile: " + qsName);
         } else {
             // Default: Open app settings for the QS tile's package
