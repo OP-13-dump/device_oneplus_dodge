@@ -52,3 +52,8 @@ on boot
     chmod 0664 /sys/class/kgsl/kgsl-3d0/max_pwrlevel
     chmod 0664 /sys/class/kgsl/kgsl-3d0/min_pwrlevel
     chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/governor
+
+on property:sys.boot_completed=1 && property:vendor.post_boot.parsed=1
+    # OPlus charger v2 USB OTG switch (registered async after driver probe)
+    chown system system /sys/class/oplus_chg/usb/otg_switch
+    chmod 0664 /sys/class/oplus_chg/usb/otg_switch
