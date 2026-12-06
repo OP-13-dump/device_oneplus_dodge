@@ -192,4 +192,7 @@ public class Constants {
     public static final String KEY_HAPTIC_PROFILE = "haptic_profile";
     public static final String KEY_KEYBOARD_HAPTICS = "keyboard_haptics";
     public static final String KEY_VIBRATION_INTENSITY = "vibration_intensity";
+
+    /* Display Saturation */
+    public static final String KEY_DISPLAY_SATURATION = "display_saturation";
 }

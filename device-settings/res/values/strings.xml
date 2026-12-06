@@ -18,6 +18,10 @@
     <string name="device_title">Dodge Hub</string>
     <string name="device_summary">Extra settings for OnePlus 13</string>
 
+    <string name="parts_write_failed">Could not apply the setting</string>
+    <string name="parts_reset_button">Reset</string>
+    <string name="parts_percent">%1$d%%</string>
+
     <!-- Notification slider -->
     <string name="notification_slider_category_title">Alert slider</string>
     <string name="notification_slider_title">Alert slider settings</string>
@@ -347,5 +351,12 @@ Charge limit    Disabled</string>
     <string name="add_app">Add Application</string>
     <string name="on">On</string>
     <string name="off">Off</string>
+
+    <!-- Display Saturation -->
+    <string name="saturation_title">Display saturation</string>
+    <string name="saturation_summary">Adjust color intensity across the display.</string>
+    <string name="saturation_decrease">−5%</string>
+    <string name="saturation_increase">+5%</string>
+    <string name="preview_page">Preview image %1$d of %2$d</string>
 
 </resources>
