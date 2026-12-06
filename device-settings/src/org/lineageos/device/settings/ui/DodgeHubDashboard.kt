@@ -175,7 +175,7 @@ internal fun DodgeHubDashboard(
                 onBackPressed = onBackPressed,
             )
         },
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) { padding ->
         Column(
             modifier = Modifier
@@ -318,8 +318,8 @@ private fun CollapsingHeader(
     }
 
     val headerContainerColor = colorLerp(
-        MaterialTheme.colorScheme.surface,
         MaterialTheme.colorScheme.surfaceContainer,
+        MaterialTheme.colorScheme.surfaceContainerHigh,
         progress,
     )
 
@@ -395,7 +395,10 @@ private fun HeroBanner() {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = ExpressiveShapes.ShapeExtraLarge,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
     ) {
         Row(
             modifier = Modifier
@@ -412,12 +415,12 @@ private fun HeroBanner() {
                 Text(
                     text = stringResource(R.string.parts_device_name),
                     style = ExpressiveTypography.TitleLargeEmphasized,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
                 Text(
                     text = stringResource(R.string.parts_device_chip),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                 )
             }
             Image(
@@ -439,7 +442,7 @@ private fun FeatureCard(
     Card(
         modifier = modifier.expressiveBounceClick(),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = MaterialTheme.colorScheme.surfaceBright,
             contentColor = MaterialTheme.colorScheme.onSurface,
         ),
         shape = ExpressiveShapes.ShapeExtraLarge,
