@@ -40,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.lineageos.device.settings.R
 import org.lineageos.device.settings.brightness.AutoBrightness
+import org.lineageos.device.settings.brightness.AutoBrightness.Tunable
 import java.util.Locale
 import kotlin.math.log10
 import kotlin.math.roundToInt
@@ -51,6 +52,7 @@ internal fun AutoBrightnessScreen(onBack: () -> Unit) {
     val context = LocalContext.current.applicationContext
     var curve by remember { mutableStateOf(AutoBrightness.curve(context)) }
     var memory by remember { mutableIntStateOf(AutoBrightness.memoryMinutes(context)) }
+    var values by remember { mutableStateOf(AutoBrightness.read(context)) }
     val base = remember { AutoBrightness.defaultCurve(context) }
     val lux = rememberAmbientLux(context)
     val autoOn = liveSnapshot(isAutoOn(context), intervalMs = 1000L) { isAutoOn(context) }
@@ -58,6 +60,11 @@ internal fun AutoBrightnessScreen(onBack: () -> Unit) {
     fun setCurve(value: AutoBrightness.Curve) {
         curve = value
         AutoBrightness.setCurve(context, value)
+    }
+
+    fun set(tunable: Tunable, value: Int) {
+        AutoBrightness.set(context, tunable, value)
+        values = AutoBrightness.read(context)
     }
 
     PartsScaffold(R.string.ab_title, onBack) { padding ->
@@ -106,6 +113,54 @@ internal fun AutoBrightnessScreen(onBack: () -> Unit) {
                 }
             }
 
+            ControlSection(stringResource(R.string.ab_response_title)) {
+                SegmentedRow(
+                    options = listOf(
+                        SegmentOption("RELAXED", stringResource(R.string.ab_response_relaxed)),
+                        SegmentOption("BALANCED", stringResource(R.string.ab_response_balanced)),
+                        SegmentOption("QUICK", stringResource(R.string.ab_response_quick)),
+                    ),
+                    selectedKey = AutoBrightness.matchingResponse(values)?.name.orEmpty(),
+                ) {
+                    AutoBrightness.applyResponse(context, AutoBrightness.Response.valueOf(it))
+                    values = AutoBrightness.read(context)
+                }
+                TunableSlider(values, Tunable.BRIGHTEN_DEBOUNCE, R.string.ab_brighten_debounce,
+                    R.string.ab_brighten_debounce_summary, ::seconds, ::set)
+                TunableSlider(values, Tunable.DARKEN_DEBOUNCE, R.string.ab_darken_debounce,
+                    R.string.ab_darken_debounce_summary, ::seconds, ::set)
+                TunableSlider(values, Tunable.HORIZON_SHORT, R.string.ab_horizon_short,
+                    R.string.ab_horizon_short_summary, ::seconds, ::set)
+                TunableSlider(values, Tunable.HORIZON_LONG, R.string.ab_horizon_long,
+                    R.string.ab_horizon_long_summary, ::seconds, ::set)
+                TunableSlider(values, Tunable.SENSOR_RATE, R.string.ab_sensor_rate,
+                    R.string.ab_sensor_rate_summary, ::millis, ::set)
+            }
+
+            ControlSection(stringResource(R.string.ab_sensitivity_title)) {
+                TunableSlider(values, Tunable.BRIGHTEN_MIN_LUX, R.string.ab_brighten_min,
+                    R.string.ab_brighten_min_summary, ::luxValue, ::set)
+                TunableSlider(values, Tunable.DARKEN_MIN_LUX, R.string.ab_darken_min,
+                    R.string.ab_darken_min_summary, ::luxValue, ::set)
+                TunableSlider(values, Tunable.BRIGHTEN_SCALE, R.string.ab_brighten_scale,
+                    R.string.ab_brighten_scale_summary, ::percent, ::set)
+                TunableSlider(values, Tunable.DARKEN_SCALE, R.string.ab_darken_scale,
+                    R.string.ab_darken_scale_summary, ::percent, ::set)
+                TunableSlider(values, Tunable.LEVEL_THRESHOLD, R.string.ab_level_threshold,
+                    R.string.ab_level_threshold_summary, ::percent, ::set)
+            }
+
+            ControlSection(stringResource(R.string.ab_transitions_title)) {
+                TunableSlider(values, Tunable.RAMP_INCREASE, R.string.ab_ramp_increase,
+                    R.string.ab_ramp_increase_summary, ::percentPerSecond, ::set)
+                TunableSlider(values, Tunable.RAMP_DECREASE, R.string.ab_ramp_decrease,
+                    R.string.ab_ramp_decrease_summary, ::percentPerSecond, ::set)
+                TunableSlider(values, Tunable.RAMP_INCREASE_MAX, R.string.ab_ramp_increase_max,
+                    R.string.ab_ramp_increase_max_summary, ::seconds, ::set)
+                TunableSlider(values, Tunable.RAMP_DECREASE_MAX, R.string.ab_ramp_decrease_max,
+                    R.string.ab_ramp_decrease_max_summary, ::seconds, ::set)
+            }
+
             ControlSection(stringResource(R.string.ab_learning_title)) {
                 ValueSlider(
                     title = stringResource(R.string.ab_memory),
@@ -134,11 +189,33 @@ internal fun AutoBrightnessScreen(onBack: () -> Unit) {
                         AutoBrightness.resetAll(context)
                         curve = AutoBrightness.curve(context)
                         memory = AutoBrightness.memoryMinutes(context)
+                        values = AutoBrightness.read(context)
                     },
                 )
             }
+            InfoCard(stringResource(R.string.ab_note))
         }
     }
+}
+
+@Composable
+private fun TunableSlider(
+    values: Map<Tunable, Int>,
+    tunable: Tunable,
+    title: Int,
+    summary: Int,
+    format: (Int) -> String,
+    onChange: (Tunable, Int) -> Unit,
+) {
+    ValueSlider(
+        title = stringResource(title),
+        summary = stringResource(summary) + "\n" +
+            stringResource(R.string.ab_default, format(tunable.default)),
+        value = values[tunable] ?: tunable.default,
+        range = tunable.range,
+        label = format,
+        step = tunable.step,
+    ) { onChange(tunable, it) }
 }
 
 @Composable
@@ -161,12 +238,14 @@ private fun ValueSlider(
     value: Int,
     range: IntRange,
     label: (Int) -> String,
+    step: Int = 1,
     onChange: (Int) -> Unit,
 ) {
+    fun snap(raw: Float) = ((raw / step).roundToInt() * step).coerceIn(range)
     var draft by remember(value) { mutableFloatStateOf(value.toFloat()) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
         Text(
-            text = "$title · ${label(draft.roundToInt())}",
+            text = "$title · ${label(snap(draft))}",
             style = MaterialTheme.typography.bodyLarge,
         )
         Text(
@@ -177,7 +256,7 @@ private fun ValueSlider(
         Slider(
             value = draft,
             onValueChange = { draft = it },
-            onValueChangeFinished = { onChange(draft.roundToInt()) },
+            onValueChangeFinished = { onChange(snap(draft)) },
             valueRange = range.first.toFloat()..range.last.toFloat(),
         )
     }
@@ -264,3 +343,16 @@ private fun screenPercent(context: Context): Int = runCatching {
 
 private fun formatLux(lux: Float) =
     if (lux < 10f) String.format(Locale.US, "%.1f", lux) else lux.roundToInt().toString()
+
+private fun percent(value: Int) = "$value%"
+
+private fun percentPerSecond(value: Int) = "$value%/s"
+
+private fun millis(value: Int) = "$value ms"
+
+private fun luxValue(value: Int) = "$value lx"
+
+private fun seconds(ms: Int): String {
+    val text = String.format(Locale.US, "%.2f", ms / 1000f).trimEnd('0').trimEnd('.')
+    return "$text s"
+}
