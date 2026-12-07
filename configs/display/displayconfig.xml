@@ -272,4 +272,69 @@
          Order matters (xsd sequence): Increase before Decrease. -->
     <screenBrightnessRampIncreaseMaxMillis>3000</screenBrightnessRampIncreaseMaxMillis>
     <screenBrightnessRampDecreaseMaxMillis>4000</screenBrightnessRampDecreaseMaxMillis>
+
+    <!-- Ambient lux hysteresis ported from stock OOS (oplus-services.jar
+         StabilityProcess). Stock builds a wide "large change" window that it
+         acts on quickly, and a narrow "small change" window it acts on once lux
+         has settled. A change inside the small window never moves brightness.
+         AOSP has a single window, so this uses the stock small window:
+         lux +/- 12.5% of the large window's width (20% above 5000 lux), with
+         stock's special 20-40 lux bands. Each band takes the stock value at its
+         geometric midpoint. Percentages are percent of current lux.
+         The brightening minimum stands in for stock's absolute floor
+         (mStableSmallRightMinLux = 4.2 lux for the under-display sensor).
+         Without a floor the 0-lux threshold is 0 and any sensor noise in a
+         dark room brightens the screen. -->
+    <ambientBrightnessChangeThresholds>
+        <brighteningThresholds>
+            <minimum>2.5</minimum>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint><threshold>0</threshold><percentage>28</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>20</threshold><percentage>44</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>25</threshold><percentage>71</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>30</threshold><percentage>87</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>40</threshold><percentage>55</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>60</threshold><percentage>44</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>100</threshold><percentage>34</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>200</threshold><percentage>29</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>300</threshold><percentage>26</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>500</threshold><percentage>22</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>700</threshold><percentage>19</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>1000</threshold><percentage>16</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>1500</threshold><percentage>15</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>2000</threshold><percentage>14</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>3000</threshold><percentage>13.5</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>4000</threshold><percentage>12</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>5000</threshold><percentage>17</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>7000</threshold><percentage>15</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>10000</threshold><percentage>13</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>20000</threshold><percentage>11</percentage></brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </brighteningThresholds>
+        <darkeningThresholds>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint><threshold>0</threshold><percentage>55</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>3</threshold><percentage>28</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>20</threshold><percentage>32</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>25</threshold><percentage>36</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>30</threshold><percentage>49</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>40</threshold><percentage>55</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>60</threshold><percentage>44</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>100</threshold><percentage>34</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>200</threshold><percentage>29</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>300</threshold><percentage>26</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>500</threshold><percentage>22</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>700</threshold><percentage>19</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>1000</threshold><percentage>16</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>1500</threshold><percentage>15</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>2000</threshold><percentage>14</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>3000</threshold><percentage>13.5</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>4000</threshold><percentage>12</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>5000</threshold><percentage>17</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>7000</threshold><percentage>15</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>10000</threshold><percentage>13</percentage></brightnessThresholdPoint>
+                <brightnessThresholdPoint><threshold>20000</threshold><percentage>11</percentage></brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </darkeningThresholds>
+    </ambientBrightnessChangeThresholds>
 </displayConfiguration>

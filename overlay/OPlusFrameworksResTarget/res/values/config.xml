@@ -76,10 +76,17 @@
          hysteresis threshold. -->
     <!-- displayconfig.xml <autoBrightness> overrides these; kept in sync with it -->
     <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
-    <integer name="config_autoBrightnessDarkeningLightDebounce">4000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">2000</integer>
 
     <!-- Light sensor event rate in milliseconds for automatic brightness control. -->
     <integer name="config_autoBrightnessLightSensorRate">200</integer>
+
+    <!-- No gamma adjustment. AOSP's 300% raises the whole lux curve to a power
+         of up to 3 whenever the slider is dragged in auto mode, so one manual
+         tweak shifts brightness at every light level. At 100% the drag only
+         inserts a control point at the current lux, as stock OOS keeps its
+         curve and adjusts locally. -->
+    <fraction name="config_autoBrightnessAdjustmentMaxGamma">100%</fraction>
 
     <!-- How long (ms) a manual brightness set is remembered by the adaptive
          short-term model. AOSP default is 300000 (5 min): drag the slider to
@@ -218,99 +225,10 @@
         <item>800</item>  <!--  40000+ -->
     </array>
 
-    <!-- Array of ambient lux threshold values. This is used for determining hysteresis constraint
-         values by calculating the index to use for lookup and then setting the constraint value
-         to the corresponding value of the array. The new brightening hysteresis constraint value
-         is the n-th element of config_ambientBrighteningThresholds, and the new darkening
-         hysteresis constraint value is the n-th element of config_ambientDarkeningThresholds.
-
-         The (zero-based) index is calculated as follows: (MAX is the largest index of the array)
-         condition                       calculated index
-         value < level[0]                0
-         level[n] <= value < level[n+1]  n+1
-         level[MAX] <= value             MAX+1 -->
-    <integer-array name="config_ambientThresholdLevels">
-        <item>2</item>
-        <item>4</item>
-        <item>6</item>
-        <item>8</item>
-        <item>10</item>
-        <item>15</item>
-        <item>20</item>
-        <item>30</item>
-        <item>40</item>
-        <item>60</item>
-        <item>100</item>
-        <item>200</item>
-        <item>400</item>
-        <item>700</item>
-        <item>1000</item>
-        <item>2000</item>
-        <item>4000</item>
-    </integer-array>
-
-    <!-- Array of hysteresis constraint values for brightening, represented as tenths of a
-         percent. The length of this array is assumed to be one greater than
-         config_ambientThresholdLevels. The brightening threshold is calculated as
-         lux * (1.0f + CONSTRAINT_VALUE). When the current lux is higher than this threshold,
-         the screen brightness is recalculated. See the config_ambientThresholdLevels
-         description for how the constraint value is chosen. -->
-    <!-- Fusion Next Gen is the light source now (content-immune). Drop the
-         interim ~2x glow-mask hysteresis that made ABC ignore normal ambient
-         changes after the first sample. Restore the stock-like curve: modest
-         deadband in near-dark, ~10-15% above ~60 lux.
-         The near-dark end was still carrying the glow-era deadband (2000 =
-         +200%, i.e. lux had to treble before ABC would lift off the minimum),
-         which read as "stuck at min". Fusion already subtracts the panel's own
-         glow, so that margin only has to cover sensor noise now: halve it to
-         +100% at the bottom and taper smoothly into the existing +10% tail. -->
-    <integer-array name="config_ambientBrighteningThresholds">
-        <item>1000</item>
-        <item>800</item>
-        <item>700</item>
-        <item>600</item>
-        <item>500</item>
-        <item>400</item>
-        <item>300</item>
-        <item>250</item>
-        <item>200</item>
-        <item>180</item>
-        <item>150</item>
-        <item>120</item>
-        <item>100</item>
-        <item>100</item>
-        <item>100</item>
-        <item>100</item>
-        <item>100</item>
-        <item>100</item>
-    </integer-array>
-
-    <!-- Array of hysteresis constraint values for darkening, represented as tenths of a
-         percent. The length of this array is assumed to be one greater than
-         config_ambientThresholdLevels. The darkening threshold is calculated as
-         lux * (1.0f - CONSTRAINT_VALUE). When the current lux is lower than this threshold,
-         the screen brightness is recalculated. See the config_ambientThresholdLevels
-         description for how the constraint value is chosen. -->
-    <integer-array name="config_ambientDarkeningThresholds">
-        <item>600</item>
-        <item>600</item>
-        <item>550</item>
-        <item>550</item>
-        <item>500</item>
-        <item>500</item>
-        <item>450</item>
-        <item>450</item>
-        <item>400</item>
-        <item>400</item>
-        <item>380</item>
-        <item>360</item>
-        <item>340</item>
-        <item>320</item>
-        <item>300</item>
-        <item>300</item>
-        <item>280</item>
-        <item>250</item>
-    </integer-array>
+    <!-- Ambient lux hysteresis lives in displayconfig.xml
+         (<ambientBrightnessChangeThresholds>), ported from stock OOS. That block
+         takes precedence over config_ambientThresholdLevels /
+         config_ambient{Brightening,Darkening}Thresholds, so they are not set here. -->
 
     <!-- Array of hysteresis constraint values for brightening, represented as tenths of a
          percent. The length of this array is assumed to be one greater than
