@@ -56,6 +56,14 @@ TARGET_SCREEN_WIDTH := 1440
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946756802996883.xml
 
+# Input
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/keylayout/touchpanel.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/touchpanel.kl
+
+# SurfaceFlinger Refresh Rate
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
+
 # Keymint
 PRODUCT_PACKAGES += \
     android.hardware.security.keymint3-service.strongbox.nxp \
@@ -108,6 +116,11 @@ PRODUCT_COPY_FILES += \
 
 # Sensors
 $(call soong_config_set_bool,OPLUS_SENSORS,ENABLE_FUSIONLIGHT,true)
+$(call soong_config_set,oplus_sensors,fusionlight_frame_sync,true)
+$(call soong_config_set,oplus_sensors,stock_brightness_lux,true)
+
+PRODUCT_PACKAGES += \
+    OplusBrightnessBridge
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \

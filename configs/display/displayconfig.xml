@@ -6,7 +6,7 @@
             <width>1080</width>
             <density>450</density>
         </density>
-        <density>
+        <density default="true">
             <height>3168</height>
             <width>1440</width>
             <density>560</density>
@@ -275,7 +275,8 @@
         </point>
     </screenBrightnessMap>
     <screenBrightnessDefault>0.445126862</screenBrightnessDefault>
-    <highBrightnessMode enabled="true">
+    <!-- HDR boost as stock -->
+    <highBrightnessMode enabled="false">
         <transitionPoint>0.85</transitionPoint>
         <minimumHdrPercentOfScreen>0.1</minimumHdrPercentOfScreen>
         <minimumLux>10000</minimumLux>
@@ -284,251 +285,94 @@
             <timeMaxSecs>300</timeMaxSecs>
             <timeMinSecs>60</timeMinSecs>
         </timing>
+        <sdrHdrRatioMap>
+            <point>
+                <sdrNits>2.000</sdrNits>
+                <hdrRatio>8.000</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>500.000</sdrNits>
+                <hdrRatio>1.500</hdrRatio>
+            </point>
+        </sdrHdrRatioMap>
     </highBrightnessMode>
     <autoBrightness enabled="true">
-        <brighteningLightDebounceMillis>1500</brighteningLightDebounceMillis>
-        <darkeningLightDebounceMillis>1500</darkeningLightDebounceMillis>
-        <luxToBrightnessMapping>
-            <map>
-                <point>
-                    <first>0</first>
-                    <second>0.019674892</second>
-                </point>
-                <point>
-                    <first>2</first>
-                    <second>0.10923963</second>
-                </point>
-                <point>
-                    <first>4</first>
-                    <second>0.15395378</second>
-                </point>
-                <point>
-                    <first>6</first>
-                    <second>0.17845263</second>
-                </point>
-                <point>
-                    <first>8</first>
-                    <second>0.20719333</second>
-                </point>
-                <point>
-                    <first>10</first>
-                    <second>0.22509345</second>
-                </point>
-                <point>
-                    <first>15</first>
-                    <second>0.25062823</second>
-                </point>
-                <point>
-                    <first>20</first>
-                    <second>0.27064815</second>
-                </point>
-                <point>
-                    <first>25</first>
-                    <second>0.28392568</second>
-                </point>
-                <point>
-                    <first>30</first>
-                    <second>0.29649562</second>
-                </point>
-                <point>
-                    <first>40</first>
-                    <second>0.30845514</second>
-                </point>
-                <point>
-                    <first>60</first>
-                    <second>0.33084577</second>
-                </point>
-                <point>
-                    <first>95</first>
-                    <second>0.3495437</second>
-                </point>
-                <point>
-                    <first>100</first>
-                    <second>0.3555145</second>
-                </point>
-                <point>
-                    <first>200</first>
-                    <second>0.37088054</second>
-                </point>
-                <point>
-                    <first>300</first>
-                    <second>0.38551834</second>
-                </point>
-                <point>
-                    <first>400</first>
-                    <second>0.3995179</second>
-                </point>
-                <point>
-                    <first>500</first>
-                    <second>0.41130224</second>
-                </point>
-                <point>
-                    <first>600</first>
-                    <second>0.42429155</second>
-                </point>
-                <point>
-                    <first>700</first>
-                    <second>0.43681934</second>
-                </point>
-                <point>
-                    <first>800</first>
-                    <second>0.44893044</second>
-                </point>
-                <point>
-                    <first>900</first>
-                    <second>0.45921248</second>
-                </point>
-                <point>
-                    <first>1000</first>
-                    <second>0.47064602</second>
-                </point>
-                <point>
-                    <first>1100</first>
-                    <second>0.4817407</second>
-                </point>
-                <point>
-                    <first>1200</first>
-                    <second>0.49254438</second>
-                </point>
-                <point>
-                    <first>1300</first>
-                    <second>0.50436974</second>
-                </point>
-                <point>
-                    <first>1400</first>
-                    <second>0.51460737</second>
-                </point>
-                <point>
-                    <first>1500</first>
-                    <second>0.5258388</second>
-                </point>
-                <point>
-                    <first>1600</first>
-                    <second>0.5367904</second>
-                </point>
-                <point>
-                    <first>1700</first>
-                    <second>0.5474806</second>
-                </point>
-                <point>
-                    <first>1800</first>
-                    <second>0.5590712</second>
-                </point>
-                <point>
-                    <first>1900</first>
-                    <second>0.57038033</second>
-                </point>
-                <point>
-                    <first>2000</first>
-                    <second>0.5825182</second>
-                </point>
-                <point>
-                    <first>2500</first>
-                    <second>0.6212801</second>
-                </point>
-                <point>
-                    <first>3000</first>
-                    <second>0.6573373</second>
-                </point>
-                <point>
-                    <first>3500</first>
-                    <second>0.6902756</second>
-                </point>
-                <point>
-                    <first>4000</first>
-                    <second>0.7231115</second>
-                </point>
-                <point>
-                    <first>5000</first>
-                    <second>0.73723656</second>
-                </point>
-                <point>
-                    <first>6000</first>
-                    <second>0.75902516</second>
-                </point>
-                <point>
-                    <first>10000</first>
-                    <second>0.80862546</second>
-                </point>
-                <point>
-                    <first>20000</first>
-                    <second>0.8444277</second>
-                </point>
-                <point>
-                    <first>30000</first>
-                    <second>0.8784946</second>
-                </point>
-                <point>
-                    <first>50000</first>
-                    <second>0.9422557</second>
-                </point>
-                <point>
-                    <first>80000</first>
-                    <second>1.0</second>
-                </point>
-                <point>
-                    <first>100000</first>
-                    <second>1.0</second>
-                </point>
-                <point>
-                    <first>130000</first>
-                    <second>1.0</second>
-                </point>
-                <point>
-                    <first>150000</first>
-                    <second>1.0</second>
-                </point>
-                <point>
-                    <first>170000</first>
-                    <second>1.0</second>
-                </point>
-                <point>
-                    <first>190000</first>
-                    <second>1.0</second>
-                </point>
-                <point>
-                    <first>230000</first>
-                    <second>1.0</second>
-                </point>
-                <point>
-                    <first>270000</first>
-                    <second>1.0</second>
-                </point>
-            </map>
-        </luxToBrightnessMapping>
+        <brighteningLightDebounceMillis>2500</brighteningLightDebounceMillis>
+        <darkeningLightDebounceMillis>4000</darkeningLightDebounceMillis>
     </autoBrightness>
+    <screenBrightnessRampFastDecrease>0.5</screenBrightnessRampFastDecrease>
+    <screenBrightnessRampFastIncrease>0.5</screenBrightnessRampFastIncrease>
+    <screenBrightnessRampSlowDecrease>0.10</screenBrightnessRampSlowDecrease>
+    <screenBrightnessRampSlowIncrease>0.25</screenBrightnessRampSlowIncrease>
+    <screenBrightnessRampSlowDecreaseIdle>0.10</screenBrightnessRampSlowDecreaseIdle>
+    <screenBrightnessRampSlowIncreaseIdle>0.25</screenBrightnessRampSlowIncreaseIdle>
+    <screenBrightnessRampIncreaseMaxMillis>3000</screenBrightnessRampIncreaseMaxMillis>
+    <screenBrightnessRampDecreaseMaxMillis>4000</screenBrightnessRampDecreaseMaxMillis>
+    <screenBrightnessRampIncreaseMaxIdleMillis>3000</screenBrightnessRampIncreaseMaxIdleMillis>
+    <screenBrightnessRampDecreaseMaxIdleMillis>4000</screenBrightnessRampDecreaseMaxIdleMillis>
+    <ambientLightHorizonLong>10000</ambientLightHorizonLong>
+    <ambientLightHorizonShort>2000</ambientLightHorizonShort>
     <displayBrightnessChangeThresholds>
         <brighteningThresholds>
+            <minimum>0</minimum>
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>0</percentage>
+                    <percentage>10</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>0.5</threshold>
+                    <percentage>8</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </brighteningThresholds>
         <darkeningThresholds>
+            <minimum>0</minimum>
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>0</percentage>
+                    <percentage>10</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>0.5</threshold>
+                    <percentage>8</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </darkeningThresholds>
     </displayBrightnessChangeThresholds>
+    <!-- Wider hysteresis in the dark: at least 3 lux up / 1 lux down -->
     <ambientBrightnessChangeThresholds>
         <brighteningThresholds>
+            <minimum>3</minimum>
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>60</percentage>
+                    <percentage>100</percentage>
                 </brightnessThresholdPoint>
                 <brightnessThresholdPoint>
                     <threshold>10</threshold>
-                    <percentage>30</percentage>
+                    <percentage>60</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>30</threshold>
+                    <percentage>40</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>100</threshold>
+                    <percentage>25</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>1000</threshold>
+                    <percentage>20</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>10000</threshold>
+                    <percentage>15</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </brighteningThresholds>
         <darkeningThresholds>
+            <minimum>1</minimum>
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
@@ -536,6 +380,14 @@
                 </brightnessThresholdPoint>
                 <brightnessThresholdPoint>
                     <threshold>10</threshold>
+                    <percentage>50</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>100</threshold>
+                    <percentage>40</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>1000</threshold>
                     <percentage>30</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
@@ -543,36 +395,64 @@
     </ambientBrightnessChangeThresholds>
     <displayBrightnessChangeThresholdsIdle>
         <brighteningThresholds>
+            <minimum>0</minimum>
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>0</percentage>
+                    <percentage>10</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>0.5</threshold>
+                    <percentage>8</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </brighteningThresholds>
         <darkeningThresholds>
+            <minimum>0</minimum>
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>0</percentage>
+                    <percentage>10</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>0.5</threshold>
+                    <percentage>8</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </darkeningThresholds>
     </displayBrightnessChangeThresholdsIdle>
     <ambientBrightnessChangeThresholdsIdle>
         <brighteningThresholds>
+            <minimum>3</minimum>
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
-                    <percentage>60</percentage>
+                    <percentage>100</percentage>
                 </brightnessThresholdPoint>
                 <brightnessThresholdPoint>
                     <threshold>10</threshold>
-                    <percentage>30</percentage>
+                    <percentage>60</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>30</threshold>
+                    <percentage>40</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>100</threshold>
+                    <percentage>25</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>1000</threshold>
+                    <percentage>20</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>10000</threshold>
+                    <percentage>15</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
         </brighteningThresholds>
         <darkeningThresholds>
+            <minimum>1</minimum>
             <brightnessThresholdPoints>
                 <brightnessThresholdPoint>
                     <threshold>0</threshold>
@@ -580,6 +460,14 @@
                 </brightnessThresholdPoint>
                 <brightnessThresholdPoint>
                     <threshold>10</threshold>
+                    <percentage>50</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>100</threshold>
+                    <percentage>40</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>1000</threshold>
                     <percentage>30</percentage>
                 </brightnessThresholdPoint>
             </brightnessThresholdPoints>
