@@ -708,7 +708,7 @@ public final class KernelController {
         triggerZramApply();
     }
 
-    /** Clears the user config and rebuilds zram0 with the vendor default (75%, lz4). */
+    /** Clears the user config and rebuilds zram0 with the vendor default (50%, lz4). */
     public static void resetZram() {
         SystemProperties.set(PROP_ZRAM_SIZE, "");
         SystemProperties.set(PROP_ZRAM_ALGO, "");
