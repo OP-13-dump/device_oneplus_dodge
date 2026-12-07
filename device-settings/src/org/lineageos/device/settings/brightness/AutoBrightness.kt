@@ -11,13 +11,123 @@ import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
 import androidx.preference.PreferenceManager
+import java.util.Locale
 import kotlin.math.log10
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/** User auto-brightness curve, handed to the display manager. */
+/** User auto-brightness: the curve and the tuning in [SETTING]. */
 object AutoBrightness {
     private const val TAG = "AutoBrightness"
+
+    /** Read by com.android.server.display.AutoBrightnessTuning. */
+    const val SETTING = "penguin_auto_brightness_tuning"
+
+    /** One tuning value; [scale] converts the slider value. */
+    enum class Tunable(
+        val key: String,
+        val default: Int,
+        val range: IntRange,
+        val scale: Float = 1f,
+        val step: Int = 1,
+    ) {
+        BRIGHTEN_DEBOUNCE("brighten_debounce", 2500, 0..10000, step = 250),
+        DARKEN_DEBOUNCE("darken_debounce", 4000, 0..15000, step = 250),
+        HORIZON_SHORT("horizon_short", 2000, 250..10000, step = 250),
+        HORIZON_LONG("horizon_long", 10000, 1000..30000, step = 1000),
+        SENSOR_RATE("sensor_rate", 200, 50..1000, step = 50),
+        BRIGHTEN_SCALE("brighten_scale", 100, 25..300, 0.01f, step = 5),
+        DARKEN_SCALE("darken_scale", 100, 25..200, 0.01f, step = 5),
+        BRIGHTEN_MIN_LUX("brighten_min_lux", 3, 0..30),
+        DARKEN_MIN_LUX("darken_min_lux", 1, 0..20),
+        LEVEL_THRESHOLD("level_threshold", 10, 0..40),
+        RAMP_INCREASE("ramp_increase", 25, 2..100, 0.01f),
+        RAMP_DECREASE("ramp_decrease", 10, 2..100, 0.01f),
+        RAMP_INCREASE_MAX("ramp_increase_max", 3000, 250..10000, step = 250),
+        RAMP_DECREASE_MAX("ramp_decrease_max", 4000, 250..15000, step = 250),
+    }
+
+    /** Ready-made response settings; anything not listed stays at its default. */
+    enum class Response(val values: Map<Tunable, Int>) {
+        RELAXED(
+            mapOf(
+                Tunable.BRIGHTEN_DEBOUNCE to 4000,
+                Tunable.DARKEN_DEBOUNCE to 8000,
+                Tunable.HORIZON_SHORT to 3000,
+                Tunable.HORIZON_LONG to 15000,
+                Tunable.BRIGHTEN_SCALE to 150,
+                Tunable.DARKEN_SCALE to 120,
+                Tunable.BRIGHTEN_MIN_LUX to 5,
+                Tunable.DARKEN_MIN_LUX to 2,
+                Tunable.LEVEL_THRESHOLD to 15,
+                Tunable.RAMP_INCREASE_MAX to 5000,
+                Tunable.RAMP_DECREASE_MAX to 6000,
+            )
+        ),
+        BALANCED(emptyMap()),
+        QUICK(
+            mapOf(
+                Tunable.BRIGHTEN_DEBOUNCE to 750,
+                Tunable.DARKEN_DEBOUNCE to 2000,
+                Tunable.HORIZON_SHORT to 1000,
+                Tunable.HORIZON_LONG to 5000,
+                Tunable.BRIGHTEN_SCALE to 60,
+                Tunable.DARKEN_SCALE to 70,
+                Tunable.BRIGHTEN_MIN_LUX to 1,
+                Tunable.DARKEN_MIN_LUX to 1,
+                Tunable.LEVEL_THRESHOLD to 5,
+                Tunable.RAMP_INCREASE_MAX to 1500,
+                Tunable.RAMP_DECREASE_MAX to 2500,
+            )
+        ),
+    }
+
+    /** The values that make up a response preset. */
+    val responseTunables = Response.entries.flatMap { it.values.keys }.toSet()
+
+    // ----- Timing and thresholds -----
+
+    fun read(context: Context): Map<Tunable, Int> {
+        val raw = Settings.Secure.getStringForUser(
+            context.contentResolver, SETTING, UserHandle.USER_CURRENT,
+        ).orEmpty()
+        val stored = raw.split(';').mapNotNull { pair ->
+            val eq = pair.indexOf('=')
+            if (eq <= 0) return@mapNotNull null
+            val tunable = Tunable.entries.firstOrNull { it.key == pair.substring(0, eq) }
+            val value = pair.substring(eq + 1).toFloatOrNull()
+            if (tunable == null || value == null) null
+            else tunable to (value / tunable.scale).roundToInt().coerceIn(tunable.range)
+        }.toMap()
+        return Tunable.entries.associateWith { stored[it] ?: it.default }
+    }
+
+    fun write(context: Context, values: Map<Tunable, Int>) {
+        val raw = values.filter { (t, v) -> v != t.default }.entries
+            .sortedBy { it.key.ordinal }
+            .joinToString(";") { (t, v) -> "${t.key}=${format(v * t.scale)}" }
+        Settings.Secure.putStringForUser(
+            context.contentResolver, SETTING, raw.ifEmpty { null }, UserHandle.USER_CURRENT,
+        )
+    }
+
+    fun set(context: Context, tunable: Tunable, value: Int) {
+        write(context, read(context) + (tunable to value.coerceIn(tunable.range)))
+    }
+
+    fun applyResponse(context: Context, response: Response) {
+        val values = read(context).toMutableMap()
+        responseTunables.forEach { values[it] = response.values[it] ?: it.default }
+        write(context, values)
+    }
+
+    /** The preset the current values match, or null when they were changed by hand. */
+    fun matchingResponse(values: Map<Tunable, Int>): Response? = Response.entries.firstOrNull { r ->
+        responseTunables.all { values[it] == (r.values[it] ?: it.default) }
+    }
+
+    private fun format(v: Float): String =
+        if (v == v.roundToInt().toFloat()) v.roundToInt().toString() else String.format(Locale.US, "%.3f", v)
 
     // ----- Curve -----
 
@@ -133,6 +243,7 @@ object AutoBrightness {
 
     /** Back to the device's own auto-brightness. */
     fun resetAll(context: Context) {
+        write(context, emptyMap())
         prefs(context).edit().remove(KEY_DARK).remove(KEY_INDOOR).remove(KEY_OUTDOOR)
             .remove(KEY_MEMORY).apply()
         applyCurve(context, Curve(), 0)

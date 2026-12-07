@@ -18,6 +18,7 @@
     <privapp-permissions package="org.lineageos.device.settings">
         <permission name="android.permission.CONFIGURE_DISPLAY_BRIGHTNESS"/>
         <permission name="android.permission.CONTROL_DISPLAY_BRIGHTNESS"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
         <permission name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     </privapp-permissions>
 </permissions>
