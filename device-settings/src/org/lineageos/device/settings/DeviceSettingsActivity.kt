@@ -17,6 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import org.lineageos.device.settings.ui.AlertSliderScreen
+import org.lineageos.device.settings.ui.AutoBrightnessScreen
 import org.lineageos.device.settings.ui.BypassChargingScreen
 import org.lineageos.device.settings.ui.ChargingScreen
 import org.lineageos.device.settings.ui.CoreControlScreen
@@ -36,6 +37,7 @@ internal enum class PartsPage {
     GAME_BAR,
     CPU,
     DISPLAY,
+    AUTO_BRIGHTNESS,
     CHARGING,
     BYPASS,
     SLIDER,
@@ -59,6 +61,7 @@ class DeviceSettingsActivity : ComponentActivity() {
                     page = when (page) {
                         PartsPage.BYPASS -> PartsPage.CHARGING
                         PartsPage.CORE -> PartsPage.CPU
+                        PartsPage.AUTO_BRIGHTNESS -> PartsPage.DISPLAY
                         else -> PartsPage.DASHBOARD
                     }
                 }
@@ -72,7 +75,12 @@ class DeviceSettingsActivity : ComponentActivity() {
                             onBack = backToDashboard,
                             openCoreControl = { page = PartsPage.CORE },
                         )
-                        PartsPage.DISPLAY -> DisplayScreen(backToDashboard)
+                        PartsPage.DISPLAY -> DisplayScreen(
+                            onBack = backToDashboard,
+                            openAutoBrightness = { page = PartsPage.AUTO_BRIGHTNESS },
+                        )
+                        PartsPage.AUTO_BRIGHTNESS ->
+                            AutoBrightnessScreen { page = PartsPage.DISPLAY }
                         PartsPage.CHARGING -> ChargingScreen(
                             onBack = backToDashboard,
                             openBypass = { page = PartsPage.BYPASS },
