@@ -62,7 +62,7 @@ private data class DisplayPanelSnapshot(
 )
 
 @Composable
-internal fun DisplayScreen(onBack: () -> Unit) {
+internal fun DisplayScreen(onBack: () -> Unit, openAutoBrightness: () -> Unit) {
     val context = LocalContext.current.applicationContext
     val prefs = remember(context) { PreferenceManager.getDefaultSharedPreferences(context) }
     val displayModeController = remember(context) { DisplayModeController.getInstance(context) }
@@ -218,6 +218,15 @@ internal fun DisplayScreen(onBack: () -> Unit) {
             }
 
             ControlSection(stringResource(R.string.display_category_title)) {
+                ControlRow(
+                    title = stringResource(R.string.ab_title),
+                    summary = stringResource(R.string.ab_settings_summary),
+                    iconRes = R.drawable.ic_sunlight_boost,
+                    onClick = openAutoBrightness,
+                )
+
+                SettingDivider()
+
                 SwitchRow(
                     title = stringResource(R.string.onepulse_pwm_mode_title),
                     summary = stringResource(R.string.onepulse_pwm_mode_summary),

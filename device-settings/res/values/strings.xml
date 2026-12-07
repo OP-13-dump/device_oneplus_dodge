@@ -426,4 +426,30 @@ Charge limit    Disabled</string>
     <string name="search_keywords_speaker">speaker, clean, water, dust, sound</string>
     <string name="search_keywords_otg">usb, otg, host, accessory, flash drive</string>
 
+    <!-- Auto brightness -->
+    <string name="ab_title">Auto brightness</string>
+    <string name="ab_settings_summary">Curve, speed, sensitivity and transitions</string>
+    <string name="ab_hero_live">%1$s lux · screen at %2$d%%</string>
+    <string name="ab_hero_off">Auto brightness is off</string>
+    <string name="ab_enable_title">Adaptive brightness</string>
+    <string name="ab_enable_summary">Adjust the screen to the light around you</string>
+    <string name="ab_curve_title">Brightness curve</string>
+    <string name="ab_curve_dimmer">Dimmer</string>
+    <string name="ab_curve_stock">Stock</string>
+    <string name="ab_curve_brighter">Brighter</string>
+    <string name="ab_curve_dark">In the dark</string>
+    <string name="ab_curve_dark_summary">Night and dim rooms, below 5 lux</string>
+    <string name="ab_curve_indoor">Indoors</string>
+    <string name="ab_curve_indoor_summary">Lit rooms and offices, 50 to 300 lux</string>
+    <string name="ab_curve_outdoor">Outdoors</string>
+    <string name="ab_curve_outdoor_summary">Daylight and sun, above 3000 lux</string>
+    <string name="ab_learning_title">Learning</string>
+    <string name="ab_memory">Remember my adjustments</string>
+    <string name="ab_memory_summary">How long your brightness slider changes are kept</string>
+    <string name="ab_forget">Forget my adjustments</string>
+    <string name="ab_forget_summary">Clear what was learned from the brightness slider</string>
+    <string name="ab_reset">Reset auto brightness</string>
+    <string name="ab_reset_summary">Go back to the stock curve</string>
+    <string name="ab_memory_default">System default (5 min)</string>
+    <string name="ab_memory_minutes">%1$d min</string>
 </resources>
