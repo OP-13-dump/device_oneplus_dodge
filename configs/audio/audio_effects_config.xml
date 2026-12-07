@@ -20,10 +20,12 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <!-- Liang.Xu@MULTIMEDIA.AUDIOSERVER.FRAMEWORK, 2024/07/10, remove unused effect for vts -->
         <!--library name="quasar" path="libquasar.so"/-->
         <!-- OPLUS_BUG_STABILITY -->
-        <!-- OPLUS SPATIALIZER-->
-        <!-- Liang.Xu@MULTIMEDIA.AUDIOSERVER.EFFECT, 2023/04/18, add for oplus spatializer -->
-        <library name="spatializersw" path="libOplusSpatializerAidl_DKY.so"/>
-        <!-- OPLUS SPATIALIZER END -->
+        <!-- Dolby spatializer -->
+        <library name="spatializersw" path="libswspatializeraidl.so"/>
+        <!-- O-Reality (OPlus AudioX), global output-mix effect driven by AudioEffectCenter -->
+        <library name="oplus_audiox_sw" path="libOplusAudioxAidl.so"/>
+        <!-- Dolby DAP -->
+        <library name="dap" path="libswdapaidl.so"/>
     </libraries>
 
     <effects>
@@ -76,28 +78,12 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <!-- Liang.Xu@MULTIMEDIA.AUDIOSERVER.FRAMEWORK, 2024/07/10, remove unused effect for vts -->
         <!--effect name="quasar" library="quasar" uuid="71d0e2ee-e44d-483d-a809-09e75ee55ecd"/-->
         <!-- OPLUS_BUG_STABILITY -->
-        <!-- Liang.Xu@MULTIMEDIA.AUDIOSERVER.EFFECT, 2023/04/18, add for oplus spatializer -->
-        <effect name="spatializer" library="spatializersw" uuid="de4d6aaf-4e9d-473d-8168-4ce92d50a637"/>
-        <!-- OPLUS SPATIALIZER END -->
+        <effect name="spatializer" library="spatializersw" uuid="ccd4cf09-a79d-46c2-9aae-06a1698d6c8f"/>
+        <effect name="oplusaudiox" library="oplus_audiox_sw" uuid="41f6c0f4-5d8f-11ec-bf63-0242ac130002"/>
+        <effect name="dap" library="dap" uuid="9d4921da-8225-4f29-aefa-39537a04bcaa"
+                type="fa81de0e-588b-11ed-9b6a-0242ac120002"/>
     </effects>
 
-    <postprocess>
-        <stream type="music">
-            <apply effect="music_helper"/>
-        </stream>
-        <stream type="ring">
-            <apply effect="ring_helper"/>
-        </stream>
-        <stream type="alarm">
-            <apply effect="alarm_helper"/>
-        </stream>
-        <stream type="voice_call">
-            <apply effect="voice_helper"/>
-        </stream>
-        <stream type="notification">
-            <apply effect="notification_helper"/>
-        </stream>
-    </postprocess>
     <preprocess>
         <stream type="voice_communication">
             <apply effect="aec"/>
