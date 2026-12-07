@@ -44,11 +44,11 @@ case "$PCT" in
         size_mb=$(( mem_kb / 1024 * PCT / 100 ))
         ;;
     *)
-        # Same formula as configure_zram_parameters(): 75% of the rounded-up
+        # Same formula as configure_zram_parameters(): 50% of the rounded-up
         # RAM size, capped at 6 GiB, lz4.
         PCT=default
         ram_gb=$(( mem_kb / 1048576 + 1 ))
-        size_mb=$(( ram_gb * 1024 * 3 / 4 ))
+        size_mb=$(( ram_gb * 1024 / 2 ))
         [ $size_mb -gt 6144 ] && size_mb=6144
         [ -z "$ALGO" ] && ALGO=lz4
         ;;
