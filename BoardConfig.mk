@@ -30,7 +30,7 @@ TARGET_RECOVERY_UI_MARGIN_HEIGHT := 103
 
 # SEPolicy
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-BOARD_SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
     $(DEVICE_PATH)/sepolicy/private \
     $(DEVICE_PATH)/sepolicy/system_ext/private
 
@@ -38,5 +38,3 @@ BOARD_SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
 include vendor/oneplus/dodge/BoardConfigVendor.mk
 
 BUILD_BROKEN_VENDOR_PROPERTY_NAMESPACE := true
-
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
