@@ -1,0 +1,8 @@
+# Stock grants cameraserver execmem as well.
+#
+# The ~1s execmem denial loop (~24% CPU after boot) that first motivated this
+# rule was not the Qualcomm camera libraries: it was libapsfixup, pulled into
+# cameraserver through libAlgoProcess.so, building RWX hook thunks from its
+# install poller. libapsfixup now skips cameraserver entirely.
+
+allow cameraserver self:process execmem;
