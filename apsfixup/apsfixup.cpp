@@ -1960,7 +1960,24 @@ static void* poller(void*) {
     return nullptr;
 }
 
+// cameraserver also loads libAlgoProcess.so, and with it this library, but the
+// APS pipeline we fix runs in the camera app. Most of our targets never load in
+// cameraserver, so the poller never finishes early there: it rescanned
+// /proc/self/maps every 25 ms for its full ~15 minutes after every boot
+// (~45% of a core) and built RWX thunks that hit execmem denials.
+static bool in_cameraserver() {
+    char buf[64] = {};
+    int fd = open("/proc/self/cmdline", O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return false;
+    ssize_t n = read(fd, buf, sizeof(buf) - 1);
+    close(fd);
+    if (n <= 0) return false;
+    const char* name = strrchr(buf, '/');
+    return strcmp(name ? name + 1 : buf, "cameraserver") == 0;
+}
+
 __attribute__((constructor)) static void apsfixup_init() {
+    if (in_cameraserver()) return;
     LOGI("libapsfixup loaded (pid %d) RAW/HDR/DCIR wrap, TFRSN, qj-uv", getpid());
     try_install();
     pthread_t t;
