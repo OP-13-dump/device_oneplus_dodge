@@ -147,10 +147,12 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.haptic_profile=crisp
 
 # Sensors
-# sensors.oplus is listed in hals.conf (UDFPS doze sensor) but was never built.
-# Single tap: synaptics_hbp reports firmware single taps on single_tap_pressed.
+# sensors.oplus and sensors.udfps are both listed in hals.conf. sensors.udfps
+# carries the UDFPS doze sensor and the single tap sensor: synaptics_hbp
+# reports firmware single taps on single_tap_pressed.
 PRODUCT_PACKAGES += \
-    sensors.oplus
+    sensors.oplus \
+    sensors.udfps
 
 # The touch SPI bus number depends on probe order (spi0/spi1), so go through
 # the stable platform bus link.
