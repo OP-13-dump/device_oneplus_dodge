@@ -321,6 +321,8 @@ blob_fixups: blob_fixups_user_type = {
         .call(set_video_4k120fps_max_zoom_list)
         .call(set_video_dv_120fps_support)
         .call(set_super_text_not_support),
+    'system_ext/lib64/libdolbyproxyandroid.so': blob_fixup()
+        .add_needed('libshim_dolbyproxy.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
