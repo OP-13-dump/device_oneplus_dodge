@@ -8,6 +8,7 @@ package org.lineageos.device.settings.fastcharge;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.SystemProperties;
 import android.provider.Settings;
 import android.util.Log;
 
@@ -142,6 +143,12 @@ public class FastChargeController {
             }
         }
 
+        // Before the node write, so the power HAL never pairs a new node value with an old mode.
+        try {
+            SystemProperties.set(Constants.PROP_USER_COOL_DOWN, value);
+        } catch (RuntimeException e) {
+            Log.e(TAG, "Failed to share the charging mode with the power HAL", e);
+        }
         FileUtils.writeLine(Constants.NODE_FAST_CHARGING, value);
 
         // COOL_DOWN is VOTE_MIN on the VOOC votable: USB temp and friends can hold it
