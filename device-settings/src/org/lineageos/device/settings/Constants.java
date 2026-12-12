@@ -116,6 +116,8 @@ public class Constants {
 
     /* Fast charging current cap */
     public static final String NODE_FAST_CHARGING = "/sys/class/oplus_chg/battery/cool_down";
+    /** Level of the picked charging mode, for the power HAL's thermal cool down. */
+    public static final String PROP_USER_COOL_DOWN = "sys.oplus.charge.user_cool_down";
     public static final String NODE_PD_MODE = "/sys/class/oplus_chg/battery/pd_mode";
     public static final String NODE_PD_CONTRACT = "/sys/class/oplus_chg/battery/pd_contract";
     public static final String NODE_PD_AVAILABLE_POWER = "/sys/class/oplus_chg/battery/pd_available_power";
