@@ -99,6 +99,7 @@ PRODUCT_COPY_FILES += \
 
 # Sensors
 $(call soong_config_set_bool,OPLUS_SENSORS,ENABLE_FUSIONLIGHT,true)
+$(call soong_config_set,oplus_sensors,fusionlight_frame_sync,true)
 
 # SurfaceFlinger Refresh Rate
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
