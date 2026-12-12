@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Added as a DT_NEEDED of libdolbyproxyandroid.so in extract-files.py
+cc_library_shared {
+    name: "libshim_dolbyproxy",
+    srcs: ["libshim_dolbyproxy.cpp"],
+    compile_multilib: "64",
+    system_ext_specific: true,
+}
