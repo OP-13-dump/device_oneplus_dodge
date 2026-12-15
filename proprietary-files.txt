@@ -1485,10 +1485,10 @@ odm/etc/init/dvs-aidl-service.rc
 odm/etc/vintf/manifest/dvs-aidl-service.xml
 odm/etc/media_codecs_dolby_vision.xml:vendor/etc/media_codecs_dolby_vision.xml
 odm/lib64/vendor.dolby.dvs-V1-ndk.so
-my_product/lib64/libdolbyeffect_5.0.so:system_ext/lib64/libdolbyeffect_5.0.so
-my_product/lib64/liboplusdolbyeffect_5.0.so:system_ext/lib64/liboplusdolbyeffect_5.0.so
-system_ext/lib64/libdolbyproxyandroid.so
-system_ext/lib64/libdolbyui.so
+my_product/lib64/libdolbyeffect_5.0.so:system_ext/lib64/libdolbyeffect_5.0.so|6797c839cab76eedd46dfa222caf1bda6e515471
+my_product/lib64/liboplusdolbyeffect_5.0.so:system_ext/lib64/liboplusdolbyeffect_5.0.so|3e74adad95a1eeaf9ca67771f839b574d684fd63
+system_ext/lib64/libdolbyproxyandroid.so|04c37e7e03b120e4bbd7fa81b403ccfbddd56fdd|ef7e7db9df9cf5e308da53a6189fd1625e2e28fe
+system_ext/lib64/libdolbyui.so|5237f2ff023c2b183fecf6b0b711abc64f0ae76b
 
 # EVA firmware
 vendor/firmware/evass.b00
