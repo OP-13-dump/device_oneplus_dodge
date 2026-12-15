@@ -42,6 +42,12 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.audio.dolby.dax.support=true \
     ro.vendor.audio.dolby.surround.enable=true
 
+# Camera
+TARGET_EXCLUDES_APERTURE := true
+
+PRODUCT_PACKAGES += \
+    libapsfixup
+
 # Boot animation
 TARGET_SCREEN_HEIGHT := 3168
 TARGET_SCREEN_WIDTH := 1440
@@ -128,8 +134,34 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set_bool,OPLUS_LINEAGE_VIBRATOR_HAL,USE_EFFECT_STREAM,true)
 
+# COS cloud AI (Gallery) builds its request headers from these
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.build.version.oplusrom=V17.0.0
+
+PRODUCT_COPY_FILES += $(foreach f,$(wildcard $(LOCAL_PATH)/properties/product/region/*.prop), \
+    $(f):$(TARGET_COPY_OUT_PRODUCT)/etc/region/$(notdir $(f)))
+
+# ProXDR
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.sys.feature.hdr_vision_app=1 \
+    persist.sys.feature.localhdr_version=2 \
+    persist.sys.feature.screen_multi_bits=10 \
+    persist.sys.feature.support.edrlistener=true \
+    persist.sys.feature.uhdr.support=true
+
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8750-common/common.mk)
 
+# Gralloc
+$(call soong_config_set_bool,qtidisplay,camera_yuv_420_888_nv12,true)
+
+# Real-time 1080p120 camera configs, declared before dodge-vendor.mk so they win
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/camera/oplus_camera_config:$(TARGET_COPY_OUT_ODM)/etc/camera/config/oplus_camera_config \
+    $(LOCAL_PATH)/camera/camera_unit_feature_config.protobuf:$(TARGET_COPY_OUT_ODM)/etc/camera/config/camera_unit_feature_config.protobuf
+
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/dodge/dodge-vendor.mk)
+
+# OPlus Camera
+$(call inherit-product-if-exists, vendor/oplus/camera/dodge/opluscamera.mk)
