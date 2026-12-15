@@ -23,14 +23,13 @@ fi
 case "$choice" in
     [yY]*|1)
         echo "Removing existing Dolby,hardware/oplus and vendor/oplus/camera..."
-        rm -rf hardware/oplus vendor/oplus/camera hardware/dolby vendor/oneplus/
+        rm -rf hardware/oplus vendor/oplus/camera hardware/dolby vendor/oneplus/ packages/apps/LunarisDolby
         echo "Cloning dodge repos for Dolby,hardware/oplus, vendor/oplus/camera, vendor/oneplus/*..."
 	git clone -b 16.2 https://gitlab.com/NoCache-69/proprietary_vendor_oneplus_dodge.git vendor/oneplus/dodge
 	git clone -b 16.2 https://github.com/OP-13-dump/vendor_oneplus_sm8750-common vendor/oneplus/sm8750-common
 	git clone -b 16.2 https://github.com/OP-13-dump/vendor_oneplus_ir vendor/oneplus/ir
         git clone -b 16.2 https://github.com/OP-13-dump/hardware_oplus hardware/oplus
-	git clone -b 16.2 https://github.com/OP-13-dump/vendor_oneplus_dolby.git vendor/oneplus/dolby
-	git clone -b 16.2 https://github.com/OP-13-dump/packages_apps_LunarisDolby packages/apps/LunarisDolby
+	git clone -b 16.2 https://github.com/OP-13-dump/hardware_dolby hardware/dolby
         git clone -b 16.2 https://github.com/OP-13-dump/vendor_oplus_camera.git vendor/oplus/camera
         git clone -b 16.2 https://gitlab.com/NoCache-69/vendor_oplus_camera.git vendor/oplus/camera/camera
         ;;
