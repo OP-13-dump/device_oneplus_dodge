@@ -222,9 +222,15 @@ public final class KernelController {
         return arr;
     }
 
-    /** Available frequencies (kHz), ascending, de-duplicated. */
+    /**
+     * Available frequencies (kHz), ascending, de-duplicated. Since 6.12 the
+     * SCMI cpufreq driver marks every OPP above the sustained frequency as a
+     * boost OPP and lists it in scaling_boost_frequencies instead (4.32 GHz on
+     * the prime cluster). Boost is on, so the policy still reaches them.
+     */
     public static List<Long> getCpuFrequencies(int policy) {
-        return parseFreqs(read(policyNode(policy, "scaling_available_frequencies")));
+        return parseFreqs(read(policyNode(policy, "scaling_available_frequencies"))
+                + " " + read(policyNode(policy, "scaling_boost_frequencies")));
     }
 
     public static List<String> getCpuGovernors(int policy) {
