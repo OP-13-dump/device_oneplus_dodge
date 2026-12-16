@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright (C) 2016-2023 crDroid Android Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="device_title">Dodge Hub</string>
+    <string name="device_summary">Hardware controls and device utilities</string>
+
+    <!-- Dodge Hub Dashboard -->
+    <string name="parts_dashboard_title">@string/device_title</string>
+    <string name="parts_dashboard_subtitle">@string/device_summary</string>
+    <string name="parts_device_name" translatable="false">OnePlus 13</string>
+    <string name="parts_device_chip" translatable="false">Snapdragon 8 Elite · Adreno 830</string>
+    <string name="parts_navigate_back">Navigate back</string>
+    <string name="parts_open_feature">Open %1$s</string>
+    <string name="parts_gpu_manager_summary">GPU frequencies and live statistics</string>
+    <string name="parts_core_control_summary">Choose which CPU cores are online</string>
+    <string name="parts_game_bar_summary">Live overlay for FPS, CPU, GPU and temps</string>
+    <string name="parts_kernel_manager_summary">CPU frequencies, governors and ZRAM</string>
+    <string name="parts_battery_performance">Battery and Performance</string>
+    <string name="parts_system_utilities">System utilities</string>
+    <string name="parts_display_labs_title">Display Labs</string>
+    <string name="parts_display_labs_summary">Saturation, PWM, HBM and sunlight boost</string>
+    <string name="parts_charging_summary">Bypass charging, PD mode and speed</string>
+    <string name="parts_alert_slider_summary">Customize three-position slider actions</string>
+    <string name="parts_ohaptics_summary">Touch haptics, style and intensity</string>
+    <string name="parts_clear_speaker_summary">Play a tone through the built-in speaker</string>
+    <string name="parts_unavailable">Unavailable</string>
+    <string name="parts_write_failed">Could not apply the setting</string>
+    <string name="parts_reset_summary">Restore the values provided by the device at startup.</string>
+    <string name="parts_reset_button">Reset</string>
+    <string name="parts_celsius">%1$.1f °C</string>
+    <string name="parts_percent">%1$d%%</string>
+
+    <!-- Notification slider -->
+    <string name="notification_slider_category_title">Alert slider</string>
+    <string name="notification_slider_title">Alert slider settings</string>
+    <string name="notification_slider_selection_dialog_title">Action</string>
+    <string name="notification_slider_top_position">Top position</string>
+    <string name="notification_slider_middle_position">Middle position</string>
+    <string name="notification_slider_bottom_position">Bottom position</string>
+    <string name="notification_slider_mode_total_silence">Total silence</string>
+    <string name="notification_slider_mode_alarms_only">Alarms only</string>
+    <string name="notification_slider_mode_priority_only">Priority only</string>
+    <string name="notification_slider_mode_none">All</string>
+    <string name="notification_slider_usage_title">Use slider for</string>
+    <string name="notification_slider_for_notification">Notification</string>
+    <string name="notification_slider_for_flashlight">Flashlight</string>
+    <string name="notification_slider_for_brightness">Brightness</string>
+    <string name="notification_slider_for_rotation">Rotation</string>
+    <string name="notification_slider_for_ringer">Ringer</string>
+    <string name="notification_slider_for_notification_ringer">Notification and ringer</string>
+    <string name="notification_slider_for_applaunch">Launch app</string>
+    <string name="notification_slider_applaunch_launch">Launch app</string>
+    <string name="notification_slider_app_none">No app selected</string>
+    <string name="notification_slider_app_dialog_title">Select app</string>
+    <string name="notification_slider_app_clear">Clear</string>
+    <string name="notification_slider_flashlight_off">Off</string>
+    <string name="notification_slider_flashlight_on">On</string>
+    <string name="notification_slider_flashlight_blink">Blink</string>
+    <string name="notification_slider_brightness_auto">Auto</string>
+    <string name="notification_slider_brightness_brightest">Brightest</string>
+    <string name="notification_slider_brightness_darkest">Darkest</string>
+    <string name="notification_slider_rotation_auto">Auto</string>
+    <string name="notification_slider_rotation_portrait">Portrait</string>
+    <string name="notification_slider_rotation_landscape_90">Landscape (90°)</string>
+    <string name="notification_slider_rotation_landscape_270">Landscape (270°)</string>
+    <string name="notification_slider_ringer_normal">Normal</string>
+    <string name="notification_slider_ringer_vibrate">Vibrate</string>
+    <string name="notification_slider_ringer_silent">Silent</string>
+
+    <!-- Gaming category -->
+    <string name="gaming_category_title">Gaming</string>
+    <string name="gaming_category_summary">Extra settings for gamers</string>
+
+    <!-- Battery category -->
+    <string name="battery_category_title">Battery &amp; performance</string>
+    <string name="charging_settings_title">Charging settings</string>
+    <string name="charging_settings_summary">Bypass charging, PD mode, charging speed and status</string>
+    <string name="charging_speed_title">Charging speed</string>
+    <string name="charging_speed_summary">Configure charging speed limit</string>
+    <string name="charging_speed_default">Default (40W)</string>
+    <string name="charging_speed_fast">Fast charge (100W)</string>
+    <string name="charging_speed_night">Night mode (10W)</string>
+    <string name="charging_speed_option_night">Night (10W)</string>
+    <string name="charging_speed_option_default">Default (40W)</string>
+    <string name="charging_speed_option_fast">Fast (100W)</string>
+
+    <string name="pd_mode_title">PD mode</string>
+    <string name="pd_mode_automatic">Automatic</string>
+    <string name="pd_mode_fixed">Fixed PD</string>
+    <string name="pd_mode_5v">5V only</string>
+    <string name="charging_status_title">Charging status</string>
+    <string name="charging_status_disconnected">Protocol        Not connected
+PD mode         Automatic
+Contract        —
+Available       —
+Actual input    —
+Power draw      —
+Battery         —
+Battery temp    —
+Bypass          Disabled
+Charge limit    Disabled</string>
+
+    <!-- Bypass chargings -->
+    <string name="bypass_charging_category_title" translatable="false">@string/bypass_charging_title</string>
+    <string name="bypass_charging_title">Bypass charging</string>
+    <string name="bypass_charging_summary">Supply power directly to the phone</string>
+    <string name="bypass_charging_info_title">Bypass charging supplies power directly to the board, instead of the battery, helping to reduce device heat, when running demanding applications like games.</string>
+    <string name="bypass_charging_unavailable">Bypass charging is not supported on this device</string>
+    <string name="bypass_charging_enabled">Enabled</string>
+    <string name="bypass_charging_disabled">Disabled</string>
+    <string name="bypass_charging_error">It was not possible to change Bypass Charging status. Please, try again later.</string>
+    <string name="bypass_charging_target_title">Target level</string>
+    <string name="bypass_charging_target_summary">Battery will charge until it reaches target level, then bypass charging will be activated.</string>
+    <string name="bypass_charging_waiting">Waiting for target level</string>
+    <string name="bypass_charging_waiting_for_target">Waiting to reach %d%%</string>
+    <string name="bypass_charging_waiting_for_app">Waiting to reach %2$d%% for %1$s</string>
+    <string name="bypass_charging_waiting_for_app_fallback">Waiting to reach %d%% for app</string>
+    <string name="bypass_charging_progress">Charging: %1$d%% / %2$d%%</string>
+    <string name="bypass_charging_progress_for_app">Charging for %3$s: %1$d%% / %2$d%%</string>
+    <string name="bypass_charging_progress_for_app_fallback">Charging for app: %1$d%% / %2$d%%</string>
+    <string name="bypass_charging_app_picker_title">Auto-enable bypass charging for the following apps</string>
+    <string name="add_bypass_charging_package_title">Add app to the bypass list</string>
+    <string name="bypass_app_monitor_title">Bypass charging monitor service</string>
+    <string name="bypass_app_monitor_desc">Checking if bypass charging should be enabled for currently active app</string>
+    <!-- Bypass notification text -->
+    <string name="bypass_notif_idle">Status: idle</string>
+    <!-- Global ON -->
+    <string name="bypass_notif_global_on">
+    Status: on&#10;Bypass mode: global
+    </string>
+    <!-- Global WAITING: args = target, current -->
+    <string name="bypass_notif_global_waiting">
+    Status: waiting for target&#10;Target: %1$d%%&#10;Current battery level: %2$d%%&#10;Bypass mode: global
+    </string>
+    <!-- App list present but no bypass app in foreground -->
+    <string name="bypass_notif_waiting_app">
+    Status: waiting for app&#10;Bypass mode: bypass list
+    </string>
+    <!-- App WAITING: args = appLabel, target, current -->
+    <string name="bypass_notif_app_waiting">
+    Status: waiting for target for %1$s&#10;Target: %2$d%%&#10;Current battery level: %3$d%%&#10;Bypass mode: bypass list
+    </string>
+    <!-- App ON: args = appLabel -->
+    <string name="bypass_notif_app_on">
+    Status: on for %1$s&#10;Bypass mode: bypass list
+    </string>
+    <!-- Bypass charging manager notification lines -->
+    <string name="bc_status_on">Status: on</string>
+    <string name="bc_status_waiting_for_target">Status: waiting for target</string>
+    <string name="bc_status_waiting_for_target_for_app">Status: waiting for target for %1$s</string>
+    <string name="bc_status_on_for_app">Status: on for %1$s</string>
+    <string name="bc_status_waiting_for_app">Status: waiting for app</string>
+    <string name="bc_status_idle">Status: idle</string>
+    <string name="bc_target_with_value">Target: %1$d%%</string>
+    <string name="bc_current_level_with_value">Current battery level: %1$d%%</string>
+    <string name="bc_mode_global">Bypass mode: global</string>
+    <string name="bc_mode_list">Bypass mode: bypass list</string>
+
+    <!-- Custom seekbar -->
+
+    <!-- GameBar -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">Enable the system overlay (FPS, Temp, etc.)</string>
+    <string name="game_bar_intro">Show a live overlay with FPS, temperatures and CPU, GPU and memory usage while you play, so you can keep an eye on how your games are running.</string>
+    <string name="overlay_permission_required">Overlay permission is required</string>
+    <string name="overlay_permission_granted">Overlay permission granted</string>
+    <string name="overlay_permission_denied">Overlay permission denied</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Toggle the game overlay</string>
+    <string name="game_bar_overlay_features_title">Overlay Features</string>
+    <string name="game_bar_enable">Enable GameBar Overlay</string>
+    <string name="game_bar_stats_display">Stats Display</string>
+    <string name="game_bar_fps_enable">FPS</string>
+    <string name="game_bar_fps_enable_summary">Show current frames per second</string>
+    <string name="game_bar_fps_method_title">FPS Measurement Method</string>
+    <string name="game_bar_fps_method_select_title">Select FPS Method</string>
+    <string name="game_bar_fps_method_select_summary">Choose between the New API method (default) and Legacy Sysfs</string>
+    <string name="game_bar_temp_enable">Battery Temperature</string>
+    <string name="game_bar_temp_enable_summary">Show device battery temperature</string>
+    <string name="game_bar_cpu_usage_enable">CPU Usage</string>
+    <string name="game_bar_cpu_usage_enable_summary">Show CPU usage percentage</string>
+    <string name="game_bar_cpu_clock_enable">CPU Clock Speeds</string>
+    <string name="game_bar_cpu_clock_enable_summary">Show CPU clock speeds for each core</string>
+    <string name="game_bar_cpu_temp_enable">CPU Temperature</string>
+    <string name="game_bar_cpu_temp_enable_summary">Show CPU temperature from thermal zone</string>
+    <string name="game_bar_ram_enable">RAM Usage</string>
+    <string name="game_bar_ram_enable_summary">Show RAM usage in MB</string>
+    <string name="game_bar_gpu_usage_enable">GPU Usage</string>
+    <string name="game_bar_gpu_usage_enable_summary">Show GPU usage percentage</string>
+    <string name="game_bar_gpu_clock_enable">GPU Clock Speed</string>
+    <string name="game_bar_gpu_clock_enable_summary">Show current GPU frequency</string>
+    <string name="game_bar_gpu_temp_enable">GPU Temperature</string>
+    <string name="game_bar_gpu_temp_enable_summary">Show GPU temperature</string>
+    <string name="game_bar_customization_title">Customization</string>
+    <string name="game_bar_ui_customization">UI Customization</string>
+    <string name="game_bar_position">Overlay Position</string>
+    <string name="game_bar_position_summary">Select where the overlay appears on screen</string>
+    <string name="game_bar_reset_position">Reset Position</string>
+    <string name="game_bar_reset_position_summary">Return overlay to top-left corner</string>
+    <string name="game_bar_split_mode">Layout Mode</string>
+    <string name="game_bar_split_config_title">Split Config</string>
+    <string name="game_bar_split_mode_summary">Choose how stats are arranged (Stacked or Side-by-Side)</string>
+    <string name="game_bar_text_size">Text Size</string>
+    <string name="game_bar_text_size_summary">Adjust overlay text size (toggle overlay to preview)</string>
+    <string name="game_bar_background_alpha">Background Transparency</string>
+    <string name="game_bar_background_alpha_summary">Adjust overlay background opacity (0-100%)</string>
+    <string name="game_bar_corner_radius">Corner Radius</string>
+    <string name="game_bar_corner_radius_summary">Adjust how rounded overlay corners are</string>
+    <string name="game_bar_padding">Padding</string>
+    <string name="game_bar_padding_summary">Adjust space around stats</string>
+    <string name="game_bar_item_spacing">Item Spacing</string>
+    <string name="game_bar_item_spacing_summary">Adjust spacing between stat lines</string>
+    <string name="game_bar_title_color">Title Color</string>
+    <string name="game_bar_title_color_summary">Color for the labels</string>
+    <string name="game_bar_value_color">Value Color</string>
+    <string name="game_bar_value_color_summary">Color for the numeric values</string>
+    <string name="game_bar_update_interval">Update Interval</string>
+    <string name="game_bar_update_interval_summary">How often overlay refreshes values (milliseconds)</string>
+    <string name="game_bar_gesture_title">Overlay Gesture Controls</string>
+    <string name="game_bar_gestures">Gesture Controls</string>
+    <string name="game_bar_single_tap_toggle">Single Tap Toggle</string>
+    <string name="game_bar_single_tap_toggle_summary">Tap overlay to switch between stacked and side-by-side layout</string>
+    <string name="game_bar_doubletap_capture">Double Tap Capture</string>
+    <string name="game_bar_doubletap_capture_summary">Double-tap overlay to start/stop capture logs</string>
+    <string name="game_bar_longpress_enable">Long Press Settings</string>
+    <string name="game_bar_longpress_enable_summary">Long-press overlay to open GameBar settings</string>
+    <string name="game_bar_longpress_timeout">Long Press Duration</string>
+    <string name="game_bar_longpress_timeout_summary">How long to hold before settings open (milliseconds)</string>
+    <string name="game_bar_capture_title">Capture Logs</string>
+    <string name="game_bar_data_capture">Data Capture</string>
+    <string name="game_bar_capture_start">Start Logging</string>
+    <string name="game_bar_capture_start_summary">Begin capturing FPS and performance metrics</string>
+    <string name="game_bar_capture_stop">Stop Logging</string>
+    <string name="game_bar_capture_stop_summary">Stop capturing performance data</string>
+    <string name="game_bar_capture_export">Export Log Data</string>
+    <string name="game_bar_capture_export_summary">Save captured data as CSV file</string>
+    <string name="game_bar_auto_enable_title">Auto-Enable Apps for GameBar</string>
+    <string name="game_bar_add_packages_summary">Add apps that should auto-enable GameBar</string>
+    <string name="game_bar_applications">Applications</string>
+    <string name="game_bar_position_top_left">Top Left</string>
+    <string name="game_bar_position_top_center">Top Center</string>
+    <string name="game_bar_position_top_right">Top Right</string>
+    <string name="game_bar_position_bottom_left">Bottom Left</string>
+    <string name="game_bar_position_bottom_center">Bottom Center</string>
+    <string name="game_bar_position_bottom_right">Bottom Right</string>
+    <string name="game_bar_position_draggable">Draggable</string>
+    <string name="game_bar_split_mode_stacked">Stacked (Vertical)</string>
+    <string name="game_bar_split_mode_side_by_side">Side-by-Side (Horizontal)</string>
+    <string name="game_bar_color_white">White</string>
+    <string name="game_bar_color_black">Black</string>
+    <string name="game_bar_color_red">Red</string>
+    <string name="game_bar_color_green">Green</string>
+    <string name="game_bar_color_blue">Blue</string>
+    <string name="game_bar_color_yellow">Yellow</string>
+    <string name="game_bar_color_cyan">Cyan</string>
+    <string name="game_bar_color_magenta">Magenta</string>
+    <string name="game_bar_color_light_gray">Light Gray</string>
+    <string name="game_bar_color_dark_gray">Dark Gray</string>
+    <string name="game_bar_update_interval_fast">500ms (Fast)</string>
+    <string name="game_bar_update_interval_normal">1000ms (Normal)</string>
+    <string name="game_bar_update_interval_slow">2000ms (Slow)</string>
+    <string name="game_bar_update_interval_very_slow">3000ms (Very Slow)</string>
+    <string name="game_bar_longpress_timeout_very_fast">500ms (Very Fast)</string>
+    <string name="game_bar_longpress_timeout_fast">1000ms (Fast)</string>
+    <string name="game_bar_longpress_timeout_normal">1500ms (Normal)</string>
+    <string name="game_bar_longpress_timeout_slow">2000ms (Slow)</string>
+
+    <!-- Display -->
+    <string name="display_category_title">Panel settings</string>
+
+    <!-- One-Pulse PWM (Classic) mode -->
+    <string name="onepulse_pwm_mode_title">One-Pulse PWM</string>
+    <string name="onepulse_pwm_mode_summary">Enable One-Pulse (high frequency) PWM to reduce display flicker at mid or high brightness levels</string>
+
+    <!-- HBM -->
+    <string name="hbm_category_title" translatable="false">@string/hbm_title</string>
+    <string name="hbm_title">HBM</string>
+    <string name="hbm_summary">High Brightness Mode</string>
+    <string name="sunlight_boost_title">Auto sunlight boost</string>
+    <string name="sunlight_boost_summary">Boost to peak panel brightness in direct sunlight (above 40,000 lux), like stock. Releases below 20,000 lux</string>
+    <string name="hbm_unavailable">High Brightness Mode is not supported on this device</string>
+    <string name="hbm_warning_title">Warning</string>
+    <string name="hbm_warning_summary">HBM accelerates cumulative panel degradation. So use it only when necessary and for short periods of time.\n</string>
+    <string name="hbm_btn_enable">Enable</string>
+    <string name="hbm_warning_dont_show_again">Don\'t show this warning again</string>
+
+    <!-- HBM/PWM tile messages -->
+    <string name="hbm_unavailable_pwm_active">PWM is active</string>
+
+    <!-- O-Haptics -->
+    <string name="ohaptics_title" translatable="false">O-Haptics</string>
+    <string name="haptics_category_title">Haptics</string>
+    <string name="ohaptics_entry_summary_on">On · %1$s</string>
+    <string name="ohaptics_entry_summary_off">System haptics off</string>
+    <string name="ohaptics_touch_category_title">Touch</string>
+    <string name="ohaptics_intensity_light">Light</string>
+    <string name="ohaptics_intensity_strong">Strong</string>
+    <string name="ohaptics_vibration_category_title">Vibration</string>
+    <string name="ohaptics_summary">All-new haptics mimic the feel of real materials and natural interactions for a true-to-life, immersive experience.</string>
+    <string name="system_haptics_title">System haptics</string>
+    <string name="system_haptics_summary">Haptic feedback for touches, swipes and system controls</string>
+    <string name="haptic_intensity_title">Haptic intensity</string>
+    <string name="haptic_intensity_summary">Touches, gestures and keyboard</string>
+    <string name="haptic_style_title">How touches feel</string>
+    <string name="haptic_style_crisp">Crisp</string>
+    <string name="haptic_style_gentle">Gentle</string>
+    <string name="haptic_style_richtap">RichTap</string>
+    <string name="keyboard_haptics_title">Keypresses</string>
+    <string name="keyboard_haptics_summary">Vibrate when typing on the keyboard</string>
+    <string name="vibration_intensity_title">Vibration intensity</string>
+    <string name="vibration_intensity_summary">Calls, notifications and alarms</string>
+    <!-- Kernel manager -->
+    <string name="kernel_manager_title">Kernel manager</string>
+    <string name="kernel_manager_summary">CPU, GPU and ZRAM tuning</string>
+    <string name="kernel_manager_intro">Tune CPU and GPU frequency limits, governors, active cores and compressed swap. Extreme values can cause lag, heat or battery drain.</string>
+    <string name="kernel_manager_footer">CPU and GPU limits apply on top of the system\'s own power management: the strictest limit wins. Changes are lost on reboot unless Apply at boot is on.</string>
+    <string name="kernel_unavailable">Not available on this kernel</string>
+    <string name="kernel_cluster_offline">All cores of this cluster are off (Core control)</string>
+
+    <string name="kernel_cpu_category_title">CPU</string>
+    <string name="kernel_cpu_min_title">Minimum frequency</string>
+    <string name="kernel_cpu_max_title">Maximum frequency</string>
+    <string name="kernel_cpu_max_limited">%1$s · now limited to %2$s by thermal / power management</string>
+    <string name="kernel_cpu_governor_title">CPU governor</string>
+    <string name="kernel_core_control_title">Core control</string>
+    <string name="kernel_core_control_summary">%1$d of %2$d cores online</string>
+    <string name="kernel_core_control_intro">Turn individual CPU cores off to save power. Fewer cores means less performance. CPU 0 always stays on.</string>
+    <string name="kernel_core_title">CPU %1$d</string>
+    <string name="kernel_core_online">Online</string>
+    <string name="kernel_core_offline">Offline</string>
+    <string name="kernel_core_always_on">Always on</string>
+
+    <string name="kernel_gpu_category_title">GPU</string>
+    <string name="kernel_gpu_min_title">GPU minimum frequency</string>
+    <string name="kernel_gpu_max_title">GPU maximum frequency</string>
+    <string name="kernel_gpu_governor_title">GPU governor</string>
+    <string name="gpu_manager_title">GPU Manager</string>
+    <string name="gpu_adreno" translatable="false">Adreno 830</string>
+    <string name="gpu_usage">GPU utilization</string>
+    <string name="gpu_temperature">GPU temperature</string>
+    <string name="gpu_thermal_level">Thermal power level</string>
+    <string name="gpu_bus_split">Bus split</string>
+    <string name="gpu_bus_split_summary">Scale GPU memory bandwidth independently</string>
+    <string name="frequency_controls">Frequency controls</string>
+    <string name="current_freq">Current frequency</string>
+    <string name="cpu_live_title">Live CPU status</string>
+    <string name="cpu_usage_title">CPU usage</string>
+    <string name="cpu_temperature">CPU temperature</string>
+    <string name="core_control_live_subtitle">Live core status, frequency and usage</string>
+
+    <string name="kernel_zram_category_title">ZRAM</string>
+    <string name="kernel_zram_status_title">Status</string>
+    <string name="kernel_zram_status_active">Active · %1$s · %2$s</string>
+    <string name="kernel_zram_status_disabled">Disabled</string>
+    <string name="kernel_zram_status_applying">Applying…</string>
+    <string name="kernel_zram_status_failed">Couldn\'t apply, memory may be too full to free swap. Now: %1$s</string>
+    <string name="kernel_zram_size_title">ZRAM size</string>
+    <string name="kernel_zram_size_summary">%1$d%% of RAM · %2$s</string>
+    <string name="kernel_zram_size_off">Off, compressed swap disabled</string>
+    <string name="kernel_zram_size_max" formatted="false">100%</string>
+    <string name="kernel_zram_algorithm_title">Compression algorithm</string>
+    <string name="kernel_zram_apply">Apply ZRAM changes</string>
+
+    <string name="kernel_general_category_title">General</string>
+    <string name="kernel_apply_on_boot_title">Apply at boot</string>
+    <string name="kernel_apply_on_boot_summary">Restore these settings every time the device starts</string>
+    <string name="kernel_reset_title">Reset to defaults</string>
+    <!-- Slider -->
+    <string name="custom_seekbar_reset">Reset to default</string>
+    <!-- Clear Speaker -->
+    <string name="clear_speaker_title">Clear Speaker</string>
+    <string name="speaker_cycle_summary">Plays a 30-second tone through the built-in speaker at the current media volume.</string>
+    <string name="speaker_unavailable">Could not play through the built-in speaker</string>
+    <string name="speaker_start">Start</string>
+    <string name="speaker_stop">Stop</string>
+    <string name="speaker_remaining">%1$d s remaining</string>
+
+    <!-- Display Saturation -->
+    <string name="saturation_title">Display saturation</string>
+    <string name="saturation_summary">Adjust color intensity across the display.</string>
+    <string name="saturation_decrease">−5%</string>
+    <string name="saturation_increase">+5%</string>
+    <string name="preview_page">Preview image %1$d of %2$d</string>
+
+    <!-- USB OTG -->
+    <string name="usb_otg_title">USB OTG</string>
+    <string name="usb_otg_summary">Enable USB host mode for connected accessories</string>
+
+    <!-- Generic -->
+    <string name="delete">Delete</string>
+    <string name="delete_message">Remove selected item?</string>
+    <string name="add_app">Add Application</string>
+    <string name="search_apps">Search apps</string>
+    <string name="loading_apps">Loading apps…</string>
+    <string name="no_matching_apps">No matching apps</string>
+    <string name="usage_access_required_title">Usage access required</string>
+    <string name="usage_access_required_summary">Grant usage access to auto-enable GameBar for selected apps</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+
+    <!-- Settings search keywords -->
+    <string name="search_keywords_hub">dodge, oneplus, device, parts, hub</string>
+    <string name="search_keywords_gpu">gpu, adreno, graphics, frequency, governor, bus split</string>
+    <string name="search_keywords_cpu">kernel, cpu, frequency, governor, zram, swap</string>
+    <string name="search_keywords_core">cpu, cores, hotplug, online, offline</string>
+    <string name="search_keywords_game_bar">gamebar, fps, overlay, performance, monitor</string>
+    <string name="search_keywords_display">display, saturation, color, pwm, dc dimming, hbm, brightness, sunlight</string>
+    <string name="search_keywords_charging">charging, battery, pd, fast charge, supervooc</string>
+    <string name="search_keywords_bypass">bypass, charging, battery, gaming, heat</string>
+    <string name="search_keywords_slider">alert slider, notification slider, ringer, silent, vibrate</string>
+    <string name="search_keywords_haptics">haptics, vibration, keyboard, intensity, feedback</string>
+    <string name="search_keywords_speaker">speaker, clean, water, dust, sound</string>
+    <string name="search_keywords_otg">usb, otg, host, accessory, flash drive</string>
+
+    <!-- Auto brightness -->
+    <string name="ab_title">Auto brightness</string>
+    <string name="ab_settings_summary">Curve, speed, sensitivity and transitions</string>
+    <string name="ab_hero_live">%1$s lux · screen at %2$d%%</string>
+    <string name="ab_hero_off">Auto brightness is off</string>
+    <string name="ab_enable_title">Adaptive brightness</string>
+    <string name="ab_enable_summary">Adjust the screen to the light around you</string>
+    <string name="ab_curve_title">Brightness curve</string>
+    <string name="ab_curve_dimmer">Dimmer</string>
+    <string name="ab_curve_stock">Stock</string>
+    <string name="ab_curve_brighter">Brighter</string>
+    <string name="ab_curve_dark">In the dark</string>
+    <string name="ab_curve_dark_summary">Night and dim rooms, below 5 lux</string>
+    <string name="ab_curve_indoor">Indoors</string>
+    <string name="ab_curve_indoor_summary">Lit rooms and offices, 50 to 300 lux</string>
+    <string name="ab_curve_outdoor">Outdoors</string>
+    <string name="ab_curve_outdoor_summary">Daylight and sun, above 3000 lux</string>
+    <string name="ab_learning_title">Learning</string>
+    <string name="ab_memory">Remember my adjustments</string>
+    <string name="ab_memory_summary">How long your brightness slider changes are kept</string>
+    <string name="ab_forget">Forget my adjustments</string>
+    <string name="ab_forget_summary">Clear what was learned from the brightness slider</string>
+    <string name="ab_reset">Reset auto brightness</string>
+    <string name="ab_reset_summary">Go back to the stock curve and timings</string>
+    <string name="ab_memory_default">System default (5 min)</string>
+    <string name="ab_memory_minutes">%1$d min</string>
+    <string name="ab_default">Default: %1$s</string>
+    <string name="ab_response_title">Response</string>
+    <string name="ab_response_relaxed">Relaxed</string>
+    <string name="ab_response_balanced">Balanced</string>
+    <string name="ab_response_quick">Quick</string>
+    <string name="ab_sensitivity_title">Sensitivity</string>
+    <string name="ab_transitions_title">Transitions</string>
+    <string name="ab_note">Delays and thresholds decide when the screen reacts. Transitions decide how fast it changes.</string>
+    <string name="ab_brighten_debounce">Brighten delay</string>
+    <string name="ab_brighten_debounce_summary">How long the light must stay brighter before the screen follows</string>
+    <string name="ab_darken_debounce">Dim delay</string>
+    <string name="ab_darken_debounce_summary">How long the light must stay darker before the screen follows</string>
+    <string name="ab_horizon_short">Short light average</string>
+    <string name="ab_horizon_short_summary">Higher values ignore brief shadows and flicker</string>
+    <string name="ab_horizon_long">Long light average</string>
+    <string name="ab_horizon_long_summary">Higher values make the screen settle more slowly</string>
+    <string name="ab_sensor_rate">Sensor rate</string>
+    <string name="ab_sensor_rate_summary">How often the light sensor is read</string>
+    <string name="ab_brighten_min">Minimum rise</string>
+    <string name="ab_brighten_min_summary">Ignore brighter light below this change</string>
+    <string name="ab_darken_min">Minimum drop</string>
+    <string name="ab_darken_min_summary">Ignore darker light below this change</string>
+    <string name="ab_brighten_scale">Brighten threshold</string>
+    <string name="ab_brighten_scale_summary">Higher values make the screen brighten less often</string>
+    <string name="ab_darken_scale">Dim threshold</string>
+    <string name="ab_darken_scale_summary">Higher values make the screen dim less often</string>
+    <string name="ab_level_threshold">Screen change threshold</string>
+    <string name="ab_level_threshold_summary">Skip brightness changes smaller than this</string>
+    <string name="ab_ramp_increase">Brighten speed</string>
+    <string name="ab_ramp_increase_summary">How fast the screen rises to a new level</string>
+    <string name="ab_ramp_decrease">Dim speed</string>
+    <string name="ab_ramp_decrease_summary">How fast the screen falls to a new level</string>
+    <string name="ab_ramp_increase_max">Longest brighten</string>
+    <string name="ab_ramp_increase_max_summary">Upper limit for one brightening transition</string>
+    <string name="ab_ramp_decrease_max">Longest dim</string>
+    <string name="ab_ramp_decrease_max_summary">Upper limit for one dimming transition</string>
+</resources>

@@ -1,0 +1,20 @@
+on boot
+    # Charger nodes (cool_down) are commonized in sm8750-common ueventd.oplus.rc
+    # and chowned by the charger driver when the attr is created. The boot
+    # trigger fires before the driver registers the node, so a chown here is
+    # inert. The display nodes below already exist here.
+    # Display
+    chown system system /sys/kernel/oplus_display/pwm_onepulse
+    chmod 0666 /sys/kernel/oplus_display/pwm_onepulse
+    chown system system /sys/kernel/oplus_display/hbm_max
+    chmod 0664 /sys/kernel/oplus_display/hbm_max
+    # Panel test-TE counter (real DDIC refresh rate); DeviceSettingsService
+    # writes 1 at boot to enable the irq, GameBar FPS meter reads the rate
+    chown system system /sys/kernel/oplus_display/test_te
+    chmod 0664 /sys/kernel/oplus_display/test_te
+
+# The QTI post-boot script (started on sys.boot_completed) rewrites the CPU
+# governors and builds zram0. Expose its completion as a system prop so the
+# kernel manager's boot restore can run after it instead of racing it.
+on property:vendor.post_boot.parsed=1
+    setprop sys.device_settings.post_boot_done 1

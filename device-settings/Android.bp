@@ -1,0 +1,52 @@
+//
+// Copyright (C) 2017-2022 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "DeviceSettings",
+    defaults: ["platform_app_defaults"],
+
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.kt",
+    ],
+    resource_dirs: ["res"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    privileged: true,
+    init_rc: ["init.device.settings.rc"],
+
+    static_libs: [
+        "SettingsLib",
+        "org.lineageos.platform.internal",
+        "androidx.activity_activity-compose",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.core_core",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "kotlinx-coroutines-core",
+    ],
+
+    required: [
+        "init.kernel_manager.zram.sh",
+        "privapp-permissions-device_settings.xml",
+    ],
+
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-device_settings.xml",
+    src: "privapp-permissions-device_settings.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
