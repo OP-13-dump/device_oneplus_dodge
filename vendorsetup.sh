@@ -4,7 +4,10 @@ git clone -b 16.2-6.12 https://github.com/OP-13-dump/device_oneplus_sm8750-commo
 # android16-6.12 kernel, built inline. Same layout as kernel_build_script 6.12
 # (kp612.xml), so the relative paths between the trees match the Kleaf build.
 SM8750_KP=kernel/oneplus/sm8750-612
-git clone -b 16.2 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-612 $SM8750_KP/kernel_platform/common
+# KernelSU/ is the ReSukiSU submodule. Its Kbuild takes the version from the
+# commit count, so the submodule is cloned with full history.
+git clone -b 16.2 --depth=1 --recurse-submodules https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-612 $SM8750_KP/kernel_platform/common
+git -C $SM8750_KP/kernel_platform/common submodule update --init KernelSU
 git clone -b 16.2 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom-612 $SM8750_KP/kernel_platform/soc-repo
 git clone -b 16.2 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom-devicetree-612 $SM8750_KP/kernel_platform/qcom/opensource/devicetree
 git clone -b 16.2 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-devicetrees-612 $SM8750_KP/kernel_platform/sm8750-devicetrees
