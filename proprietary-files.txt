@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13 (CPH2649_17.0.1.202(EX01)).
+## are from OnePlus 13 (CPH2653_17.0.1.202(EX01)).
 
 # ACDB
 odm/etc/acdbdata/acdb_cal.acdb:vendor/etc/acdbdata/sun_mtp/acdb_cal.acdb
@@ -132,7 +132,7 @@ odm/etc/audio/audiox_param/SPK_VOICE_lvl2.bin|1112cfa6f59d743869ac8a2815cb819a91
 odm/etc/audio/audiox_param/SPK_VOICE_lvl3.bin|b4e92651621a6c5fb94c8e4303ec4ced54f802d1
 odm/etc/audio/audiox_param/SPK_VOICE_lvl4.bin|fa6e21aaddfee088251e12b18c402134d20bbd67
 odm/etc/audio/audiox_param/SPK_VOICE_lvl5.bin|d57125406db3593086c2d1479dbb9686f212734c
-my_product/app/AudioEffectCenter/AudioEffectCenter.apk:product/app/AudioEffectCenter/AudioEffectCenter.apk|c397be525eb746ef8d3efd7be1afdb8d74ef3e31|060ac05e1ca249dd91d9f51e1991284a92d2d779
+my_product/app/AudioEffectCenter/AudioEffectCenter.apk:product/app/AudioEffectCenter/AudioEffectCenter.apk
 
 # Camera
 odm/bin/hw/vendor.oplus.hardware.cammidasservice-V1-service
@@ -1840,8 +1840,8 @@ odm/etc/camera/conf_tuning_params.json
 # vi:ft=conf
 
 # Camera pipeline
-odm/etc/camera/config/oplus_camera_aps_config|36d0a0b23e6b2e06f22fa03a05137b143a0a3c5a|71f8f7ba4411e78506ba3c195d44efab269e4891
-odm/etc/camera/config/oplus_camera_algo_switch_config|5090c426967ca3add4fe924040ae999691fdb219|c01ff8161ac818c986ee8440a389bc2555c3e472
+odm/etc/camera/config/oplus_camera_aps_config|ae80781ba0c3c9b7d848d6b0cf55991e72d4ecfc|9f6cc4104d9e5e49c8b0ddde94a138a26d346ad0
+odm/etc/camera/config/oplus_camera_algo_switch_config|273aa1200efa949358eca09f87bb58dba73afd8f|140a13f5145acb6a78d38704a0d8750fa6c7420f
 
-# Camera UltraHDR - from OnePlus 15 CPH2747_17.0.0.102(EX01)
-op15/odm/lib64/libapsultrahdr.so:odm/lib64/libapsultrahdr.so|9fc8eeaae792d64384a11e45fa78383adab8f0fa|9fc8eeaae792d64384a11e45fa78383adab8f0fa
+# Camera UltraHDR
+odm/lib64/libapsultrahdr.so
