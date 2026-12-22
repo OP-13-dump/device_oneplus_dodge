@@ -66,5 +66,11 @@
         "remote": "github",
         "revision": "celerity",
         "clone-depth": "1"
+    },
+    {
+        "repository": "android_packages_apps_EuiccPolicy",
+        "target_path": "packages/apps/EuiccPolicy",
+        "remote": "lineage",
+        "revision": "lineage-24.0"
     }
 ]
