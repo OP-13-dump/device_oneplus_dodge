@@ -83,6 +83,7 @@ lib_fixups: lib_fixups_user_type = {
 namespace_imports = [
     'device/oneplus/dodge',
     'hardware/oplus',
+    'hardware/qcom-caf/sm8750',
     'vendor/oneplus/sm8750-common',
 ]
 
