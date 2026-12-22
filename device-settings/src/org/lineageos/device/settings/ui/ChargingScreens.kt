@@ -34,7 +34,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import lineageos.health.HealthInterface
+import android.os.ServiceManager
+import vendor.lineage.health.IChargingControl
 import org.lineageos.device.settings.Constants
 import org.lineageos.device.settings.R
 import org.lineageos.device.settings.bypasschrg.BypassChargingController
@@ -123,9 +124,10 @@ internal fun ChargingScreen(
             "Not reported"
         }
         val limitText = try {
-            val health = HealthInterface.getInstance(context)
-            if (health != null && health.enabled) {
-                String.format(Locale.US, "Active · %d%%", health.limit)
+            val binder = ServiceManager.checkService("vendor.lineage.health.IChargingControl/default")
+            val cc = if (binder != null) IChargingControl.Stub.asInterface(binder) else null
+            if (cc != null && !cc.chargingEnabled) {
+                "Active"
             } else {
                 "Disabled"
             }

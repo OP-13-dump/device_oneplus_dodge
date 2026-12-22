@@ -20,7 +20,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.UserHandle;
 import android.os.Vibrator;
-import lineageos.providers.LineageSettings;
+import android.provider.Settings;
 import android.util.Log;
 
 import org.lineageos.device.settings.utils.FileUtils;
@@ -111,8 +111,8 @@ public abstract class SliderControllerBase {
         if (mVibrator == null) {
             return;
         }
-        boolean enabled = LineageSettings.System.getIntForUser(mContext.getContentResolver(),
-                LineageSettings.System.TOUCHSCREEN_GESTURE_HAPTIC_FEEDBACK, 1, UserHandle.USER_CURRENT) != 0;
+        boolean enabled = Settings.System.getIntForUser(mContext.getContentResolver(),
+                "touchscreen_gesture_haptic_feedback", 1, UserHandle.USER_CURRENT) != 0;
         if (enabled) {
             mVibrator.vibrate(50);
         }
