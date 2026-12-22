@@ -42,10 +42,103 @@
     <!-- Light sensor event rate in milliseconds for automatic brightness control. -->
     <integer name="config_autoBrightnessLightSensorRate">200</integer>
 
+    <!-- No gamma adjustment, as stock -->
+    <fraction name="config_autoBrightnessAdjustmentMaxGamma">100%</fraction>
+
+    <!-- Stock lux_table 31 -->
+    <integer-array name="config_autoBrightnessLevels">
+        <item>2</item>
+        <item>4</item>
+        <item>6</item>
+        <item>8</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>25</item>
+        <item>30</item>
+        <item>40</item>
+        <item>60</item>
+        <item>95</item>
+        <item>100</item>
+        <item>200</item>
+        <item>300</item>
+        <item>400</item>
+        <item>500</item>
+        <item>1000</item>
+        <item>1100</item>
+        <item>1200</item>
+        <item>1300</item>
+        <item>1400</item>
+        <item>1500</item>
+        <item>1600</item>
+        <item>1700</item>
+        <item>1800</item>
+        <item>1900</item>
+        <item>2000</item>
+        <item>4000</item>
+        <item>7000</item>
+        <item>10000</item>
+        <item>15000</item>
+        <item>20000</item>
+        <item>30000</item>
+        <item>40000</item>
+    </integer-array>
+
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>2.5</item>
+        <item>7.5</item>
+        <item>13</item>
+        <item>18</item>
+        <item>25</item>
+        <item>30</item>
+        <item>38</item>
+        <item>45</item>
+        <item>50</item>
+        <item>55</item>
+        <item>60</item>
+        <item>70</item>
+        <item>79</item>
+        <item>82</item>
+        <item>90</item>
+        <item>98</item>
+        <item>106</item>
+        <item>113</item>
+        <item>152</item>
+        <item>160</item>
+        <item>168</item>
+        <item>177</item>
+        <item>185</item>
+        <item>194</item>
+        <item>203</item>
+        <item>212</item>
+        <item>222</item>
+        <item>232</item>
+        <item>243</item>
+        <item>391</item>
+        <item>500</item>
+        <item>545</item>
+        <item>600</item>
+        <item>650</item>
+        <item>720</item>
+        <item>800</item>
+    </array>
+
     <!-- Screen brightness used to dim the screen when the user activity
          timeout expires.  May be less than the minimum allowed brightness setting
          that can be set by the user. -->
-    <item type="dimen" name="config_screenBrightnessDimFloat">0.0</item>
+    <item type="dimen" name="config_screenBrightnessDimFloat">0.1</item>
+
+    <!-- Ambient pulse brightness, capped by the current screen brightness -->
+    <integer name="config_screenBrightnessDoze">128</integer>
+    <item type="dimen" name="config_screenBrightnessDozeFloat">0.5</item>
+
+    <!-- Fingerprint unlock with the screen off -->
+    <bool name="config_screen_off_udfps_enabled">true</bool>
+    <bool name="config_screen_off_udfps_default_on">true</bool>
+
+    <!-- Screen-off single tap -->
+    <string name="config_dozeTapSensorType" translatable="false">org.lineageos.sensor.single_tap</string>
+    <bool name="config_dozeTapGestureEnabled">false</bool>
 
     <!-- The bounding path of the cutout region of the main built-in display.
          Must either be empty if there is no cutout region, or a string that is parsable by
@@ -98,13 +191,17 @@
          -->
     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
 
-    <!-- Paths to the libraries that contain device specific key handlers -->
+    <!-- Alert slider & screen-off gestures -->
     <string-array name="config_deviceKeyHandlerLibs" translatable="false">
-        <item>/system_ext/app/KeyHandler/KeyHandler.apk</item>
+        <item>/system_ext/priv-app/DeviceSettings/DeviceSettings.apk</item>
+    </string-array>
+    <string-array name="config_deviceKeyHandlerClasses" translatable="false">
+        <item>org.lineageos.device.settings.KeyHandler</item>
     </string-array>
 
-    <!-- Names of the key handler classes -->
-    <string-array name="config_deviceKeyHandlerClasses" translatable="false">
-        <item>org.lineageos.settings.device.KeyHandler</item>
-    </string-array>
+    <!-- O-Haptics: stock OxygenOS waveform for each haptic feedback constant -->
+    <string name="config_hapticFeedbackCustomizationFile" translatable="false">/vendor/etc/haptic_feedback_customization.xml</string>
+
+    <!-- Pocket mode -->
+    <bool name="config_pocketModeSupported">true</bool>
 </resources>
