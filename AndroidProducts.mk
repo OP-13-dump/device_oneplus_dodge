@@ -4,4 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_dodge.mk
+    $(LOCAL_DIR)/dodge.mk
+
+COMMON_LUNCH_CHOICES := \
+    dodge-cp2a-user \
+    dodge-cp2a-userdebug \
+    dodge-cp2a-eng

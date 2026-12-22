@@ -10,10 +10,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from dodge device
 $(call inherit-product, device/oneplus/dodge/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common Neoteric stuff.
+$(call inherit-product, vendor/neoteric/target/product/neoteric-target.mk)
 
-PRODUCT_NAME := lineage_dodge
+PRODUCT_NAME := dodge
 PRODUCT_DEVICE := dodge
 PRODUCT_MANUFACTURER := OnePlus
 PRODUCT_BRAND := OnePlus
@@ -22,8 +22,8 @@ PRODUCT_MODEL := CPH2653
 PRODUCT_GMS_CLIENTID_BASE := android-oneplus
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="qssi_64-user 16 BP2A.250605.015 1789356131451 release-keys" \
-    BuildFingerprint=OnePlus/CPH2653EEA/OP5D55L1:16/BP2A.250605.015/V.R4T3.3a5f42a-1481288-1481284:user/release-keys \
+    BuildDesc="qssi_64-user 17 CP2A.260605.016 1794230563516 release-keys" \
+    BuildFingerprint=OnePlus/CPH2653EEA/OP5D55L1:17/CP2A.260605.016/V.R4T3.3c2f68a-1536804-1545cf6:user/release-keys \
     DeviceName=OP5D55L1 \
     DeviceProduct=CPH2653 \
     SystemDevice=OP5D55L1 \
