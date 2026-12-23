@@ -38,10 +38,6 @@ struct effect_stream {
     const int8_t* data;
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 const struct effect_stream* get_effect_stream(uint32_t effect_id);
 
 /*
@@ -67,9 +63,5 @@ const struct effect_stream* get_short_vibration_stream(uint32_t duration_ms);
  * amplitude/scale, or a negative value when not applicable.
  */
 int16_t scale_effect_magnitude(uint32_t kind, int16_t magnitude, float amplitude);
-
-#ifdef __cplusplus
-}
-#endif
 
 #endif
