@@ -119,9 +119,11 @@ PRODUCT_COPY_FILES += \
 $(call soong_config_set_bool,OPLUS_SENSORS,ENABLE_FUSIONLIGHT,true)
 $(call soong_config_set,oplus_sensors,fusionlight_frame_sync,true)
 $(call soong_config_set,oplus_sensors,stock_brightness_lux,true)
+$(call soong_config_set,oplus_sensors,single_tap_path,/sys/bus/platform/devices/synaptics_tcm_hbp.0/single_tap_pressed)
 
 PRODUCT_PACKAGES += \
-    OplusBrightnessBridge
+    OplusBrightnessBridge \
+    sensors.udfps
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
@@ -168,6 +170,9 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8750-common/common.mk)
+
+# Dalvik: 16GB. Must follow the common inherit; ?= props are last-wins.
+$(call inherit-product, frameworks/native/build/phone-xhdpi-16384-dalvik-heap.mk)
 
 # Gralloc
 $(call soong_config_set_bool,qtidisplay,camera_yuv_420_888_nv12,true)
