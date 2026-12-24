@@ -45,6 +45,8 @@ TARGET_SCREEN_WIDTH := 1440
 
 # Display
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/AA569_P_3_A0019_dsc_cmd_mode_panel.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/AA569_P_3_A0019_dsc_cmd_mode_panel.json \
+    $(LOCAL_PATH)/configs/display/AA569_P_3_A0019_dsc_cmd_mode_panel.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/AA545_P_3_A0005_dsc_cmd_mode_panel.json \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946756802996883.xml
 
 PRODUCT_SYSTEM_PROPERTIES += \
