@@ -125,8 +125,8 @@
     </array>
 
     <array name="cpu.core_speeds.cluster1">
-        <value>614400</value>
         <value>1017600</value>
+        <value>1209600</value>
         <value>1401600</value>
         <value>1689600</value>
         <value>1958400</value>
@@ -169,8 +169,8 @@
        Like cpu.speeds.cluster1, there must be one of these present for
        each heterogeneous CPU cluster. -->
   <array name="cpu.core_power.cluster1">
-        <value>65.8</value>
         <value>85.8</value>
+        <value>106.0</value>
         <value>126.2</value>
         <value>168.6</value>
         <value>206.2</value>
