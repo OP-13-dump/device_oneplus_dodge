@@ -17,10 +17,6 @@ TARGET_OTA_ASSERT_DEVICE := OP5D0DL1,OP5D55L1
 # Display
 TARGET_SCREEN_DENSITY := 560
 
-# Kernel
-# Rust Binder
-BOARD_KERNEL_CMDLINE += binder.impl=rust
-
 # PowerShare
 TARGET_POWERSHARE_NODE := /proc/wireless/enable_tx
 
