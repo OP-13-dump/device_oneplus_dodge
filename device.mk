@@ -29,9 +29,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.oplus.audio.effect.type=audiox_merge \
     ro.oplus.audio.voice_isolation=true
 
-# Dolby (Atmos + Vision)
-TARGET_INCLUDES_DolbyVision := true
-
+# Dolby
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/dolby/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml
 
