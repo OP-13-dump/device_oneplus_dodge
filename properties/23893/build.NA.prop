@@ -1,5 +1,7 @@
 ro.product.odm.model=CPH2655
 ro.product.odm.name=CPH2655
+ro.product.model_for_attestation=CPH2655
+ro.product.name_for_attestation=CPH2655
 
 # Everything below applies only to NA units. init reaches this file through
 #     import /odm/etc/${ro.boot.prjname}/build.${ro.boot.hardware.revision}.prop
