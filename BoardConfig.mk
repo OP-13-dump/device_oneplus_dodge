@@ -17,6 +17,9 @@ TARGET_OTA_ASSERT_DEVICE := OP5D0DL1,OP5D55L1
 # Display
 TARGET_SCREEN_DENSITY := 560
 
+# Kernel
+BOARD_KERNEL_CMDLINE += sched_proxy_exec=0
+
 # PowerShare
 TARGET_POWERSHARE_NODE := /proc/wireless/enable_tx
 
