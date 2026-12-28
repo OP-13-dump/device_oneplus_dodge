@@ -17,6 +17,9 @@ TARGET_OTA_ASSERT_DEVICE := OP5D0DL1,OP5D55L1
 # Display
 TARGET_SCREEN_DENSITY := 560
 
+# Kernel
+BOARD_KERNEL_CMDLINE += sched_proxy_exec=0
+
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/properties/system_ext.prop
