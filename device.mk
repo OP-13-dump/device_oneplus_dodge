@@ -151,6 +151,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.haptic_profile=crisp
 
+# Keep a few forked app processes ready for cold starts
+PRODUCT_PRODUCT_PROPERTIES += \
+    dalvik.vm.usap_pool_enabled=true
+
 # COS cloud AI (Gallery) builds its request headers from these
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.build.version.oplusrom=V17.0.0
