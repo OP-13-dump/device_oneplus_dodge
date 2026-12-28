@@ -229,6 +229,10 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(
             r'(?m)^gMaxLIModulatedDTIM=6\n(?!gEnableTelescopicDTIM=9\n)',
             r'\g<0>gEnableTelescopicDTIM=9\nenable_teles_dtim_only_on_system_suspend=1\n',
+        )
+        .regex_replace(
+            r'(?m)(?<!dp_enable_flow_balance=1\n)^END$',
+            r'epm_enable=1\ndp_enable_load_balance=1\ndp_enable_flow_balance=1\n\g<0>',
         ),
     'odm/firmware/fastchg/battery_damage_config.json': blob_fixup()
         .regex_replace(r'"volt_diff_abnormal_leak": 1', r'"volt_diff_abnormal_leak": 0'),
