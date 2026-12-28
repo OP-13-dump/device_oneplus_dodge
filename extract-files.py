@@ -225,6 +225,11 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r"(PROJECT:=)23893", r"\g<1>23821"),
     'odm/lib64/soundfx/libOplusSpatializerAidl_DKY.so': blob_fixup()
         .add_needed('libbase.so'),
+    'odm/vendor/etc/wifi/WCNSS_qcom_cfg.ini': blob_fixup()
+        .regex_replace(
+            r'(?m)^gMaxLIModulatedDTIM=6\n(?!gEnableTelescopicDTIM=9\n)',
+            r'\g<0>gEnableTelescopicDTIM=9\nenable_teles_dtim_only_on_system_suspend=1\n',
+        ),
     'odm/firmware/fastchg/battery_damage_config.json': blob_fixup()
         .regex_replace(r'"volt_diff_abnormal_leak": 1', r'"volt_diff_abnormal_leak": 0'),
     'odm/lib64/libAlgoProcess.so': blob_fixup()
