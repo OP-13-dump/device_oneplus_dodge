@@ -117,6 +117,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libbase.so'),
     'product/app/AudioEffectCenter/AudioEffectCenter.apk': blob_fixup()
         .apktool_patch('blob-patches/AudioEffectCenter.patch'),
+    'odm/vendor/etc/wifi/WCNSS_qcom_cfg.ini': blob_fixup()
+        .regex_replace(
+            r'(?m)^gMaxLIModulatedDTIM=6\n(?!gEnableTelescopicDTIM=9\n)',
+            r'\g<0>gEnableTelescopicDTIM=9\nenable_teles_dtim_only_on_system_suspend=1\n',
+        ),
     'odm/lib64/libAlgoProcess.so': blob_fixup()
         .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so')
         .add_needed('libapsfixup.so'),
