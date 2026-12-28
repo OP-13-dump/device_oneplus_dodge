@@ -18,6 +18,7 @@ TARGET_OTA_ASSERT_DEVICE := OP5D0DL1,OP5D55L1
 TARGET_SCREEN_DENSITY := 560
 
 # Kernel
+BOARD_KERNEL_CMDLINE += rcutree.enable_rcu_lazy=1
 BOARD_KERNEL_CMDLINE += sched_proxy_exec=0
 
 # Properties
