@@ -166,6 +166,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.haptic_profile=crisp
 
+# Keep a few forked app processes ready for cold starts
+PRODUCT_PRODUCT_PROPERTIES += \
+    dalvik.vm.usap_pool_enabled=true
+
 # Sensors
 # sensors.oplus and sensors.udfps are both listed in hals.conf. sensors.udfps
 # carries the UDFPS doze sensor and the single tap sensor: synaptics_hbp
