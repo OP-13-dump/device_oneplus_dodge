@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13 (CPH2653_11.H.05(EX01)).
+## are from OnePlus 13 (CPH2653_17.0.2.300(EX01)).
 
 aop.img;AB
 aop_config.img;AB
