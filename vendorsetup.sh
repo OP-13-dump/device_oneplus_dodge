@@ -59,11 +59,6 @@ git clone -b 16.2 https://github.com/OP-13-dump/patches.git patches
 # Sign keys
 git clone -b 16.2 https://github.com/Lunaris-AOSP/vendor_lunaris-priv_keys.git vendor/lunaris-priv/keys
 
-# Forked Audio & Diplay hals
-rm -rf hardware/qcom-caf/sm8750/audio/primary-hal ; git clone https://github.com/OP-13-dump/android_hardware_qcom_audio-ar.git -b lineage-23.2-caf-sm8750 hardware/qcom-caf/sm8750/audio/primary-hal
-rm -rf hardware/qcom-caf/sm8750/display/core ; git clone https://github.com/OP-13-dump/android_vendor_qcom_opensource_display-core.git -b lineage-23.2-caf-sm8750 hardware/qcom-caf/sm8750/display/core
-rm -rf hardware/qcom-caf/sm8750/display/hal ; git clone https://github.com/OP-13-dump/android_hardware_qcom_display hardware/qcom-caf/sm8750/display/hal
-
 echo ""
 if [ -c /dev/tty ]; then
     read -p "Building for dodge?: (y/n) [default: n]: " choice < /dev/tty
@@ -73,6 +68,10 @@ fi
 
 case "$choice" in
     [yY]*|1)
+        # Forked Display HALs
+        rm -rf hardware/qcom-caf/sm8750/display/core ; git clone https://github.com/OP-13-dump/android_vendor_qcom_opensource_display-core.git -b lineage-23.2-caf-sm8750 hardware/qcom-caf/sm8750/display/core
+        rm -rf hardware/qcom-caf/sm8750/display/hal ; git clone https://github.com/OP-13-dump/android_hardware_qcom_display hardware/qcom-caf/sm8750/display/hal
+
         echo "Removing existing Dolby,hardware/oplus and vendor/oplus/camera..."
         rm -rf hardware/oplus vendor/oplus/camera hardware/dolby vendor/oneplus/ packages/apps/LunarisDolby
         echo "Cloning dodge repos for Dolby,hardware/oplus, vendor/oplus/camera, vendor/oneplus/*..."
@@ -85,7 +84,7 @@ case "$choice" in
         git clone -b 16.2 https://gitlab.com/NoCache-69/vendor_oplus_camera.git vendor/oplus/camera/camera
         ;;
     *)
-        echo "Skipping dodge hardware/oplus & vendor/ repos."
+        echo "Skipping dodge HALs, hardware/oplus & vendor/ repos."
         ;;
 esac
 
