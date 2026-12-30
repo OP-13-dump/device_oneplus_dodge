@@ -10,10 +10,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from dodge device
 $(call inherit-product, device/oneplus/dodge/device.mk)
 
-# Inherit some common Neoteric stuff.
-$(call inherit-product, vendor/neoteric/target/product/neoteric-target.mk)
+# Inherit from the 404 configuration.
+$(call inherit-product, vendor/404/config/common.mk)
 
-PRODUCT_NAME := dodge
+PRODUCT_NAME := p404_dodge
 PRODUCT_DEVICE := dodge
 PRODUCT_MANUFACTURER := OnePlus
 PRODUCT_BRAND := OnePlus

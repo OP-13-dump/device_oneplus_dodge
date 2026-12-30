@@ -4,9 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/dodge.mk
+    $(LOCAL_DIR)/p404_dodge.mk
 
 COMMON_LUNCH_CHOICES := \
-    dodge-cp2a-user \
-    dodge-cp2a-userdebug \
-    dodge-cp2a-eng
+    p404_dodge-cp2a-user \
+    p404_dodge-cp2a-userdebug \
+    p404_dodge-cp2a-eng
