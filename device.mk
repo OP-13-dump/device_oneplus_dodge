@@ -24,16 +24,11 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PRODUCT_PROPERTIES += \
     audio.spatializer.pose_predictor_type=1 \
-    ro.oplus.audio.dolby_multi_config=true \
-    ro.oplus.audio.effect.speaker_geq=true \
-    ro.oplus.audio.effect.type=audiox_merge \
     ro.oplus.audio.voice_isolation=true
 
 # Dolby
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/dolby/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml
-
-$(call inherit-product, hardware/dolby/dolby.mk)
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.audio.spatializer_enabled=true \
@@ -168,6 +163,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8750-common/common.mk)
+
+# Dolby. Must stay below the common inherit, which assigns DEVICE_MANIFEST_FILE
+# with := and would otherwise drop the VINTF fragments dolby.mk appends.
+$(call inherit-product, hardware/dolby/dolby.mk)
 
 # Dalvik: 16GB. Must follow the common inherit; ?= props are last-wins.
 $(call inherit-product, frameworks/native/build/phone-xhdpi-16384-dalvik-heap.mk)
