@@ -1,11 +1,7 @@
-# Clone Devices specific repos
-git clone -b 16.2-6.12 https://github.com/OP-13-dump/device_oneplus_sm8750-common device/oneplus/sm8750-common
-
 # android16-6.12 kernel: prebuilt by default. The prebuilt is made by the
 # inline build (device/oneplus/sm8750-kernel/extract.sh); clone the kernel
 # sources only to rebuild it. With them present the ROM builds the kernel
 # inline instead (SM8750_KERNEL_PREBUILT in BoardConfigCommon.mk).
-git clone -b 16.2-6.12 --depth=1 https://github.com/OP-13-dump/android_device_oneplus_sm8750-kernel device/oneplus/sm8750-kernel
 
 echo ""
 if [ -c /dev/tty ]; then
@@ -51,40 +47,6 @@ case "$kernel_choice" in
         else
             echo "Using the prebuilt kernel."
         fi
-        ;;
-esac
-
-git clone -b 16.2 https://github.com/OP-13-dump/patches.git patches
-
-# Sign keys
-git clone -b 16.2 https://github.com/Lunaris-AOSP/vendor_lunaris-priv_keys.git vendor/lunaris-priv/keys
-
-echo ""
-if [ -c /dev/tty ]; then
-    read -p "Building for dodge?: (y/n) [default: n]: " choice < /dev/tty
-else
-    read -p "Building for dodge?: (y/n) [default: n]: " choice
-fi
-
-case "$choice" in
-    [yY]*|1)
-        # Forked Display HALs
-        rm -rf hardware/qcom-caf/sm8750/display/core ; git clone https://github.com/OP-13-dump/android_vendor_qcom_opensource_display-core.git -b lineage-23.2-caf-sm8750 hardware/qcom-caf/sm8750/display/core
-        rm -rf hardware/qcom-caf/sm8750/display/hal ; git clone https://github.com/OP-13-dump/android_hardware_qcom_display hardware/qcom-caf/sm8750/display/hal
-
-        echo "Removing existing Dolby,hardware/oplus and vendor/oplus/camera..."
-        rm -rf hardware/oplus vendor/oplus/camera hardware/dolby vendor/oneplus/ packages/apps/LunarisDolby
-        echo "Cloning dodge repos for Dolby,hardware/oplus, vendor/oplus/camera, vendor/oneplus/*..."
-	git clone -b 16.2 https://gitlab.com/NoCache-69/proprietary_vendor_oneplus_dodge.git vendor/oneplus/dodge
-	git clone -b 16.2 https://github.com/OP-13-dump/vendor_oneplus_sm8750-common vendor/oneplus/sm8750-common
-	git clone -b 16.2 https://github.com/OP-13-dump/vendor_oneplus_ir vendor/oneplus/ir
-        git clone -b 16.2 https://github.com/OP-13-dump/hardware_oplus hardware/oplus
-	git clone -b 16.2 https://github.com/OP-13-dump/hardware_dolby hardware/dolby
-        git clone -b 16.2 https://github.com/OP-13-dump/vendor_oplus_camera.git vendor/oplus/camera
-        git clone -b 16.2 https://gitlab.com/NoCache-69/vendor_oplus_camera.git vendor/oplus/camera/camera
-        ;;
-    *)
-        echo "Skipping dodge HALs, hardware/oplus & vendor/ repos."
         ;;
 esac
 
