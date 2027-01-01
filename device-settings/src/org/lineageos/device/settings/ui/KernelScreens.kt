@@ -187,8 +187,6 @@ internal fun CpuKernelScreen(
 
     PartsScaffold(R.string.kernel_manager_title, onBack) { padding ->
         ScrollControls(padding) {
-            InfoCard(stringResource(R.string.kernel_manager_intro))
-
             // Live CPU telemetry card
             ControlSection(
                 title = stringResource(R.string.cpu_live_title),
@@ -630,44 +628,45 @@ internal fun CoreControlScreen(onBack: () -> Unit) {
                 summary = stringResource(R.string.core_control_live_subtitle),
             )
             clusters.forEach { cluster ->
-                ControlSection(cluster.label) {
-                    cluster.cpus.forEachIndexed { index, cpu ->
-                        if (index > 0) SettingDivider()
-                        val state = cores.getOrNull(cpu)
-                        val online = state?.online == true
-                        val toggleable = state?.toggleable == true
-                        val summary = when {
-                            state == null -> stringResource(R.string.parts_unavailable)
-                            !online -> stringResource(R.string.kernel_core_offline)
-                            else -> buildString {
-                                append(
-                                    stringResource(
-                                        if (cpu == 0) R.string.kernel_core_always_on
-                                        else R.string.kernel_core_online,
-                                    ),
-                                )
-                                if (state.currentFreqKhz > 0) {
-                                    append(" · ")
-                                    append(KernelController.formatCpuFreq(state.currentFreqKhz))
-                                }
-                                if (state.usagePercent >= 0) {
-                                    append(" · ")
-                                    append(stringResource(R.string.parts_percent, state.usagePercent))
+                SegmentedControlSection(cluster.label) {
+                    cluster.cpus.forEach { cpu ->
+                        item {
+                            val state = cores.getOrNull(cpu)
+                            val online = state?.online == true
+                            val toggleable = state?.toggleable == true
+                            val summary = when {
+                                state == null -> stringResource(R.string.parts_unavailable)
+                                !online -> stringResource(R.string.kernel_core_offline)
+                                else -> buildString {
+                                    append(
+                                        stringResource(
+                                            if (cpu == 0) R.string.kernel_core_always_on
+                                            else R.string.kernel_core_online,
+                                        ),
+                                    )
+                                    if (state.currentFreqKhz > 0) {
+                                        append(" · ")
+                                        append(KernelController.formatCpuFreq(state.currentFreqKhz))
+                                    }
+                                    if (state.usagePercent >= 0) {
+                                        append(" · ")
+                                        append(stringResource(R.string.parts_percent, state.usagePercent))
+                                    }
                                 }
                             }
-                        }
-                        SwitchRow(
-                            title = stringResource(R.string.kernel_core_title, cpu),
-                            summary = summary,
-                            checked = online,
-                            enabled = !action.busy && toggleable,
-                            iconRes = R.drawable.ic_cpu_core,
-                        ) { wanted ->
-                            action.submit({
-                                val ok = KernelController.setCoreOnline(cpu, wanted)
-                                if (ok) KernelController.saveCoreOnline(context, cpu, wanted)
-                                ok
-                            }) { revision++ }
+                            SwitchRow(
+                                title = stringResource(R.string.kernel_core_title, cpu),
+                                summary = summary,
+                                checked = online,
+                                enabled = !action.busy && toggleable,
+                                iconRes = R.drawable.ic_cpu_core,
+                            ) { wanted ->
+                                action.submit({
+                                    val ok = KernelController.setCoreOnline(cpu, wanted)
+                                    if (ok) KernelController.saveCoreOnline(context, cpu, wanted)
+                                    ok
+                                }) { revision++ }
+                            }
                         }
                     }
                 }
@@ -789,80 +788,83 @@ internal fun GpuManagerScreen(onBack: () -> Unit) {
                     lvl.toString() to KernelController.formatGpuFreq(gpu.levels[lvl])
                 }
 
-                ControlSection(stringResource(R.string.frequency_controls)) {
-                    OptionRow(
-                        title = stringResource(R.string.kernel_gpu_min_title),
-                        summary = KernelController.formatGpuFreq(gpu.levels[gpu.minLevel]),
-                        options = minOptions,
-                        value = gpu.minLevel.toString(),
-                        enabled = !action.busy,
-                        iconRes = R.drawable.ic_gpu,
-                    ) { value ->
-                        val lvl = value.toInt()
-                        action.submit({
-                            if (lvl < KernelController.getGpuMaxLevel()) {
-                                KernelController.setGpuMaxLevel(lvl)
-                                KernelController.saveGpuMax(context, lvl)
-                            }
-                            val ok = KernelController.setGpuMinLevel(lvl)
-                            if (ok) KernelController.saveGpuMin(context, lvl)
-                            ok
-                        }) { revision++ }
+                SegmentedControlSection(stringResource(R.string.frequency_controls)) {
+                    item {
+                        OptionRow(
+                            title = stringResource(R.string.kernel_gpu_min_title),
+                            summary = KernelController.formatGpuFreq(gpu.levels[gpu.minLevel]),
+                            options = minOptions,
+                            value = gpu.minLevel.toString(),
+                            enabled = !action.busy,
+                            iconRes = R.drawable.ic_gpu,
+                        ) { value ->
+                            val lvl = value.toInt()
+                            action.submit({
+                                if (lvl < KernelController.getGpuMaxLevel()) {
+                                    KernelController.setGpuMaxLevel(lvl)
+                                    KernelController.saveGpuMax(context, lvl)
+                                }
+                                val ok = KernelController.setGpuMinLevel(lvl)
+                                if (ok) KernelController.saveGpuMin(context, lvl)
+                                ok
+                            }) { revision++ }
+                        }
                     }
 
-                    SettingDivider()
-
-                    OptionRow(
-                        title = stringResource(R.string.kernel_gpu_max_title),
-                        summary = KernelController.formatGpuFreq(gpu.levels[gpu.maxLevel]),
-                        options = maxOptions,
-                        value = gpu.maxLevel.toString(),
-                        enabled = !action.busy,
-                        iconRes = R.drawable.ic_gpu,
-                    ) { value ->
-                        val lvl = value.toInt()
-                        action.submit({
-                            if (lvl > KernelController.getGpuMinLevel()) {
-                                KernelController.setGpuMinLevel(lvl)
-                                KernelController.saveGpuMin(context, lvl)
-                            }
-                            val ok = KernelController.setGpuMaxLevel(lvl)
-                            if (ok) KernelController.saveGpuMax(context, lvl)
-                            ok
-                        }) { revision++ }
+                    item {
+                        OptionRow(
+                            title = stringResource(R.string.kernel_gpu_max_title),
+                            summary = KernelController.formatGpuFreq(gpu.levels[gpu.maxLevel]),
+                            options = maxOptions,
+                            value = gpu.maxLevel.toString(),
+                            enabled = !action.busy,
+                            iconRes = R.drawable.ic_gpu,
+                        ) { value ->
+                            val lvl = value.toInt()
+                            action.submit({
+                                if (lvl > KernelController.getGpuMinLevel()) {
+                                    KernelController.setGpuMinLevel(lvl)
+                                    KernelController.saveGpuMin(context, lvl)
+                                }
+                                val ok = KernelController.setGpuMaxLevel(lvl)
+                                if (ok) KernelController.saveGpuMax(context, lvl)
+                                ok
+                            }) { revision++ }
+                        }
                     }
 
-                    SettingDivider()
-
-                    OptionRow(
-                        title = stringResource(R.string.kernel_gpu_governor_title),
-                        summary = gpu.governor.ifEmpty { stringResource(R.string.kernel_unavailable) },
-                        options = gpu.governors.map { it to it },
-                        value = gpu.governor,
-                        enabled = !action.busy && gpu.governors.size > 1,
-                        iconRes = R.drawable.ic_tune,
-                    ) { gov ->
-                        action.submit({
-                            val ok = KernelController.setGpuGovernor(gov)
-                            if (ok) KernelController.saveGpuGovernor(context, gov)
-                            ok
-                        }) { revision++ }
+                    item {
+                        OptionRow(
+                            title = stringResource(R.string.kernel_gpu_governor_title),
+                            summary = gpu.governor.ifEmpty { stringResource(R.string.kernel_unavailable) },
+                            options = gpu.governors.map { it to it },
+                            value = gpu.governor,
+                            enabled = !action.busy && gpu.governors.size > 1,
+                            iconRes = R.drawable.ic_tune,
+                        ) { gov ->
+                            action.submit({
+                                val ok = KernelController.setGpuGovernor(gov)
+                                if (ok) KernelController.saveGpuGovernor(context, gov)
+                                ok
+                            }) { revision++ }
+                        }
                     }
 
                     if (gpu.busSplitSupported) {
-                        SettingDivider()
-                        SwitchRow(
-                            title = stringResource(R.string.gpu_bus_split),
-                            summary = stringResource(R.string.gpu_bus_split_summary),
-                            checked = gpu.busSplitEnabled,
-                            enabled = !action.busy && gpu.busSplitWritable,
-                            iconRes = R.drawable.ic_gpu_manager,
-                        ) { enabled ->
-                            action.submit({
-                                val ok = KernelController.setGpuBusSplit(enabled)
-                                if (ok) KernelController.saveGpuBusSplit(context, enabled)
-                                ok
-                            }) { revision++ }
+                        item {
+                            SwitchRow(
+                                title = stringResource(R.string.gpu_bus_split),
+                                summary = stringResource(R.string.gpu_bus_split_summary),
+                                checked = gpu.busSplitEnabled,
+                                enabled = !action.busy && gpu.busSplitWritable,
+                                iconRes = R.drawable.ic_gpu_manager,
+                            ) { enabled ->
+                                action.submit({
+                                    val ok = KernelController.setGpuBusSplit(enabled)
+                                    if (ok) KernelController.saveGpuBusSplit(context, enabled)
+                                    ok
+                                }) { revision++ }
+                            }
                         }
                     }
                 }

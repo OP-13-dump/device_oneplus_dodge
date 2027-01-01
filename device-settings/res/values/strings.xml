@@ -41,6 +41,10 @@
     <string name="parts_write_failed">Could not apply the setting</string>
     <string name="parts_reset_summary">Restore the values provided by the device at startup.</string>
     <string name="parts_reset_button">Reset</string>
+    <string name="parts_reset_all_title">Reset all settings</string>
+    <string name="parts_reset_all_summary">Restore all Dodge Hub settings to defaults</string>
+    <string name="parts_reset_all_confirm">Restore CPU, GPU, ZRAM, charging, display, alert slider, O-Haptics, GameBar and USB OTG settings to their defaults?</string>
+    <string name="parts_reset_all_done">All settings restored to defaults</string>
     <string name="parts_celsius">%1$.1f °C</string>
     <string name="parts_percent">%1$d%%</string>
 

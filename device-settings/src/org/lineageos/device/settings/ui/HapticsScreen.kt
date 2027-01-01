@@ -60,51 +60,49 @@ internal fun HapticsScreen(onBack: () -> Unit) {
 
     PartsScaffold(R.string.ohaptics_title, onBack) { padding ->
         ScrollControls(padding) {
-            InfoCard(stringResource(R.string.ohaptics_summary), R.drawable.ic_vibration)
+            MasterSwitchCard(
+                title = stringResource(R.string.system_haptics_title),
+                summary = stringResource(R.string.system_haptics_summary),
+                checked = systemHaptics,
+                iconRes = R.drawable.ic_vibration,
+            ) { enabled ->
+                systemHaptics = enabled
+                controller.isSystemHapticsEnabled = enabled
+            }
 
-            ControlSection(stringResource(R.string.ohaptics_touch_category_title)) {
-                SwitchRow(
-                    title = stringResource(R.string.system_haptics_title),
-                    summary = stringResource(R.string.system_haptics_summary),
-                    checked = systemHaptics,
-                    iconRes = R.drawable.ic_vibration,
-                ) { enabled ->
-                    systemHaptics = enabled
-                    controller.isSystemHapticsEnabled = enabled
+            SegmentedControlSection(stringResource(R.string.ohaptics_touch_category_title)) {
+                item {
+                    SliderRow(
+                        title = stringResource(R.string.haptic_intensity_title),
+                        summary = stringResource(R.string.haptic_intensity_summary),
+                        value = touchLevel,
+                        valueRange = 0..touchMax,
+                        enabled = systemHaptics,
+                        valueLabel = OHapticsController.levelToStrength(
+                            touchLevel,
+                            OHapticsController.TOUCH_STRENGTH_MIN,
+                        ).toString(),
+                        startLabel = stringResource(R.string.ohaptics_intensity_light),
+                        endLabel = stringResource(R.string.ohaptics_intensity_strong),
+                    ) { level ->
+                        touchLevel = level
+                        OHapticsController.setTouchStrength(
+                            OHapticsController.levelToStrength(level, OHapticsController.TOUCH_STRENGTH_MIN),
+                        )
+                        controller.previewTouch()
+                    }
                 }
 
-                SettingDivider()
-
-                SliderRow(
-                    title = stringResource(R.string.haptic_intensity_title),
-                    summary = stringResource(R.string.haptic_intensity_summary),
-                    value = touchLevel,
-                    valueRange = 0..touchMax,
-                    enabled = systemHaptics,
-                    valueLabel = OHapticsController.levelToStrength(
-                        touchLevel,
-                        OHapticsController.TOUCH_STRENGTH_MIN,
-                    ).toString(),
-                    startLabel = stringResource(R.string.ohaptics_intensity_light),
-                    endLabel = stringResource(R.string.ohaptics_intensity_strong),
-                ) { level ->
-                    touchLevel = level
-                    OHapticsController.setTouchStrength(
-                        OHapticsController.levelToStrength(level, OHapticsController.TOUCH_STRENGTH_MIN),
-                    )
-                    controller.previewTouch()
-                }
-
-                SettingDivider()
-
-                SwitchRow(
-                    title = stringResource(R.string.keyboard_haptics_title),
-                    summary = stringResource(R.string.keyboard_haptics_summary),
-                    checked = keyboardHaptics,
-                    enabled = systemHaptics,
-                ) { enabled ->
-                    keyboardHaptics = enabled
-                    controller.isKeyboardHapticsEnabled = enabled
+                item {
+                    SwitchRow(
+                        title = stringResource(R.string.keyboard_haptics_title),
+                        summary = stringResource(R.string.keyboard_haptics_summary),
+                        checked = keyboardHaptics,
+                        enabled = systemHaptics,
+                    ) { enabled ->
+                        keyboardHaptics = enabled
+                        controller.isKeyboardHapticsEnabled = enabled
+                    }
                 }
             }
 
@@ -127,26 +125,30 @@ internal fun HapticsScreen(onBack: () -> Unit) {
                 }
             }
 
-            ControlSection(stringResource(R.string.ohaptics_vibration_category_title)) {
-                SliderRow(
-                    title = stringResource(R.string.vibration_intensity_title),
-                    summary = stringResource(R.string.vibration_intensity_summary),
-                    value = vibLevel,
-                    valueRange = 0..vibMax,
-                    valueLabel = OHapticsController.levelToStrength(
-                        vibLevel,
-                        OHapticsController.VIB_STRENGTH_MIN,
-                    ).toString(),
-                    startLabel = stringResource(R.string.ohaptics_intensity_light),
-                    endLabel = stringResource(R.string.ohaptics_intensity_strong),
-                ) { level ->
-                    vibLevel = level
-                    OHapticsController.setVibrationStrength(
-                        OHapticsController.levelToStrength(level, OHapticsController.VIB_STRENGTH_MIN),
-                    )
-                    controller.previewVibration()
+            SegmentedControlSection(stringResource(R.string.ohaptics_vibration_category_title)) {
+                item {
+                    SliderRow(
+                        title = stringResource(R.string.vibration_intensity_title),
+                        summary = stringResource(R.string.vibration_intensity_summary),
+                        value = vibLevel,
+                        valueRange = 0..vibMax,
+                        valueLabel = OHapticsController.levelToStrength(
+                            vibLevel,
+                            OHapticsController.VIB_STRENGTH_MIN,
+                        ).toString(),
+                        startLabel = stringResource(R.string.ohaptics_intensity_light),
+                        endLabel = stringResource(R.string.ohaptics_intensity_strong),
+                    ) { level ->
+                        vibLevel = level
+                        OHapticsController.setVibrationStrength(
+                            OHapticsController.levelToStrength(level, OHapticsController.VIB_STRENGTH_MIN),
+                        )
+                        controller.previewVibration()
+                    }
                 }
             }
+
+            InfoCard(stringResource(R.string.ohaptics_summary), R.drawable.ic_vibration)
         }
     }
 }

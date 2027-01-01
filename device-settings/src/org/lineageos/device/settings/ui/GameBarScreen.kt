@@ -131,87 +131,87 @@ internal fun GameBarScreen(onBack: () -> Unit) {
 
     PartsScaffold(R.string.game_bar_title, onBack) { padding ->
         ScrollControls(padding) {
-            InfoCard(stringResource(R.string.game_bar_intro), R.drawable.ic_game_bar)
-
-            ControlCard {
-                SwitchRow(
-                    title = stringResource(R.string.game_bar_enable),
-                    summary = if (!canOverlay) stringResource(R.string.overlay_permission_required) else null,
-                    checked = masterEnabled,
-                    iconRes = R.drawable.ic_game_bar,
-                ) { enabled ->
-                    if (enabled && !Settings.canDrawOverlays(appContext)) {
-                        Toast.makeText(appContext, R.string.overlay_permission_required, Toast.LENGTH_SHORT).show()
-                        context.startActivity(
-                            Intent(
-                                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                                Uri.parse("package:" + appContext.packageName),
-                            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                        )
-                        return@SwitchRow
-                    }
-                    prefs.edit().putBoolean("game_bar_enable", enabled).apply()
-                    masterEnabled = enabled
-                    if (enabled) {
-                        gameBar.applyPreferences()
-                        gameBar.show()
-                    } else {
-                        gameBar.hide()
-                    }
+            MasterSwitchCard(
+                title = stringResource(R.string.game_bar_enable),
+                summary = if (!canOverlay) stringResource(R.string.overlay_permission_required) else null,
+                checked = masterEnabled,
+                iconRes = R.drawable.ic_game_bar,
+            ) { enabled ->
+                if (enabled && !Settings.canDrawOverlays(appContext)) {
+                    Toast.makeText(appContext, R.string.overlay_permission_required, Toast.LENGTH_SHORT).show()
+                    context.startActivity(
+                        Intent(
+                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:" + appContext.packageName),
+                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                    return@MasterSwitchCard
+                }
+                prefs.edit().putBoolean("game_bar_enable", enabled).apply()
+                masterEnabled = enabled
+                if (enabled) {
+                    gameBar.applyPreferences()
+                    gameBar.show()
+                } else {
+                    gameBar.hide()
                 }
             }
 
             // Applications
-            ControlSection(stringResource(R.string.game_bar_applications)) {
+            SegmentedControlSection(stringResource(R.string.game_bar_applications)) {
                 if (!hasUsageAccess) {
-                    ControlRow(
-                        title = stringResource(R.string.usage_access_required_title),
-                        summary = stringResource(R.string.usage_access_required_summary),
-                        onClick = {
-                            context.startActivity(
-                                Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
-                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                            )
-                        },
-                    )
-                    SettingDivider()
+                    item {
+                        ControlRow(
+                            title = stringResource(R.string.usage_access_required_title),
+                            summary = stringResource(R.string.usage_access_required_summary),
+                            onClick = {
+                                context.startActivity(
+                                    Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
+                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                )
+                            },
+                        )
+                    }
                 }
-                ControlRow(
-                    title = stringResource(R.string.add_app),
-                    summary = stringResource(R.string.game_bar_add_packages_summary),
-                    iconRes = R.drawable.ic_add,
-                    onClick = { showPicker = true },
-                )
+                item {
+                    ControlRow(
+                        title = stringResource(R.string.add_app),
+                        summary = stringResource(R.string.game_bar_add_packages_summary),
+                        iconRes = R.drawable.ic_add,
+                        onClick = { showPicker = true },
+                    )
+                }
                 packages.forEach { app ->
-                    SettingDivider()
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { deleteCandidate = app }
-                            .padding(horizontal = 20.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        if (app.icon != null) {
-                            Image(
-                                bitmap = app.icon.asImageBitmap(),
-                                contentDescription = null,
-                                modifier = Modifier.size(32.dp),
-                            )
-                        }
-                        Column(Modifier.weight(1f)) {
-                            Text(app.label, style = MaterialTheme.typography.bodyLarge)
-                            Text(
-                                app.packageName,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        IconButton(onClick = { deleteCandidate = app }) {
-                            Icon(
-                                Icons.Default.Delete,
-                                contentDescription = stringResource(R.string.delete),
-                            )
+                    item {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { deleteCandidate = app }
+                                .padding(horizontal = 20.dp, vertical = 12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (app.icon != null) {
+                                Image(
+                                    bitmap = app.icon.asImageBitmap(),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(32.dp),
+                                )
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text(app.label, style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    app.packageName,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            IconButton(onClick = { deleteCandidate = app }) {
+                                Icon(
+                                    Icons.Default.Delete,
+                                    contentDescription = stringResource(R.string.delete),
+                                )
+                            }
                         }
                     }
                 }
@@ -498,25 +498,31 @@ internal fun GameBarScreen(onBack: () -> Unit) {
             }
 
             // Data Capture
-            ControlSection(stringResource(R.string.game_bar_data_capture)) {
-                ControlRow(
-                    stringResource(R.string.game_bar_capture_start),
-                    stringResource(R.string.game_bar_capture_start_summary),
-                    onClick = { GameDataExport.getInstance().startCapture() },
-                )
-                SettingDivider()
-                ControlRow(
-                    stringResource(R.string.game_bar_capture_stop),
-                    stringResource(R.string.game_bar_capture_stop_summary),
-                    onClick = { GameDataExport.getInstance().stopCapture() },
-                )
-                SettingDivider()
-                ControlRow(
-                    stringResource(R.string.game_bar_capture_export),
-                    stringResource(R.string.game_bar_capture_export_summary),
-                    onClick = { GameDataExport.getInstance().exportDataToCsv() },
-                )
+            SegmentedControlSection(stringResource(R.string.game_bar_data_capture)) {
+                item {
+                    ControlRow(
+                        stringResource(R.string.game_bar_capture_start),
+                        stringResource(R.string.game_bar_capture_start_summary),
+                        onClick = { GameDataExport.getInstance().startCapture() },
+                    )
+                }
+                item {
+                    ControlRow(
+                        stringResource(R.string.game_bar_capture_stop),
+                        stringResource(R.string.game_bar_capture_stop_summary),
+                        onClick = { GameDataExport.getInstance().stopCapture() },
+                    )
+                }
+                item {
+                    ControlRow(
+                        stringResource(R.string.game_bar_capture_export),
+                        stringResource(R.string.game_bar_capture_export_summary),
+                        onClick = { GameDataExport.getInstance().exportDataToCsv() },
+                    )
+                }
             }
+
+            InfoCard(stringResource(R.string.game_bar_intro), R.drawable.ic_game_bar)
         }
     }
 
