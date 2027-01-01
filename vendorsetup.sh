@@ -17,12 +17,12 @@ case "$kernel_choice" in
         SM8750_KP=kernel/oneplus/sm8750-612
         # KernelSU/ is the ReSukiSU submodule. Its Kbuild takes the version from the
         # commit count, so the submodule is cloned with full history.
-        git clone -b 16.2 --depth=1 --recurse-submodules https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-612 $SM8750_KP/kernel_platform/common
+        git clone -b android16-6.12 --depth=1 --recurse-submodules https://github.com/OP-13-dump/android_kernel_oneplus_sm8750 $SM8750_KP/kernel_platform/common
         git -C $SM8750_KP/kernel_platform/common submodule update --init KernelSU
-        git clone -b 16.2 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom-612 $SM8750_KP/kernel_platform/soc-repo
-        git clone -b 16.2 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom-devicetree-612 $SM8750_KP/kernel_platform/qcom/opensource/devicetree
-        git clone -b 16.2 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-devicetrees-612 $SM8750_KP/kernel_platform/sm8750-devicetrees
-        git clone -b 16.2 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-modules-612 $SM8750_KP/vendor/oplus/sm8750-modules
+        git clone -b android16-6.12 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom $SM8750_KP/kernel_platform/soc-repo
+        git clone -b android16-6.12 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom-devicetree $SM8750_KP/kernel_platform/qcom/opensource/devicetree
+        git clone -b android16-6.12 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-devicetrees $SM8750_KP/kernel_platform/sm8750-devicetrees
+        git clone -b android16-6.12 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-modules $SM8750_KP/vendor/oplus/sm8750-modules
         ln -sfn ../vendor/oplus/sm8750-modules $SM8750_KP/kernel_platform/sm8750-modules
         # The kp612.xml linkfiles: module trace headers and Kbuild files reach the
         # techpacks through kernel_platform/vendor/{oplus,qcom,nxp}.
