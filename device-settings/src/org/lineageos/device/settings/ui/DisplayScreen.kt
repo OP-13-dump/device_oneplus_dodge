@@ -217,70 +217,72 @@ internal fun DisplayScreen(onBack: () -> Unit, openAutoBrightness: () -> Unit) {
                 }
             }
 
-            ControlSection(stringResource(R.string.display_category_title)) {
-                ControlRow(
-                    title = stringResource(R.string.ab_title),
-                    summary = stringResource(R.string.ab_settings_summary),
-                    iconRes = R.drawable.ic_sunlight_boost,
-                    onClick = openAutoBrightness,
-                )
-
-                SettingDivider()
-
-                SwitchRow(
-                    title = stringResource(R.string.onepulse_pwm_mode_title),
-                    summary = stringResource(R.string.onepulse_pwm_mode_summary),
-                    checked = panel.pwmEnabled,
-                    enabled = panel.pwmWritable && !action.busy,
-                    iconRes = R.drawable.ic_pwm,
-                ) { enabled ->
-                    action.submit({
-                        val ok = if (enabled) displayModeController.enablePwm()
-                        else displayModeController.disablePwm()
-                        if (ok) displayModeController.broadcastStateChange()
-                        ok
-                    }) { panelRevision++ }
+            SegmentedControlSection(stringResource(R.string.display_category_title)) {
+                item {
+                    ControlRow(
+                        title = stringResource(R.string.ab_title),
+                        summary = stringResource(R.string.ab_settings_summary),
+                        iconRes = R.drawable.ic_sunlight_boost,
+                        onClick = openAutoBrightness,
+                    )
                 }
 
-                SettingDivider()
-
-                SwitchRow(
-                    title = stringResource(R.string.hbm_title),
-                    summary = if (panel.pwmEnabled) {
-                        stringResource(R.string.hbm_unavailable_pwm_active)
-                    } else {
-                        stringResource(R.string.hbm_summary)
-                    },
-                    checked = panel.hbmEnabled,
-                    enabled = panel.hbmWritable && !panel.pwmEnabled && !action.busy,
-                    iconRes = R.drawable.ic_hbm,
-                ) { enabled ->
-                    if (enabled && prefs.getBoolean(KEY_SHOW_HBM_WARNING, true)) {
-                        showHbmWarning = true
-                    } else {
+                item {
+                    SwitchRow(
+                        title = stringResource(R.string.onepulse_pwm_mode_title),
+                        summary = stringResource(R.string.onepulse_pwm_mode_summary),
+                        checked = panel.pwmEnabled,
+                        enabled = panel.pwmWritable && !action.busy,
+                        iconRes = R.drawable.ic_pwm,
+                    ) { enabled ->
                         action.submit({
-                            val ok = if (enabled) displayModeController.enableHbm()
-                            else displayModeController.disableHbm()
+                            val ok = if (enabled) displayModeController.enablePwm()
+                            else displayModeController.disablePwm()
                             if (ok) displayModeController.broadcastStateChange()
                             ok
                         }) { panelRevision++ }
                     }
                 }
 
-                SettingDivider()
+                item {
+                    SwitchRow(
+                        title = stringResource(R.string.hbm_title),
+                        summary = if (panel.pwmEnabled) {
+                            stringResource(R.string.hbm_unavailable_pwm_active)
+                        } else {
+                            stringResource(R.string.hbm_summary)
+                        },
+                        checked = panel.hbmEnabled,
+                        enabled = panel.hbmWritable && !panel.pwmEnabled && !action.busy,
+                        iconRes = R.drawable.ic_hbm,
+                    ) { enabled ->
+                        if (enabled && prefs.getBoolean(KEY_SHOW_HBM_WARNING, true)) {
+                            showHbmWarning = true
+                        } else {
+                            action.submit({
+                                val ok = if (enabled) displayModeController.enableHbm()
+                                else displayModeController.disableHbm()
+                                if (ok) displayModeController.broadcastStateChange()
+                                ok
+                            }) { panelRevision++ }
+                        }
+                    }
+                }
 
-                SwitchRow(
-                    title = stringResource(R.string.sunlight_boost_title),
-                    summary = stringResource(R.string.sunlight_boost_summary),
-                    checked = panel.sunlightEnabled,
-                    enabled = panel.hbmWritable && !action.busy,
-                    iconRes = R.drawable.ic_sunlight_boost,
-                ) { enabled ->
-                    action.submit({
-                        prefs.edit().putBoolean(Constants.KEY_SUNLIGHT_BOOST, enabled).commit()
-                        SunlightBoostController.getInstance(context).updateState()
-                        true
-                    }) { panelRevision++ }
+                item {
+                    SwitchRow(
+                        title = stringResource(R.string.sunlight_boost_title),
+                        summary = stringResource(R.string.sunlight_boost_summary),
+                        checked = panel.sunlightEnabled,
+                        enabled = panel.hbmWritable && !action.busy,
+                        iconRes = R.drawable.ic_sunlight_boost,
+                    ) { enabled ->
+                        action.submit({
+                            prefs.edit().putBoolean(Constants.KEY_SUNLIGHT_BOOST, enabled).commit()
+                            SunlightBoostController.getInstance(context).updateState()
+                            true
+                        }) { panelRevision++ }
+                    }
                 }
             }
         }

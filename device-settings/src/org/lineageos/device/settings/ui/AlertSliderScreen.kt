@@ -103,95 +103,103 @@ internal fun AlertSliderScreen(onBack: () -> Unit) {
 
     PartsScaffold(R.string.notification_slider_title, onBack) { padding ->
         ScrollControls(padding) {
-            ControlSection(stringResource(R.string.notification_slider_category_title)) {
-                OptionRow(
-                    title = stringResource(R.string.notification_slider_usage_title),
-                    summary = usageOptions.firstOrNull { it.first == usage }?.second.orEmpty(),
-                    options = usageOptions,
-                    value = usage,
-                    enabled = true,
-                    iconRes = R.drawable.ic_slider,
-                ) { newUsage ->
-                    val newDefaultsId = DeviceSettings.getDefaultResIdForUsage(newUsage)
-                    val defs = if (newDefaultsId != 0) res.getStringArray(newDefaultsId) else arrayOf("0", "0", "0")
-                    val t = defs.getOrElse(0) { "0" }
-                    val m = defs.getOrElse(1) { "0" }
-                    val b = defs.getOrElse(2) { "0" }
-                    prefs.edit()
-                        .putString(Constants.KEY_NOTIF_SLIDER_USAGE, newUsage)
-                        .putString(Constants.KEY_NOTIF_SLIDER_ACTION_TOP, t)
-                        .putString(Constants.KEY_NOTIF_SLIDER_ACTION_MIDDLE, m)
-                        .putString(Constants.KEY_NOTIF_SLIDER_ACTION_BOTTOM, b)
-                        .commit()
-                    usage = newUsage
-                    actionTop = t
-                    actionMid = m
-                    actionBot = b
-                    pushBroadcast(newUsage, t, m, b)
-                    revision++
+            SegmentedControlSection(stringResource(R.string.notification_slider_category_title)) {
+                item {
+                    OptionRow(
+                        title = stringResource(R.string.notification_slider_usage_title),
+                        summary = usageOptions.firstOrNull { it.first == usage }?.second.orEmpty(),
+                        options = usageOptions,
+                        value = usage,
+                        enabled = true,
+                        iconRes = R.drawable.ic_slider,
+                    ) { newUsage ->
+                        val newDefaultsId = DeviceSettings.getDefaultResIdForUsage(newUsage)
+                        val defs = if (newDefaultsId != 0) res.getStringArray(newDefaultsId) else arrayOf("0", "0", "0")
+                        val t = defs.getOrElse(0) { "0" }
+                        val m = defs.getOrElse(1) { "0" }
+                        val b = defs.getOrElse(2) { "0" }
+                        prefs.edit()
+                            .putString(Constants.KEY_NOTIF_SLIDER_USAGE, newUsage)
+                            .putString(Constants.KEY_NOTIF_SLIDER_ACTION_TOP, t)
+                            .putString(Constants.KEY_NOTIF_SLIDER_ACTION_MIDDLE, m)
+                            .putString(Constants.KEY_NOTIF_SLIDER_ACTION_BOTTOM, b)
+                            .commit()
+                        usage = newUsage
+                        actionTop = t
+                        actionMid = m
+                        actionBot = b
+                        pushBroadcast(newUsage, t, m, b)
+                        revision++
+                    }
                 }
 
-                SettingDivider()
-
                 if (usage == Constants.NOTIF_SLIDER_FOR_APPLAUNCH) {
-                    ControlRow(
-                        title = stringResource(R.string.notification_slider_top_position),
-                        summary = appLabelFor(Constants.KEY_NOTIF_SLIDER_APP_TOP),
-                        iconRes = R.drawable.ic_up_icon,
-                        onClick = { pickingAppKey = Constants.KEY_NOTIF_SLIDER_APP_TOP },
-                    )
-                    SettingDivider()
-                    ControlRow(
-                        title = stringResource(R.string.notification_slider_middle_position),
-                        summary = appLabelFor(Constants.KEY_NOTIF_SLIDER_APP_MIDDLE),
-                        iconRes = R.drawable.ic_middle_icon,
-                        onClick = { pickingAppKey = Constants.KEY_NOTIF_SLIDER_APP_MIDDLE },
-                    )
-                    SettingDivider()
-                    ControlRow(
-                        title = stringResource(R.string.notification_slider_bottom_position),
-                        summary = appLabelFor(Constants.KEY_NOTIF_SLIDER_APP_BOTTOM),
-                        iconRes = R.drawable.ic_down_icon,
-                        onClick = { pickingAppKey = Constants.KEY_NOTIF_SLIDER_APP_BOTTOM },
-                    )
+                    item {
+                        ControlRow(
+                            title = stringResource(R.string.notification_slider_top_position),
+                            summary = appLabelFor(Constants.KEY_NOTIF_SLIDER_APP_TOP),
+                            iconRes = R.drawable.ic_up_icon,
+                            onClick = { pickingAppKey = Constants.KEY_NOTIF_SLIDER_APP_TOP },
+                        )
+                    }
+                    item {
+                        ControlRow(
+                            title = stringResource(R.string.notification_slider_middle_position),
+                            summary = appLabelFor(Constants.KEY_NOTIF_SLIDER_APP_MIDDLE),
+                            iconRes = R.drawable.ic_middle_icon,
+                            onClick = { pickingAppKey = Constants.KEY_NOTIF_SLIDER_APP_MIDDLE },
+                        )
+                    }
+                    item {
+                        ControlRow(
+                            title = stringResource(R.string.notification_slider_bottom_position),
+                            summary = appLabelFor(Constants.KEY_NOTIF_SLIDER_APP_BOTTOM),
+                            iconRes = R.drawable.ic_down_icon,
+                            onClick = { pickingAppKey = Constants.KEY_NOTIF_SLIDER_APP_BOTTOM },
+                        )
+                    }
                 } else {
-                    OptionRow(
-                        title = stringResource(R.string.notification_slider_top_position),
-                        summary = actionOptions.firstOrNull { it.first == actionTop }?.second.orEmpty(),
-                        options = actionOptions,
-                        value = actionTop,
-                        enabled = true,
-                        iconRes = R.drawable.ic_up_icon,
-                    ) { value ->
-                        prefs.edit().putString(Constants.KEY_NOTIF_SLIDER_ACTION_TOP, value).commit()
-                        actionTop = value
-                        pushBroadcast(usage, value, actionMid, actionBot)
+                    item {
+                        OptionRow(
+                            title = stringResource(R.string.notification_slider_top_position),
+                            summary = actionOptions.firstOrNull { it.first == actionTop }?.second.orEmpty(),
+                            options = actionOptions,
+                            value = actionTop,
+                            enabled = true,
+                            iconRes = R.drawable.ic_up_icon,
+                        ) { value ->
+                            prefs.edit().putString(Constants.KEY_NOTIF_SLIDER_ACTION_TOP, value).commit()
+                            actionTop = value
+                            pushBroadcast(usage, value, actionMid, actionBot)
+                        }
                     }
-                    SettingDivider()
-                    OptionRow(
-                        title = stringResource(R.string.notification_slider_middle_position),
-                        summary = actionOptions.firstOrNull { it.first == actionMid }?.second.orEmpty(),
-                        options = actionOptions,
-                        value = actionMid,
-                        enabled = true,
-                        iconRes = R.drawable.ic_middle_icon,
-                    ) { value ->
-                        prefs.edit().putString(Constants.KEY_NOTIF_SLIDER_ACTION_MIDDLE, value).commit()
-                        actionMid = value
-                        pushBroadcast(usage, actionTop, value, actionBot)
+                    item {
+                        OptionRow(
+                            title = stringResource(R.string.notification_slider_middle_position),
+                            summary = actionOptions.firstOrNull { it.first == actionMid }?.second.orEmpty(),
+                            options = actionOptions,
+                            value = actionMid,
+                            enabled = true,
+                            iconRes = R.drawable.ic_middle_icon,
+                        ) { value ->
+                            prefs.edit().putString(Constants.KEY_NOTIF_SLIDER_ACTION_MIDDLE, value).commit()
+                            actionMid = value
+                            pushBroadcast(usage, actionTop, value, actionBot)
+                        }
                     }
-                    SettingDivider()
-                    OptionRow(
-                        title = stringResource(R.string.notification_slider_bottom_position),
-                        summary = actionOptions.firstOrNull { it.first == actionBot }?.second.orEmpty(),
-                        options = actionOptions,
-                        value = actionBot,
-                        enabled = true,
-                        iconRes = R.drawable.ic_down_icon,
-                    ) { value ->
-                        prefs.edit().putString(Constants.KEY_NOTIF_SLIDER_ACTION_BOTTOM, value).commit()
-                        actionBot = value
-                        pushBroadcast(usage, actionTop, actionMid, value)
+                    item {
+                        OptionRow(
+                            title = stringResource(R.string.notification_slider_bottom_position),
+                            summary = actionOptions.firstOrNull { it.first == actionBot }?.second.orEmpty(),
+                            options = actionOptions,
+                            value = actionBot,
+                            enabled = true,
+                            iconRes = R.drawable.ic_down_icon,
+                        ) { value ->
+                            prefs.edit().putString(Constants.KEY_NOTIF_SLIDER_ACTION_BOTTOM, value).commit()
+                            actionBot = value
+                            pushBroadcast(usage, actionTop, actionMid, value)
+                        }
                     }
                 }
             }

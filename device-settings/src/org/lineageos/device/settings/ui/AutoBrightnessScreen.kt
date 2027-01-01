@@ -69,23 +69,22 @@ internal fun AutoBrightnessScreen(onBack: () -> Unit) {
 
     PartsScaffold(R.string.ab_title, onBack) { padding ->
         ScrollControls(padding) {
-            ControlCard {
-                SwitchRow(
-                    title = stringResource(R.string.ab_enable_title),
-                    summary = when {
-                        !autoOn -> stringResource(R.string.ab_hero_off)
-                        lux < 0f -> stringResource(R.string.ab_enable_summary)
-                        else -> stringResource(R.string.ab_hero_live, formatLux(lux), screenPercent(context))
-                    },
-                    checked = autoOn,
-                ) { enabled ->
-                    Settings.System.putInt(
-                        context.contentResolver,
-                        Settings.System.SCREEN_BRIGHTNESS_MODE,
-                        if (enabled) Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC
-                        else Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL,
-                    )
-                }
+            MasterSwitchCard(
+                title = stringResource(R.string.ab_enable_title),
+                summary = when {
+                    !autoOn -> stringResource(R.string.ab_hero_off)
+                    lux < 0f -> stringResource(R.string.ab_enable_summary)
+                    else -> stringResource(R.string.ab_hero_live, formatLux(lux), screenPercent(context))
+                },
+                checked = autoOn,
+                iconRes = R.drawable.ic_sunlight_boost,
+            ) { enabled ->
+                Settings.System.putInt(
+                    context.contentResolver,
+                    Settings.System.SCREEN_BRIGHTNESS_MODE,
+                    if (enabled) Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC
+                    else Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL,
+                )
             }
 
             ControlSection(stringResource(R.string.ab_curve_title)) {

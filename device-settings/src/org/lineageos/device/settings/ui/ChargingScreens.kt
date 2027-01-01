@@ -224,10 +224,11 @@ internal fun ChargingScreen(
                 }
             }
 
-            ControlSection(stringResource(R.string.charging_status_title)) {
-                snapshot.rows.forEachIndexed { index, row ->
-                    if (index > 0) SettingDivider()
-                    ControlRow(title = row.label, summary = row.value)
+            SegmentedControlSection(stringResource(R.string.charging_status_title)) {
+                snapshot.rows.forEach { row ->
+                    item {
+                        ControlRow(title = row.label, summary = row.value)
+                    }
                 }
             }
         }
@@ -263,85 +264,88 @@ internal fun BypassChargingScreen(onBack: () -> Unit) {
 
     PartsScaffold(R.string.bypass_charging_title, onBack) { padding ->
         ScrollControls(padding) {
-            InfoCard(stringResource(R.string.bypass_charging_info_title))
-
-            ControlCard {
-                SwitchRow(
-                    title = if (supported) stringResource(R.string.bypass_charging_title)
-                    else stringResource(R.string.bypass_charging_unavailable),
-                    summary = stringResource(
-                        if (enabled) R.string.bypass_charging_enabled
-                        else R.string.bypass_charging_disabled,
-                    ),
-                    checked = enabled,
-                    enabled = supported && !action.busy,
-                    iconRes = R.drawable.ic_bypass_charging,
-                ) { wanted ->
-                    action.submit({
-                        if (wanted) controller.enableBypassCharging()
-                        else controller.disableBypassCharging()
-                    }) {
-                        enabled = controller.bypassChargingStatus != Constants.BYPASS_OFF
-                        revision++
-                    }
-                }
-
-                SettingDivider()
-
-                SliderRow(
-                    title = stringResource(R.string.bypass_charging_target_title),
-                    summary = stringResource(R.string.bypass_charging_target_summary),
-                    value = target,
-                    valueRange = Constants.BYPASS_TARGET_MIN..Constants.BYPASS_TARGET_MAX,
-                    enabled = supported && !action.busy,
-                    valueLabel = stringResource(R.string.parts_percent, target),
-                ) { newTarget ->
-                    target = newTarget
-                    controller.setBypassChargingTarget(newTarget)
+            MasterSwitchCard(
+                title = if (supported) stringResource(R.string.bypass_charging_title)
+                else stringResource(R.string.bypass_charging_unavailable),
+                summary = stringResource(
+                    if (enabled) R.string.bypass_charging_enabled
+                    else R.string.bypass_charging_disabled,
+                ),
+                checked = enabled,
+                enabled = supported && !action.busy,
+                iconRes = R.drawable.ic_bypass_charging,
+            ) { wanted ->
+                action.submit({
+                    if (wanted) controller.enableBypassCharging()
+                    else controller.disableBypassCharging()
+                }) {
+                    enabled = controller.bypassChargingStatus != Constants.BYPASS_OFF
                     revision++
                 }
             }
 
-            ControlSection(stringResource(R.string.bypass_charging_app_picker_title)) {
-                ControlRow(
-                    title = stringResource(R.string.add_bypass_charging_package_title),
-                    iconRes = R.drawable.ic_add,
-                    onClick = { showPicker = true },
-                )
+            ControlGroup {
+                item {
+                    SliderRow(
+                        title = stringResource(R.string.bypass_charging_target_title),
+                        summary = stringResource(R.string.bypass_charging_target_summary),
+                        value = target,
+                        valueRange = Constants.BYPASS_TARGET_MIN..Constants.BYPASS_TARGET_MAX,
+                        enabled = supported && !action.busy,
+                        valueLabel = stringResource(R.string.parts_percent, target),
+                    ) { newTarget ->
+                        target = newTarget
+                        controller.setBypassChargingTarget(newTarget)
+                        revision++
+                    }
+                }
+            }
+
+            SegmentedControlSection(stringResource(R.string.bypass_charging_app_picker_title)) {
+                item {
+                    ControlRow(
+                        title = stringResource(R.string.add_bypass_charging_package_title),
+                        iconRes = R.drawable.ic_add,
+                        onClick = { showPicker = true },
+                    )
+                }
                 packages.forEach { app ->
-                    SettingDivider()
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { deleteCandidate = app }
-                            .padding(horizontal = 20.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        if (app.icon != null) {
-                            Image(
-                                bitmap = app.icon.asImageBitmap(),
-                                contentDescription = null,
-                                modifier = Modifier.size(32.dp),
-                            )
-                        }
-                        Column(Modifier.weight(1f)) {
-                            Text(app.label, style = MaterialTheme.typography.bodyLarge)
-                            Text(
-                                app.packageName,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        IconButton(onClick = { deleteCandidate = app }) {
-                            Icon(
-                                Icons.Default.Delete,
-                                contentDescription = stringResource(R.string.delete),
-                            )
+                    item {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { deleteCandidate = app }
+                                .padding(horizontal = 20.dp, vertical = 12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (app.icon != null) {
+                                Image(
+                                    bitmap = app.icon.asImageBitmap(),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(32.dp),
+                                )
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text(app.label, style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    app.packageName,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            IconButton(onClick = { deleteCandidate = app }) {
+                                Icon(
+                                    Icons.Default.Delete,
+                                    contentDescription = stringResource(R.string.delete),
+                                )
+                            }
                         }
                     }
                 }
             }
+
+            InfoCard(stringResource(R.string.bypass_charging_info_title))
         }
     }
 

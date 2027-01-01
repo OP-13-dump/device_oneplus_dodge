@@ -16,6 +16,7 @@ import android.graphics.drawable.Drawable
 import android.util.Log
 import android.widget.Toast
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -87,6 +88,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -95,6 +97,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -104,8 +107,10 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.lineageos.device.settings.R
+import org.lineageos.device.settings.ui.theme.ExpressiveShapes
 import org.lineageos.device.settings.ui.theme.ExpressiveTypography
 import java.text.Collator
 import java.util.concurrent.Executors
@@ -121,6 +126,9 @@ internal fun <T> liveSnapshot(
     refreshKey: Any? = null,
     read: suspend () -> T,
 ): T {
+    if (LocalInspectionMode.current) {
+        return remember(refreshKey) { runBlocking { read() } }
+    }
     var value by remember { mutableStateOf(initial) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val latestRead by rememberUpdatedState(read)
@@ -195,17 +203,53 @@ internal fun PartsScaffold(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val collapsedFraction = behavior.state.collapsedFraction.coerceIn(0f, 1f)
+    val titleFontSize = lerp(
+        MaterialTheme.typography.displaySmall.fontSize,
+        MaterialTheme.typography.titleLarge.fontSize,
+        collapsedFraction,
+    )
+    val titleLineHeight = lerp(
+        MaterialTheme.typography.displaySmall.lineHeight,
+        MaterialTheme.typography.titleLarge.lineHeight,
+        collapsedFraction,
+    )
     Scaffold(
         modifier = Modifier.nestedScroll(behavior.nestedScrollConnection),
         topBar = {
             LargeTopAppBar(
-                title = { Text(stringResource(title)) },
+                title = {
+                    Text(
+                        text = stringResource(title),
+                        style = MaterialTheme.typography.displaySmall.copy(
+                            fontSize = titleFontSize,
+                            lineHeight = titleLineHeight,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.parts_navigate_back),
-                        )
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.padding(start = 8.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .background(
+                                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                    shape = CircleShape,
+                                ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.parts_navigate_back),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
                 },
                 actions = { actions() },
@@ -231,9 +275,155 @@ internal fun ScrollControls(
             .fillMaxSize()
             .padding(padding)
             .verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
         content = content,
+    )
+}
+
+internal class ControlGroupScope {
+    internal val items = mutableListOf<@Composable () -> Unit>()
+
+    fun item(content: @Composable () -> Unit) {
+        items.add(content)
+    }
+}
+
+@Composable
+internal fun ControlGroup(
+    modifier: Modifier = Modifier,
+    content: ControlGroupScope.() -> Unit,
+) {
+    val scope = ControlGroupScope().apply(content)
+    val count = scope.items.size
+    if (count == 0) return
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        scope.items.forEachIndexed { index, itemContent ->
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = ExpressiveShapes.segmentedItemShape(index, count),
+                color = MaterialTheme.colorScheme.surfaceBright,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ) {
+                itemContent()
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SegmentedControlSection(
+    title: String,
+    summary: String? = null,
+    content: ControlGroupScope.() -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionHeading(title, summary)
+        ControlGroup(content = content)
+    }
+}
+
+@Composable
+internal fun MasterSwitchCard(
+    title: String,
+    summary: String? = null,
+    checked: Boolean,
+    enabled: Boolean = true,
+    iconRes: Int? = null,
+    onChange: (Boolean) -> Unit,
+) {
+    val containerColor by animateColorAsState(
+        targetValue = if (checked && enabled) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        },
+        label = "master_switch_container",
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (checked && enabled) {
+            MaterialTheme.colorScheme.onPrimaryContainer
+        } else {
+            MaterialTheme.colorScheme.onSurface
+        },
+        label = "master_switch_content",
+    )
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = ExpressiveShapes.ShapeExtraLarge,
+        color = containerColor,
+        contentColor = contentColor,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 68.dp)
+                .toggleable(
+                    value = checked,
+                    enabled = enabled,
+                    role = Role.Switch,
+                    onValueChange = onChange,
+                )
+                .padding(horizontal = 20.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (iconRes != null) {
+                Icon(
+                    painter = painterResource(iconRes),
+                    contentDescription = null,
+                    tint = if (enabled) contentColor else contentColor.copy(alpha = 0.38f),
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = title,
+                    style = ExpressiveTypography.TitleMediumEmphasized,
+                    color = if (enabled) contentColor else contentColor.copy(alpha = 0.45f),
+                )
+                if (summary != null) {
+                    Text(
+                        text = summary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (enabled) contentColor.copy(alpha = 0.8f)
+                        else contentColor.copy(alpha = 0.38f),
+                    )
+                }
+            }
+            ExpressiveSwitch(
+                checked = checked,
+                enabled = enabled,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExpressiveSwitch(
+    checked: Boolean,
+    enabled: Boolean,
+) {
+    Switch(
+        checked = checked,
+        onCheckedChange = null,
+        enabled = enabled,
+        thumbContent = {
+            Crossfade(targetState = checked, label = "m3e_switch_icon") { isChecked ->
+                Icon(
+                    imageVector = if (isChecked) Icons.Filled.Check else Icons.Filled.Close,
+                    contentDescription = null,
+                    modifier = Modifier.size(SwitchDefaults.IconSize),
+                )
+            }
+        },
+        colors = SwitchDefaults.colors(
+            checkedIconColor = MaterialTheme.colorScheme.primary,
+            uncheckedIconColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        ),
     )
 }
 
@@ -241,10 +431,10 @@ internal fun ScrollControls(
 internal fun ControlCard(content: @Composable ColumnScope.() -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
+        shape = ExpressiveShapes.ShapeCard,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
     ) {
-        Column(Modifier.padding(vertical = 8.dp), content = content)
+        Column(Modifier.padding(vertical = 4.dp), content = content)
     }
 }
 
@@ -253,28 +443,27 @@ internal fun InfoCard(
     text: String,
     iconRes: Int = R.drawable.ic_info_outline,
 ) {
-    Card(
+    Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
-        ),
+        shape = ExpressiveShapes.ShapeCard,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+            modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.Top,
         ) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier.size(22.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 2.dp).size(20.dp),
             )
             Text(
                 text = text,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -283,18 +472,18 @@ internal fun InfoCard(
 @Composable
 internal fun SectionHeading(title: String, summary: String? = null) {
     Column(
-        modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp),
+        modifier = Modifier.padding(horizontal = 12.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
             text = title,
-            style = ExpressiveTypography.TitleMediumEmphasized,
+            style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
         )
         if (summary != null) {
             Text(
                 text = summary,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -317,7 +506,7 @@ internal fun ControlSection(
 internal fun SettingDivider() {
     HorizontalDivider(
         modifier = Modifier.padding(horizontal = 20.dp),
-        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
     )
 }
 
@@ -336,17 +525,17 @@ internal fun ControlRow(
     Row(
         modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
+            .heightIn(min = 60.dp)
             .then(interaction)
-            .padding(horizontal = 20.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (iconRes != null) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = if (enabled) MaterialTheme.colorScheme.primary
+                tint = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant
                 else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
                 modifier = Modifier.size(24.dp),
             )
@@ -400,23 +589,9 @@ internal fun SwitchRow(
             onValueChange = onChange,
         ),
     ) {
-        Switch(
+        ExpressiveSwitch(
             checked = checked,
-            onCheckedChange = null,
             enabled = enabled,
-            thumbContent = {
-                Crossfade(targetState = checked, label = "m3e_switch_icon") { isChecked ->
-                    Icon(
-                        imageVector = if (isChecked) Icons.Filled.Check else Icons.Filled.Close,
-                        contentDescription = null,
-                        modifier = Modifier.size(SwitchDefaults.IconSize),
-                    )
-                }
-            },
-            colors = SwitchDefaults.colors(
-                checkedIconColor = MaterialTheme.colorScheme.primary,
-                uncheckedIconColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            ),
         )
     }
 }
@@ -636,6 +811,7 @@ internal fun SliderRow(
                 )
             }
         }
+        val span = valueRange.last - valueRange.first
         Slider(
             value = draft,
             onValueChange = { draft = it },
@@ -644,7 +820,7 @@ internal fun SliderRow(
                 if (rounded != value) onChangeFinished(rounded)
             },
             valueRange = valueRange.first.toFloat()..valueRange.last.toFloat(),
-            steps = (valueRange.last - valueRange.first - 1).coerceAtLeast(0),
+            steps = if (span in 2..20) span - 1 else 0,
             enabled = enabled && valueRange.first < valueRange.last,
         )
         if (startLabel != null || endLabel != null) {
