@@ -1,4 +1,4 @@
-# android16-6.12 kernel: prebuilt by default. The prebuilt is made by the
+# android17-6.18 kernel: prebuilt by default. The prebuilt is made by the
 # inline build (device/oneplus/sm8750-kernel/extract.sh); clone the kernel
 # sources only to rebuild it. With them present the ROM builds the kernel
 # inline instead (SM8750_KERNEL_PREBUILT in BoardConfigCommon.mk).
@@ -12,17 +12,15 @@ fi
 
 case "$kernel_choice" in
     [yY]*|1)
-        # Same layout as kernel_build_script 6.12 (kp612.xml), so the relative
-        # paths between the trees match the Kleaf build.
-        SM8750_KP=kernel/oneplus/sm8750-612
-        # KernelSU/ is the ReSukiSU submodule. Its Kbuild takes the version from the
+        SM8750_KP=kernel/oneplus/sm8750-618
+        # KernelSU/ is the BakaSU submodule. Its Kbuild takes the version from the
         # commit count, so the submodule is cloned with full history.
-        git clone -b android16-6.12 --depth=1 --recurse-submodules https://github.com/OP-13-dump/android_kernel_oneplus_sm8750 $SM8750_KP/kernel_platform/common
+        git clone -b android17-6.18 --depth=1 --recurse-submodules https://github.com/OP-13-dump/android_kernel_oneplus_sm8750 $SM8750_KP/kernel_platform/common
         git -C $SM8750_KP/kernel_platform/common submodule update --init KernelSU
-        git clone -b android16-6.12 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom $SM8750_KP/kernel_platform/soc-repo
-        git clone -b android16-6.12 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom-devicetree $SM8750_KP/kernel_platform/qcom/opensource/devicetree
-        git clone -b android16-6.12 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-devicetrees $SM8750_KP/kernel_platform/sm8750-devicetrees
-        git clone -b android16-6.12 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-modules $SM8750_KP/vendor/oplus/sm8750-modules
+        git clone -b android17-6.18 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom $SM8750_KP/kernel_platform/soc-repo
+        git clone -b android17-6.18 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-qcom-devicetree $SM8750_KP/kernel_platform/qcom/opensource/devicetree
+        git clone -b android17-6.18 --depth=1 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-devicetrees $SM8750_KP/kernel_platform/sm8750-devicetrees
+        git clone -b android17-6.18 https://github.com/OP-13-dump/android_kernel_oneplus_sm8750-modules $SM8750_KP/vendor/oplus/sm8750-modules
         ln -sfn ../vendor/oplus/sm8750-modules $SM8750_KP/kernel_platform/sm8750-modules
         # The kp612.xml linkfiles: module trace headers and Kbuild files reach the
         # techpacks through kernel_platform/vendor/{oplus,qcom,nxp}.
@@ -41,8 +39,8 @@ case "$kernel_choice" in
         touch $SM8750_KP/.find-ignore
         ;;
     *)
-        if [ -e kernel/oneplus/sm8750-612/kernel_platform/common/Makefile ]; then
-            echo "kernel/oneplus/sm8750-612 is present: the kernel is still built inline."
+        if [ -e kernel/oneplus/sm8750-618/kernel_platform/common/Makefile ]; then
+            echo "kernel/oneplus/sm8750-618 is present: the kernel is still built inline."
             echo "Remove it, or set SM8750_KERNEL_PREBUILT=true, to use the prebuilt."
         else
             echo "Using the prebuilt kernel."
