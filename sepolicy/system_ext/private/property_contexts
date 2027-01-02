@@ -3,6 +3,9 @@
 persist.sys.haptic_touch_strength    u:object_r:exported_system_prop:s0
 persist.sys.haptic_vib_strength      u:object_r:exported_system_prop:s0
 
+# Spatialize stereo audio: set by DeviceSettings, read by the audio policy.
+persist.audio.stereo_spatialization  u:object_r:exported_system_prop:s0
+
 # Kernel manager (DeviceSettings): ZRAM config and apply trigger, read by
 # init when expanding the kernel_manager_zram service args.
 persist.sys.device_settings.zram_size    u:object_r:exported_system_prop:s0 exact string

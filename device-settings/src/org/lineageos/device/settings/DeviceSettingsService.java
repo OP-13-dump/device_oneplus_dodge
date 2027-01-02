@@ -23,6 +23,7 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 import androidx.preference.PreferenceManager;
 
+import org.lineageos.device.settings.audio.AudioEffects;
 import org.lineageos.device.settings.bypasschrg.BypassChargingController;
 import org.lineageos.device.settings.bypasschrg.BypassChargingManager;
 import org.lineageos.device.settings.charging.PdModeController;
@@ -87,6 +88,16 @@ public class DeviceSettingsService extends Service {
         initializeGameBar();
         initializeHaptics();
         initializeOtg();
+        initializeAudioEffects();
+    }
+
+    private void initializeAudioEffects() {
+        try {
+            AudioEffects.INSTANCE.apply(this);
+            AudioEffects.INSTANCE.startMonitoring(this);
+        } catch (RuntimeException e) {
+            Log.e(TAG, "Failed to apply audio effects", e);
+        }
     }
 
     private void initializeSaturation() {

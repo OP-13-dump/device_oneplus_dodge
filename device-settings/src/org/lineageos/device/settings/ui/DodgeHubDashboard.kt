@@ -108,6 +108,12 @@ internal fun DodgeHubDashboard(
             PartsPage.SLIDER,
         ),
         Feature(
+            stringResource(R.string.audio_effects_title),
+            stringResource(R.string.audio_effects_summary),
+            R.drawable.ic_oreality,
+            PartsPage.AUDIO_EFFECTS,
+        ),
+        Feature(
             stringResource(R.string.ohaptics_title),
             stringResource(R.string.parts_ohaptics_summary),
             R.drawable.ic_vibration,

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2024-2025 Lunaris AOSP
+     SPDX-FileCopyrightText: 2026 The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="audio_effects_mode_entries">
+        <item>@string/audio_effects_mode_off</item>
+        <item>@string/audio_effects_mode_oreality</item>
+        <item>@string/audio_effects_mode_dolby</item>
+    </string-array>
+    <string-array name="audio_effects_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="dolby_profile_entries">
+        <item>@string/dolby_profile_dynamic</item>
+        <item>@string/dolby_profile_video</item>
+        <item>@string/dolby_profile_music</item>
+        <item>@string/dolby_profile_voice</item>
+        <item>@string/dolby_profile_game</item>
+        <item>@string/dolby_profile_work</item>
+        <item>@string/dolby_profile_casual</item>
+        <item>@string/dolby_profile_mood</item>
+    </string-array>
+    <string-array name="dolby_profile_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>8</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+
+    <string-array name="dolby_ieq_entries">
+        <item>@string/dolby_ieq_off</item>
+        <item>@string/dolby_ieq_detailed</item>
+        <item>@string/dolby_ieq_balanced</item>
+        <item>@string/dolby_ieq_warm</item>
+    </string-array>
+    <string-array name="dolby_ieq_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="dolby_preset_entries">
+        <item>@string/dolby_preset_flat</item>
+        <item>@string/dolby_preset_rock</item>
+        <item>@string/dolby_preset_jazz</item>
+        <item>@string/dolby_preset_pop</item>
+        <item>@string/dolby_preset_classical</item>
+        <item>@string/dolby_preset_hiphop</item>
+        <item>@string/dolby_preset_blues</item>
+        <item>@string/dolby_preset_electronic</item>
+        <item>@string/dolby_preset_metal</item>
+        <item>@string/dolby_preset_acoustic</item>
+    </string-array>
+    <!-- 20 engine bands each, in tenths of a dB (from LunarisDolby) -->
+    <string-array name="dolby_preset_values" translatable="false">
+        <item>0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</item>
+        <item>90,54,18,-18,-54,-36,-18,-12,-6,-30,-54,-30,-6,-30,-54,-24,6,48,90,90</item>
+        <item>12,12,12,12,12,0,-12,-12,-12,-36,-60,-30,0,6,12,12,12,12,12,12</item>
+        <item>-20,-2,17,-38,-92,-44,5,17,29,29,29,23,17,-14,-44,-14,17,23,29,29</item>
+        <item>-48,-48,-48,-48,-48,-48,-48,-42,-36,-6,24,0,-24,36,96,48,0,48,96,96</item>
+        <item>78,42,6,-30,-66,-36,-6,-6,-6,-36,-66,-36,-6,0,6,6,6,30,54,54</item>
+        <item>42,42,42,-54,-150,-102,-54,6,66,42,18,6,-6,6,18,6,-6,18,42,42</item>
+        <item>75,51,27,3,-21,-9,3,-3,-9,-39,-69,-39,-9,-3,3,3,3,3,3,3</item>
+        <item>60,36,12,12,12,-6,-24,-18,-12,-48,-84,-36,12,12,12,12,12,12,12,12</item>
+        <item>50,45,40,35,15,10,15,15,20,30,35,40,37,30,30,30,25,20,15,15</item>
+    </string-array>
+
+    <string-array name="oreality_mode_entries">
+        <item>@string/oreality_mode_smart</item>
+        <item>@string/oreality_mode_immersive</item>
+        <item>@string/oreality_mode_fidelity</item>
+        <item>@string/oreality_mode_custom</item>
+    </string-array>
+    <string-array name="oreality_mode_values" translatable="false">
+        <item>0</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="oreality_eq_preset_entries">
+        <item>@string/oreality_preset_custom</item>
+        <item>@string/oreality_preset_pop</item>
+        <item>@string/oreality_preset_rock</item>
+        <item>@string/oreality_preset_electronic</item>
+        <item>@string/oreality_preset_classical</item>
+        <item>@string/oreality_preset_vocal</item>
+        <item>@string/oreality_preset_bass</item>
+        <item>@string/oreality_preset_treble</item>
+    </string-array>
+    <string-array name="oreality_eq_preset_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+</resources>

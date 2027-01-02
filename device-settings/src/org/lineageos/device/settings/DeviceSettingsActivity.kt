@@ -27,7 +27,12 @@ import org.lineageos.device.settings.ui.DodgeHubDashboard
 import org.lineageos.device.settings.ui.GameBarScreen
 import org.lineageos.device.settings.ui.GpuManagerScreen
 import org.lineageos.device.settings.ui.HapticsScreen
+import org.lineageos.device.settings.ui.PartsScaffold
 import org.lineageos.device.settings.ui.SpeakerScreen
+import org.lineageos.device.settings.ui.screens.AudioEffectsScreen
+import org.lineageos.device.settings.ui.screens.DolbyAppProfilesScreen
+import org.lineageos.device.settings.ui.screens.DolbyAutoEqScreen
+import org.lineageos.device.settings.ui.screens.DolbyEqualizerScreen
 import org.lineageos.device.settings.ui.theme.ExpressiveTheme
 
 internal enum class PartsPage {
@@ -43,6 +48,10 @@ internal enum class PartsPage {
     SLIDER,
     HAPTICS,
     SPEAKER,
+    AUDIO_EFFECTS,
+    DOLBY_EQ,
+    DOLBY_AUTOEQ,
+    DOLBY_APP_PROFILES,
 }
 
 class DeviceSettingsActivity : ComponentActivity() {
@@ -62,6 +71,9 @@ class DeviceSettingsActivity : ComponentActivity() {
                         PartsPage.BYPASS -> PartsPage.CHARGING
                         PartsPage.CORE -> PartsPage.CPU
                         PartsPage.AUTO_BRIGHTNESS -> PartsPage.DISPLAY
+                        PartsPage.DOLBY_EQ,
+                        PartsPage.DOLBY_AUTOEQ,
+                        PartsPage.DOLBY_APP_PROFILES -> PartsPage.AUDIO_EFFECTS
                         else -> PartsPage.DASHBOARD
                     }
                 }
@@ -89,6 +101,35 @@ class DeviceSettingsActivity : ComponentActivity() {
                         PartsPage.SLIDER -> AlertSliderScreen(backToDashboard)
                         PartsPage.HAPTICS -> HapticsScreen(backToDashboard)
                         PartsPage.SPEAKER -> SpeakerScreen(backToDashboard)
+                        PartsPage.AUDIO_EFFECTS -> PartsScaffold(
+                            title = R.string.audio_effects_title,
+                            onBack = backToDashboard,
+                        ) { padding ->
+                            AudioEffectsScreen(
+                                contentPadding = padding,
+                                onOpenDolbyEqualizer = { page = PartsPage.DOLBY_EQ },
+                                onOpenDolbyAutoEq = { page = PartsPage.DOLBY_AUTOEQ },
+                                onOpenDolbyAppProfiles = { page = PartsPage.DOLBY_APP_PROFILES },
+                            )
+                        }
+                        PartsPage.DOLBY_EQ -> PartsScaffold(
+                            title = R.string.dolby_eq_title,
+                            onBack = { page = PartsPage.AUDIO_EFFECTS },
+                        ) { padding ->
+                            DolbyEqualizerScreen(padding)
+                        }
+                        PartsPage.DOLBY_AUTOEQ -> PartsScaffold(
+                            title = R.string.dolby_autoeq_title,
+                            onBack = { page = PartsPage.AUDIO_EFFECTS },
+                        ) { padding ->
+                            DolbyAutoEqScreen(padding)
+                        }
+                        PartsPage.DOLBY_APP_PROFILES -> PartsScaffold(
+                            title = R.string.app_profiles_title,
+                            onBack = { page = PartsPage.AUDIO_EFFECTS },
+                        ) { padding ->
+                            DolbyAppProfilesScreen(padding)
+                        }
                     }
                 }
             }
