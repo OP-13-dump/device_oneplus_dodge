@@ -203,6 +203,9 @@
     <!-- O-Haptics: stock OxygenOS waveform for each haptic feedback constant -->
     <string name="config_hapticFeedbackCustomizationFile" translatable="false">/vendor/etc/haptic_feedback_customization.xml</string>
 
+    <!-- Doze: should the TYPE_PICK_UP_GESTURE sensor be used as a pulse signal. -->
+    <bool name="config_dozePulsePickup">true</bool>
+
     <!-- Pocket mode -->
     <bool name="config_pocketModeSupported">true</bool>
 </resources>
